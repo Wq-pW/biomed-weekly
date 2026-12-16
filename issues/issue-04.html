@@ -118,7 +118,7 @@
 <p class="doc-li">• 靶点多样：细胞表面受体（PD-1、PD-L1、IFNAR2、CD45、CLDN1）、过敏原（尘螨 Der f7/f21、桦树花粉 Bet v1）、核酸酶（Cas9、CbAgo）、从头设计的蛋白。</p>
 <p class="doc-li">• 功能验证：在患者血清中阻断 IgE 与桦树花粉过敏原结合；用 Cas9 结合蛋白调控基因编辑效率；中和食物源肠毒素的细胞毒性；用 HER2/PD-L1 结合蛋白改造 AAV 实现靶向基因递送。</p>
 <p class="doc-li">• 意义：把蛋白质设计从「多轮筛选」变成「一次设计」；开源工具（BindCraft）可被任何实验室使用；为药物、诊断、基因治疗提供新工具（注意：本文是计算+实验验证，尚未进临床）。</p>
-<figure class="doc-fig"><img class="doc-img" src="assets/issues/issue-04/img-01.jpg" alt="原文图表 1" loading="lazy"></figure>
+<figure class="doc-fig"><img class="doc-img" src="../assets/issues/issue-04/img-01.jpg" alt="原文图表 1" loading="lazy"></figure>
 <p class="doc-p">中文图注：BindCraft 从头设计结合蛋白的流程。a. 输入靶蛋白结构 → AF2 multimer 生成结合蛋白骨架与序列 → MPNN 优化表面/核心（保持界面）→ AF2 单体过滤。b. 设计靶点总览：绿色部分为设计中使用的靶点结构，灰色部分被排除；蓝框=成功设计数/测试总数，黄框=最高亲和力结合蛋白的实测 Kd，橙框=拟合不佳的估计 Kd*。</p>
 <p class="doc-p"><em>原文图注（节选）：De novo binder design using BindCraft. a, Schematic representation of the BindCraft binder design pipeline… b, Overview of protein targets for binder design… Values in the blue box indicate the number of successful designs, where binding was observed on SPR measurement versus the total number of designs tested…</em></p>
 <p class="doc-p">读图要点</p>
@@ -126,7 +126,7 @@
 <p class="doc-li">• b 是「成绩单」：蓝框是成功率（成功/测试），黄框是最高亲和力 Kd——纳摩尔级就是「药物级」亲和力（数字越小越强）。</p>
 <p class="doc-li">• 注意成功率不是 100%：10–100% 因靶点而异；「一次设计」是相对传统多轮筛选而言，仍需实验验证。</p>
 <p class="doc-li">• 局限：这是计算+体外实验验证，动物/临床数据有限；设计的蛋白在体内的稳定性、免疫原性、毒性仍需评估；对高度动态的靶点可能失效。</p>
-<figure class="doc-fig"><img class="doc-img" src="assets/issues/issue-04/img-02.jpg" alt="原文图表 2" loading="lazy"></figure>
+<figure class="doc-fig"><img class="doc-img" src="../assets/issues/issue-04/img-02.jpg" alt="原文图表 2" loading="lazy"></figure>
 <p class="doc-p">中文图注：靶向细胞表面受体的结合蛋白。a. binder2 与 PD-1 的设计模型；b. BLI 传感图显示 binder2（二价 Fc 融合）与 PD-1 的结合动力学；c/d. PD-L1–binder4 设计模型与 SPR 亲和力测定；e/f. IFNAR2–binder5；g/h. CD45–binder1；i. 基于 CpE 毒素的细胞毒性与 CLDN1 结合蛋白的阻断实验示意；j. CLDN1 binder12 的 SPR 动力学；k. 细胞实验：binder9/12 浓度依赖地阻断 CpE 细胞毒性；l. MST 实验显示 binder12 阻断 CpE 与 CLDN1 结合。</p>
 <p class="doc-p"><em>原文图注（节选）：Binder design targeting cell-surface receptors. a, Design model of binder2 in complex with PD-1. b, Representative BLI sensorgram… c, Design model of binder4 in complex with PD-L1. d, Binding affinity determination by SPR… i, Schematic of CpE-based cytotoxicity and CLDN1 binder inhibition…</em></p>
 <p class="doc-p">读图要点</p>
@@ -166,7 +166,7 @@
 <p class="doc-li">• 机制：溶酶体铁是铁死亡启动的关键；liproxstatin-1 保护作用依赖于「灭活溶酶体铁」；RSL3 在溶酶体起始脂质氧化。</p>
 <p class="doc-li">• 治疗：fentomycin-1 诱导铁死亡，杀伤 CD44^high 肉瘤/胰腺癌细胞（含药物耐受的「持留细胞」）；在乳腺癌转移小鼠模型中减少淋巴结内肿瘤生长。</p>
 <p class="doc-li">• 意义：证明溶酶体铁是「可成药靶点」；为靶向「细胞状态」（耐药/转移倾向）而非单一基因提供新策略。</p>
-<figure class="doc-fig"><img class="doc-img" src="assets/issues/issue-04/img-03.png" alt="原文图表 3" loading="lazy"></figure>
+<figure class="doc-fig"><img class="doc-img" src="../assets/issues/issue-04/img-03.png" alt="原文图表 3" loading="lazy"></figure>
 <p class="doc-p">中文图注：溶酶体铁触发膜脂氧化。原文 Fig. 1：展示铁死亡过程中溶酶体铁与膜脂氧化的关系——铁死亡抑制剂 liproxstatin-1 通过灭活溶酶体铁实现保护；铁死亡诱导剂 RSL3 在溶酶体启动膜脂氧化（具体面板见原文）。</p>
 <p class="doc-p"><em>原文图注（节选）：Fig. 1: Lysosomal iron triggers the oxidation of membrane lipids.</em></p>
 <p class="doc-p">读图要点</p>
@@ -174,7 +174,7 @@
 <p class="doc-li">• 怎么证明「位置」：用抑制剂/诱导剂 + 亚细胞定位 + 脂质组学，把「铁在哪、氧化在哪」对应起来。</p>
 <p class="doc-li">• 注意：这是机制型示意图+数据图，不是疗效数据；读图时要找「实验组 vs 对照组」的差异。</p>
 <p class="doc-li">• 局限：体外细胞系和原代细胞为主；亚细胞定位依赖探针，「位置」结论需其他方法交叉验证。</p>
-<figure class="doc-fig"><img class="doc-img" src="assets/issues/issue-04/img-04.png" alt="原文图表 4" loading="lazy"></figure>
+<figure class="doc-fig"><img class="doc-img" src="../assets/issues/issue-04/img-04.png" alt="原文图表 4" loading="lazy"></figure>
 <p class="doc-p">中文图注：激活溶酶体铁靶向 CD44^high 癌细胞并抑制肿瘤生长。原文 Fig. 3：fentomycin-1 对富铁 CD44^high 肉瘤/胰腺癌细胞的杀伤、对药物耐受持留细胞的作用，以及小鼠转移模型中淋巴结肿瘤生长的减少（具体面板见原文）。</p>
 <p class="doc-p"><em>原文图注（节选）：Fig. 3: Activation of lysosomal iron targets CD44high cancer cells and reduces tumour growth.</em></p>
 <p class="doc-p">读图要点</p>
@@ -202,7 +202,7 @@
 <footer class="footer">
   <div class="wrap">
     <p>每周论文导读 · 每周日 12:00 更新 ｜ 论文元数据经 PubMed E-utilities 核实，开放全文与图片来自 Europe PMC / PMC / 出版社开放资源 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
-    <p>生成于 2026-12-16 20:23 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+    <p>生成于 2026-12-16 20:24 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
   </div>
 </footer>
 <script src="../assets/app.js"></script>
