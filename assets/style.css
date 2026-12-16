@@ -255,3 +255,23 @@ mark { background: #ffe9a8; color: inherit; border-radius: 3px; padding: 0 2px; 
 .wish-ok { color: var(--ok); }
 .wish-err { color: var(--bad); }
 @media (max-width: 640px) { .wish-fab { right: 12px; bottom: 14px; padding: 9px 14px; font-size: 14px; } .wish-modal { padding: 10px; } }
+
+
+/* ---------- 简答题：答案点击展开 ---------- */
+.short-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: #fff; }
+.short-q { font-weight: 600; line-height: 1.7; margin-bottom: 8px; }
+.short-card textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14.5px; margin-bottom: 8px; resize: vertical; }
+.short-toggle { margin: 4px 0 8px; }
+.short-ans[hidden] { display: none; }
+
+
+/* ---------- arXiv 分区 / 导出 / 更新日志 ---------- */
+.badge.arxiv { background: #f3e8ff; color: #6b21a8; }
+.export-links { margin-left: auto; display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.changelog { display: grid; gap: 14px; margin-top: 14px; }
+.changelog-item { padding: 16px 20px; }
+.changelog-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.changelog-date { font-size: 13px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+.changelog-head h3 { margin: 0; font-size: 17.5px; color: var(--brand); }
+.changelog-item ul { margin: 4px 0 0; padding-left: 22px; }
+.changelog-item li { margin: 4px 0; font-size: 15px; color: var(--ink-2); }

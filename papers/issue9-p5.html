@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 5 · NeuroPlato：跨模态跨物种的视觉脑模型 · 每周论文导读</title>
+<meta name="description" content="生物医学 · 论文精读 · 原文逐页翻译 · 在线习题">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>生物医学 · 论文精读 · 原文逐页翻译 · 在线习题</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-09.html">本期导读</a><a href="../arxiv.html">arXiv 分区</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-09.html">第 9 期</a> / 论文 5</div>
+<section class="paper-hero">
+  <div class="kicker">论文 5 · 神经科学 · 脑活动基础模型</div>
+  <h1>NeuroPlato：跨模态跨物种的视觉脑模型</h1>
+  <p class="en">A foundation model of visual brain activity across modalities and species</p>
+  <div class="badges"><span class="badge arxiv">arXiv · 2026</span> <span class="badge">神经科学 · 脑活动基础模型</span> <span class="badge arxiv">arXiv 分区：cs.CV · q-bio.NC</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Dongyang Li, Fan Ye, Liyuan Wang, Xiaoxuan Jia<br>arXiv preprint arXiv:2612.24909 (2026)<br>arXiv:2612.24909 ｜ 主分区 cs.CV ｜ 交叉 q-bio.NC</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.24909v1" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.24909v1" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本值得读，在于它把“脑基础模型”从单一模态推进到<strong>统一表征空间</strong>：EEG、MEG、fMRI、MUA、LFP 共 4.4 million trials 被放进同一框架，同一个模型同时做图像检索与重建、响应预测和脑到脑转换，直接检验人—猕猴之间的跨物种预测，再把框架适配到小鼠。</p>
+<p>更难得的是，论文把机制分析与工程评测放在一起：66 个物体维度的读出跨物种迁移、猕猴高级区维度在人类 EEG/MEG 中更晚达峰，以及对新个体、低数据适配、生成试次的系统消融，都适合用来练习“读结果不能只看漂亮示例”。<strong>但这不是一篇可以只看摘要的论文</strong>：零样本个体检索多数不显著，跨物种完整校准后仅图像基线已很强，方法细节和补充表才是结论边界的来源。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>NeuroPlato 在共享表征空间中连接图像与五种神经记录，实现可扩展的解码、编码和跨个体、跨模态、跨物种转换，并揭示跨物种共享的物体属性编码方向。</p>
+<p><strong>【English】</strong>NeuroPlato aligns images and five neural recording modalities in a shared representation space, enabling scalable visual decoding, neural encoding and record-to-record conversion across individuals, modalities and species.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>视觉脑活动建模有两条主线：解码是从神经记录重建或检索看到的图像，编码是从图像预测神经响应；NeuroPlato 还加入第三条——把一份记录的响应转换成另一份记录或另一模态的响应。</li><li>五类记录的时空特点不同：EEG/MEG 有毫秒级时间分辨率，fMRI 提供全脑血氧空间图，MUA 与 LFP 则来自侵入式电极。TVSD 中 MUA 和 LFP 记录自同一批电极，但论文把它们当作两个模态。</li><li>柏拉图表征假说认为，以不同方式观察世界的系统可能保留刺激之间相似的几何关系。NeuroPlato 以视觉内容为共同参照，把不同实验的神经记录对齐到这个共享空间。</li><li>关键评测术语：N 个候选中的 top-1 检索机会水平为 1/N；重复平均嵌入与单试次检索是两种设置；噪声归一化相关 r/√reliability 是相对于可重复噪声上限的分数，可以超过 100%。</li><li>需要记住的数据集：THINGS-EEG2（10 人，16,540 张训练图各看 4 次，200 张测试图）、THINGS-MEG、TVSD（2 只猕猴同电极 MUA/LFP）、NSD-fMRI、MTSD（10 只小鼠、142 次记录、14,998 个单元、22,348 张灰度图）。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>共享空间不等于参数全共享：模态专用 tokenizer 把每种信号压成令牌，8 层多模态 Transformer 共享时间/空间注意力与归一化、保留模态特异的前馈层；冻结的 OpenCLIP ViT-H 在图像侧只通过投影头接入。</li><li>每个传感器都有一份描述符（位置、类型、未标注平均响应等），使新个体、新电极阵列无需更新模型权重即可进入共享空间。fMRI 的个体体素投影是主模型中唯一显式的个体特异参数，训练时还会以 0.3 概率丢弃。</li><li>检索是在 1,024 维共享空间按余弦相似度排序；重建先用神经条件器把嵌入映射成全局图像嵌入与 VAE 隐变量，再条件化冻结的 SDXL/IP-Adapter。扩散模型本身不训练。</li><li>训练目标是神经—图像双向对比损失、响应生成 Huber 损失和锚点损失之和；从第 1,000 步起，模型有一半概率用同图其他来源的平均神经嵌入替换图像嵌入，促使 detokenizer 学会跨模态条件生成。</li><li>评测是分层的：训练内个体直接用冻结模型；新个体先用自身未标注记录构造传感器描述并只拟合线性读出；跨物种零样本完全不在目标猕猴上拟合读出，完整校准结果则另报。</li><li>小鼠结果来自较早四层编码器的适配版本，不是把人类主模型原样拿来；该版本在五个小鼠数据集上微调，而图像编码器比较还使用了带 LoRA 的 OpenCLIP 前 12 层。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>检索：200 个候选中，重复平均嵌入在 THINGS-EEG2 达到 96.3%、THINGS-MEG 达到 81.2%，分别比最强基线高 22.1 和 19.8 个百分点；单试次 THINGS-EEG2 从 UBM 原生流程的 16.6% 升到 34.0%；TVSD-MUA/LFP 在 100 个候选中均超过 99%。</li><li>重建与编码：CLIP 双向识别在 THINGS-EEG2、THINGS-MEG、THINGS-fMRI、TVSD-MUA 分别为 82.6%、81.5%、82.1%、82.2%；六项编码基准的线性读出均最高（THINGS-EEG2 52.4%、THINGS-fMRI 52.4%、NSD 73.9%）。NSD 有 99.9% 的体素显著，但相关中位数是 0.33。</li><li>新个体检索：THINGS-EEG2 为 25.9%，校正后显著（机会 0.5%，P=6.2×10−5）；THINGS-MEG 6.5%、THINGS-fMRI 33.3%、NSD-fMRI 23.1% 校正后均不显著。用 1,000 张校准图像只拟合读出，可在六项编码基准上提高 6.7–18.6 个百分点。</li><li>转换：仅用 MEG 时，从其他参与者预测 fMRI 达 57.0%，直接岭回归 33.3%；跨物种零样本从人类 EEG/MEG/fMRI 预测猕猴 MUA 为 32.2%/38.4%/37.2%，直接岭回归为 18.9–26.2%。完整校准后仅图像预测已达 64.8–68.2%，联合人类信号的读出与它相差 −3.1 到 +1.3 个百分点。</li><li>机制：66 维线性读出在同一记录上 r=0.286 对 UBM 的 0.281，跨物种时 0.199 对 0.173；颜色、形状、类别维度在人类 EEG 的峰值分别为 116、142、226 ms，在 MEG 为 200、280、385 ms。猕猴高级区权重越高的维度，人类 EEG/MEG 峰值越晚。</li><li>小鼠：相对岭回归，MTSD 的检索从 18.8% 升到 42.6%，Sensorium 2022 从 85.0% 升到 92.2%，Allen Visual Coding 为 66.3%。留出小鼠的零样本只有 0.2–4.3%，10% 数据适配只训练新单元输入映射就优于从零训练与全网络微调；1,000 units 时视频精确帧识别 54.3% 对 CEBRA 13.8%。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>共享表征空间</td><td>shared representation space</td><td>一个 1,024 维向量空间，图像嵌入与五种模态的神经嵌入在其中对齐，供检索、编码与转换共用。</td></tr><tr><td>分词器</td><td>tokenizer</td><td>把各模态的记录及传感器描述压成 Transformer 可处理的令牌序列，按模态采用不同的时间片或空间片区规则。</td></tr><tr><td>源混合解分词器</td><td>source-mixing detokenizer</td><td>先生成 128 个潜在源波形，再用目标传感器嵌入预测的混合系数，把共享空间嵌入合成为目标模态的响应。</td></tr><tr><td>传感器描述符</td><td>sensor descriptor</td><td>由位置、类型、未标注平均诱发响应等构成的可学习嵌入，使模型能处理新个体和新电极布局。</td></tr><tr><td>柏拉图表征假说</td><td>Platonic representation hypothesis</td><td>认为不同系统对世界的表征可收敛到共享几何；论文用“不重新拟合的线性读出迁移”检验属性编码方向是否共享。</td></tr><tr><td>噪声归一化相关</td><td>noise-normalized Pearson correlation</td><td>把预测与实测的 Pearson r 除以分半信度平方根，校正记录噪声上限；数值可以超过 100%。</td></tr><tr><td>top-1 检索准确率</td><td>top-1 retrieval accuracy</td><td>N 个候选图像中最近邻匹配正确的比例；必须同时注明 N、是单试次还是重复平均嵌入，机会水平为 1/N。</td></tr><tr><td>重复平均嵌入</td><td>repetition-averaged embeddings</td><td>对同一幅图像的多次试次先分别编码、再平均嵌入后检索；与之相对的单试次是逐试次检索后再平均准确率。</td></tr><tr><td>跨物种零样本转换</td><td>zero-shot cross-species conversion</td><td>不在目标猕猴上拟合有标签读出，仅用人类记录、电极描述符和未标注目标统计，预测其 MUA 响应。</td></tr><tr><td>准确率校正一致性</td><td>accuracy-adjusted consistency</td><td>以同图与异图嵌入余弦相似度之差度量表征一致性，再扣除由两份记录检索准确率可解释的部分。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>为什么“共享空间”不等于“所有参数共享”？这种设计对跨模态迁移与保留模态差异各有什么作用？</li><li>线性读出在目标记录上不重新拟合也能保留信息，这一结果足以证明柏拉图表征假说吗？还需要哪些对照或证据？</li><li>如果要把 NeuroPlato 用于新病人或新电极阵列，你会怎样设计一个标注成本最低的评估流程？最需要防范哪些失败模式？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>NeuroPlato is a foundation model that maps images and five neural recording modalities—EEG, MEG, fMRI, MUA and LFP—into a shared 1,024-dimensional space. It was trained on 4.4 million human and macaque trials across 12 datasets and supports image retrieval and reconstruction, response encoding, and conversion between recordings. With repetition-averaged embeddings, top-1 retrieval among 200 candidates reaches 96.3% on THINGS-EEG2 and 81.2% on THINGS-MEG. The paper also reports strong encoding, zero-shot prediction of macaque MUA from human signals, and cross-species correspondences in object-dimension timing. A mouse-adapted version extends decoding to electrophysiology and calcium imaging. Important caveats are that zero-shot individual retrieval is often not significant, image-only baselines are strong after cross-species calibration, and several scaling and generated-data results rest on limited runs. The methods and supplementary tables matter as much as the headline results.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue9-p5.json" data-img="../assets/papers/issue9/p5/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue9-p5-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue9-p5-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 83 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue9-p5-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue9-p4.html">← 上一篇</a><a class="btn ghost" href="issue9-p6.html">下一篇 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 论文元数据经 PubMed E-utilities 核实，开放全文与图片来自 Europe PMC / PMC / 出版社开放资源 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-16 23:28 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>

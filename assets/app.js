@@ -46,7 +46,7 @@
     if (!root) return;
     var dataFile = root.getAttribute("data-file");
     var imgBase = root.getAttribute("data-img");
-    var kindNames = { main: "正文", methods: "方法", extended: "扩展数据", summary: "报告摘要", refs: "参考文献", blank: "空白页" };
+    var kindNames = { main: "正文", methods: "方法", extended: "扩展数据", summary: "报告摘要", refs: "参考文献", blank: "空白页", appendix: "附录" };
     var page = 1, pages = [];
 
     function render() {
@@ -160,11 +160,23 @@
 
     function renderShort() {
       shortEl.innerHTML = data.short.map(function (s, i) {
-        return '<details class="short" data-i="' + i + '"><summary><span class="qnum">简答 ' + (i + 1) + "</span>" + esc(s.q) + "</summary>" +
-          '<div class="short-body"><textarea placeholder="先自己写几句，再展开参考答案对照" rows="3"></textarea>' +
+        return '<div class="short-card" data-i="' + i + '">' +
+          '<div class="short-q"><span class="qnum">简答 ' + (i + 1) + "</span>" + esc(s.q) + "</div>" +
+          '<textarea placeholder="先自己写几句，然后再看参考答案" rows="3"></textarea>' +
           (s.hint ? '<p class="hint">提示：' + esc(s.hint) + "</p>" : "") +
-          '<div class="short-ans"><b>参考答案</b>' + textToHtml(s.answer) + "</div></div></details>";
+          '<button type="button" class="btn ghost sm short-toggle" aria-expanded="false">点击展开参考答案</button>' +
+          '<div class="short-ans" hidden><b>参考答案</b>' + textToHtml(s.answer) + "</div></div>";
       }).join("");
+      $all(".short-toggle", shortEl).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var card = btn.closest(".short-card");
+          var ans = $(".short-ans", card);
+          var show = ans.hidden;
+          ans.hidden = !show;
+          btn.setAttribute("aria-expanded", show ? "true" : "false");
+          btn.textContent = show ? "收起参考答案" : "点击展开参考答案";
+        });
+      });
     }
 
     fetch(dataFile).then(function (r) { return r.json(); }).then(function (d) {

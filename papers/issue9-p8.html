@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 8 · 毛细组装让酵母孢子成对杂交 · 每周论文导读</title>
+<meta name="description" content="生物医学 · 论文精读 · 原文逐页翻译 · 在线习题">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>生物医学 · 论文精读 · 原文逐页翻译 · 在线习题</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-09.html">本期导读</a><a href="../arxiv.html">arXiv 分区</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-09.html">第 9 期</a> / 论文 8</div>
+<section class="paper-hero">
+  <div class="kicker">论文 8 · 合成生物学 · 酵母遗传学</div>
+  <h1>毛细组装让酵母孢子成对杂交</h1>
+  <p class="en">Accelerated Yeast Hybridization Platform</p>
+  <div class="badges"><span class="badge arxiv">arXiv · 2026</span> <span class="badge">合成生物学 · 酵母遗传学</span> <span class="badge arxiv">arXiv 分区：physics.bio-ph · q-bio.QM</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Matthias Le Bec, Eleonora Secchi, Lucio Isa<br>arXiv preprint arXiv:2612.24103 (2026)<br>arXiv:2612.24103 ｜ 主分区 physics.bio-ph ｜ 交叉 q-bio.QM</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.24103v1" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.24103v1" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>工业酵母育种要避开转基因监管，又想让孢子按“配偶”配对，但<strong>同宗配合</strong>菌株的孢子会先转换交配型再自交，手工逐个挑孢子仅有约 10–50 对/小时。本文把胶体组装中的 <strong>sCAPA</strong> 移植到活孢子，用两步毛细沉积把两种孢子强制放进同一个微米陷阱，让“相邻”跑赢“自交”。</p>
+<p>更值得看的是它没有停在概念演示：作者用延时成像追踪到约 3 小时内的细胞质混合，逐层量化了陷阱产率、孢子活力与交配型相容性的损耗，并把<strong>非转基因</strong>的 Atto 共价染色与单对 FACS 接到 96 孔板，最后用 PCR 确认了 9 个异交杂合子。物理微制造、酵母遗传学和可扩展筛选由此串成闭环，而孢子活力这一瓶颈也被清楚地摆上台面。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>该平台用顺序毛细辅助颗粒组装把异源酵母孢子强制成对相邻，使萌发后直接异交在可育且交配型相容的配对中达到 96% 的成功率，再以非转基因的表面染色和 FACS 分离出异交杂合子。</p>
+<p><strong>【English】</strong>By forcing heterologous yeast spores into physical pairs via sequential capillarity-assisted particle assembly, the platform achieves 96% hybridization success among viable, mating-type-compatible pairs and isolates non-GMO outbred hybrids using covalent surface staining and FACS.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>酿酒酵母（Saccharomyces cerevisiae）是食品、饮料和生物燃料产业的重要宿主。经典育种借助有性生殖带来的大规模遗传重组，可以在不引入外源基因的情况下组合亲本性状。</li><li>CRISPR/Cas9 等定点改造效率高，却会被归为转基因生物（GMO），在食品饮料等领域受到严格监管；随机诱变和适应性实验室进化（ALE）又往往难以一次完成多基因座的大尺度代谢重排。</li><li>许多野生和工业酵母具有同宗配合（homothallic）能力：孢子通过交配型转换转为相反交配型，并迅速与自身后代自交，导致常规的群体交配方案效率很低。</li><li>经典替代方案是孢子对孢子交配，即把两个孢子放在琼脂表面相邻位置，但人工显微操作通量仅约 10–50 对/小时；已有的封闭通道微流控装置则容易堵塞，且不利于下游回收。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li><strong>sCAPA 两步配对</strong>：将两种孢子配成含表面活性剂的高 pH 缓冲液并冰浴超声分散；PDMS 微陷阱先捕获菌株 #1 的单孢（CAPA #1），再让菌株 #2 的孢子填入剩余空间（CAPA #2），每次约 30 分钟、两步约 1 小时。</li><li><strong>原位萌发与延时成像</strong>：在孢子对阵列上直接倒 YPD 琼脂，每 20 分钟采集明场与荧光图。先用不能转换交配型的 LI296/LI297 报告菌株，通过绿色和红色荧光蛋白的细胞质共定位判断融合并评估可育性。</li><li><strong>非转基因配对识别与回收</strong>：以 Atto 488/565 的 NHS 酯与孢壁蛋白伯胺共价结合，用双色区分异源配对；结冰后挑离的冰滴把孢簇回收到水中，再由 FACS 的散射门、光损失门和双阳性门每孔一对分入 96 孔板。</li><li><strong>选择培养与 PCR 验证</strong>：以 HO+、URA3+ 的 LI384 与 ho−、ura3− 的 LI277 配对；在缺尿嘧啶的 SC-ura 中培养 6 天，对长出菌落做靶向 LI277 特异 HisG 序列的菌落 PCR（产物约 0.5 kb）。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>高密度阵列的 sCAPA 正确配对产率为 30.4±1.6%（n=3 个生物学重复）；把密度从 5,000 降到 100 traps/mm² 虽可把产率提至约 45%，但正确配对密度从 1,500 降至 45 对/mm²，因此保留高密度。</li><li>在 20 mm²、2,058 个陷阱的两块独立阵列中，943 对（约 46%）为正确异源配对，其中 199 对的两个孢子均可育（约 21%），对应单个孢子活力约 46%。</li><li>199 对可育配对中观察到 95 次细胞质混合（47.7%）；按其中约 50% 交配型相容计算，可育且相容配对成功率约 96%，净获 4.8 个杂合子/mm²，且交配多发生在萌发后 3 小时内、未经有丝分裂。</li><li>FACS 分选的 96 个正确配对中 19 孔长出菌落，PCR 确认 9 株为异交杂合子，与约 50% 交配型相容的预期相符；这证明剪切流分选后孢子对仍保持接触，流程可用于同宗配合的 HO+ 菌株。</li><li>作者指出当前主要限制是孢子活力而非 sCAPA 产率；未来可用活/死染料门控、提高沉积产率或增加模板并行，若亲本孢子充足并达到约 1×10⁷ CFU/mL，方法有望推广到其他酵母类群。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>酿酒酵母</td><td>Saccharomyces cerevisiae</td><td>本研究使用的二倍体模式酵母，也是食品饮料与生物燃料工业的重要宿主。</td></tr><tr><td>同宗配合</td><td>homothallism</td><td>单个孢子可通过交配型转换与自身后代交配，无需另一亲本孢子即可自交。</td></tr><tr><td>交配型转换</td><td>mating-type switching</td><td>孢子经基因转换等机制改变交配型，使其能与自身来源的细胞融合。</td></tr><tr><td>顺序毛细辅助颗粒组装</td><td>sequential capillarity-assisted particle assembly (sCAPA)</td><td>利用后退弯液面的毛细力分两步把两种微对象依次装入同一陷阱阵列。</td></tr><tr><td>孢子对</td><td>spore pair</td><td>同一微陷阱内并排捕获的两个异源孢子，是本平台促使直接交配的基本单元。</td></tr><tr><td>PDMS</td><td>polydimethylsiloxane</td><td>聚二甲基硅氧烷，用于复制微米陷阱阵列的透明弹性基底材料。</td></tr><tr><td>荧光激活细胞分选</td><td>fluorescence-activated cell sorting (FACS)</td><td>按绿色和红色荧光信号从悬液中逐颗检出双阳性孢子对，并分选入 96 孔板。</td></tr><tr><td>非转基因</td><td>non-GMO</td><td>不引入外源基因的育种路线；本文用共价孢壁染色替代转基因荧光蛋白来识别配对。</td></tr><tr><td>单倍体自交二倍体</td><td>haplo-selfed diploid</td><td>同宗配合孢子自身交配形成的二倍体，可能混在异交杂合子的筛选产物中。</td></tr><tr><td>杂种优势</td><td>heterosis</td><td>遗传背景不同的亲本杂交后，子代在生长或适应性上优于亲本的现象。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>论文报告的“96% 杂交成功率”分母是什么？为什么评估整体产出时不能把 96% 直接乘以总陷阱数？</li><li>同宗配合的 HO+ 菌株在群体交配中为何倾向于自交？sCAPA 的时空约束如何改变这一竞争，现有证据能支持到什么程度？</li><li>若要把该平台用于工业酿酒酵母的非转基因育种，你会先改进沉积产率、孢子活力还是下游分选？请用文中数字为你的排序辩护。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Classical yeast breeding is constrained by homothallic strains, whose spores switch mating type and self-fertilize before outcrossing. This preprint introduces a sequential capillarity-assisted particle assembly (sCAPA) platform that patterns spore pairs on PDMS traps in two deposition steps taking about one hour. Across two independent arrays, 46% of traps contained correct pairs; 21% of these pairs were viable, and 95 of 199 viable pairs mated within three hours. Assuming half of viable pairs are mating-type compatible, this corresponds to 96% hybridization success among compatible pairs and a net output of 4.8 hybrids per square millimetre. For non-GMO breeding, covalent Atto dye staining labels spore surfaces and FACS isolates bicolour pairs into 96-well plates; 19 wells grew, and nine were PCR-confirmed outbred hybrids. The main remaining limitation is spore viability.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue9-p8.json" data-img="../assets/papers/issue9/p8/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue9-p8-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue9-p8-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 18 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue9-p8-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue9-p7.html">← 上一篇</a><a class="btn ghost" href="../issues/issue-09.html">回到第 9 期导读 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 论文元数据经 PubMed E-utilities 核实，开放全文与图片来自 Europe PMC / PMC / 出版社开放资源 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-16 23:28 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>
