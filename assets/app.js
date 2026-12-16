@@ -379,7 +379,7 @@
       fetch("https://ntfy.sh/", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload })
         .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
         .then(function () {
-          say("已收到，谢谢你的许愿！🎉", false);
+          say("已收到，谢谢你的许愿！会在每周日更新时汇总给站主。", false);
           textEl.value = "";
           try { localStorage.removeItem("wish-draft"); } catch (e) {}
           refreshGh();
