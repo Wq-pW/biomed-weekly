@@ -34,7 +34,7 @@
 <div class="table-wrap"><table class="doc-table"><tr><th>项目</th><th>内容</th></tr><tr><td>标题</td><td>A multichaperone condensate enhances protein folding in the endoplasmic reticulum</td></tr><tr><td>中文题</td><td>内质网中的多伴侣蛋白凝聚体增强蛋白折叠</td></tr><tr><td>作者</td><td>Leder A, Mas G, Szentgyörgyi V, Jakob RP, Maier T, Spang A, Hiller S</td></tr><tr><td>期刊</td><td>Nature Cell Biology, 2025, 27(9): 1422–1430（2025-08-11 在线）</td></tr><tr><td>编号</td><td>PMID: 40789936 ｜ DOI: 10.1038/s41556-025-01730-w ｜ PMC12431857</td></tr><tr><td>链接</td><td>PubMed：https://pubmed.ncbi.nlm.nih.gov/40789936/ ｜ 开放全文：https://pmc.ncbi.nlm.nih.gov/articles/PMC12431857/</td></tr></table></div>
 <h4 class="doc-h">为什么选这篇</h4>
 <p>「相分离 / 生物分子凝聚体」是近几年最热的概念之一，但很多媒体式的介绍停在「细胞里也有液滴」这一层。这篇论文难得地把这个概念<strong>落到了大一课本里最基本的过程：内质网中的蛋白折叠</strong>。它证明：负责拆装二硫键的 PDIA6 会在内质网腔里聚成液滴，并以此为「脚手架」，把 BiP、ERdj3、PDIA1、Grp94 这些核心伴侣蛋白召集到一起，形成一个高效的折叠车间。</p>
-<p>对大一学生的意义：①它是「结构生物学 + 细胞成像 + 体外重构」三套方法的联合作战，正好演示<strong>一个结论需要多少种证据</strong>；②「凝聚体不是越强越好」——它会在内质网应激时解散，这是细胞的一种调控手段；③PDIA6 与糖尿病、肿瘤相关，这条线通向药物设计。</p>
+<p>这篇论文的意义：①它是「结构生物学 + 细胞成像 + 体外重构」三套方法的联合作战，正好演示<strong>一个结论需要多少种证据</strong>；②「凝聚体不是越强越好」——它会在内质网应激时解散，这是细胞的一种调控手段；③PDIA6 与糖尿病、肿瘤相关，这条线通向药物设计。</p>
 <h4 class="doc-h">一句话核心结论</h4>
 <p><strong>【中文】</strong> <strong>内质网中的蛋白二硫键异构酶 PDIA6 以钙离子依赖的方式相分离成凝聚体，并作为骨架招募 BiP、ERdj3、PDIA1、Grp94 等伴侣蛋白；这个「折叠车间」能提高前胰岛素等客户蛋白的折叠效率，缺失则引发内质网应激。</strong></p>
 <p><strong>【English】</strong> <strong>The ER disulfide isomerase PDIA6 phase-separates into Ca²⁺-dependent condensates that scaffold essential chaperones (BiP, ERdj3, PDIA1, Grp94); these condensates act as folding factories for clients such as proinsulin, and their loss triggers ER stress.</strong></p>
@@ -102,9 +102,31 @@
 <footer class="footer">
   <div class="wrap">
     <p>每周论文导读 · 每周日 12:00 更新 ｜ 论文元数据经 PubMed E-utilities 核实，开放全文与图片来自 Europe PMC / PMC / 出版社开放资源 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
-    <p>生成于 2026-12-16 20:43 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+    <p>生成于 2026-12-16 20:51 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
   </div>
 </footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
 <script src="../assets/app.js"></script>
 
 </body>

@@ -34,7 +34,7 @@
 <div class="table-wrap"><table class="doc-table"><tr><th>项目</th><th>内容</th></tr><tr><td>标题</td><td>Apoptosis: a basic biological phenomenon with wide-ranging implications in tissue kinetics</td></tr><tr><td>中文题</td><td>凋亡：一种具有广泛组织动力学意义的生物学基本现象</td></tr><tr><td>作者</td><td>Kerr JFR, Wyllie AH, Currie AR</td></tr><tr><td>期刊</td><td>British Journal of Cancer, 1972, 26(4): 239–257</td></tr><tr><td>编号</td><td>PMID: 4561027 ｜ DOI: 10.1038/bjc.1972.33 ｜ PMC2008650</td></tr><tr><td>链接</td><td>PubMed：https://pubmed.ncbi.nlm.nih.gov/4561027/ ｜ 开放全文：https://pmc.ncbi.nlm.nih.gov/articles/PMC2008650/</td></tr></table></div>
 <h4 class="doc-h">为什么选这篇</h4>
 <p>这是「apoptosis（凋亡）」这个词第一次出现在文献里。在此之前，病理学只承认一种细胞死亡——细胞被撑破、内容物外溢、引来炎症，也就是<strong>坏死（necrosis）</strong>。Kerr 等人从电子显微镜下看到另一种死法：细胞缩成一团、核染色质凝集、断成几个包着膜的小体，然后被邻居安静地吃掉。他们把这种现象命名为凋亡，并指出它和细胞分裂一样，是组织里每天都在发生的「正常事件」。</p>
-<p>对大一学生来说，这篇论文的价值有三层：①它是「形态学如何提出问题」的范本——没有分子试剂，只靠切片和电镜；②它第一次把「细胞数量的平衡 = 增殖 − 死亡」写成可检验的命题；③今天课本里的 caspase、Bcl-2、线虫 ced 基因、肿瘤治疗中的「促凋亡」，全都是沿着这条线长出来的。</p>
+<p>这篇论文的价值有三层：①它是「形态学如何提出问题」的范本——没有分子试剂，只靠切片和电镜；②它第一次把「细胞数量的平衡 = 增殖 − 死亡」写成可检验的命题；③今天课本里的 caspase、Bcl-2、线虫 ced 基因、肿瘤治疗中的「促凋亡」，全都是沿着这条线长出来的。</p>
 <h4 class="doc-h">一句话核心结论</h4>
 <p><strong>【中文】</strong> <strong>细胞死亡有两种：被动的坏死，和主动的、程序化的凋亡；凋亡与有丝分裂互补，共同维持组织里细胞数量的平衡，并参与胚胎发育、组织更新和肿瘤消退。</strong></p>
 <p><strong>【English】</strong> <strong>Cell death is not only passive necrosis: there is an active, programmed form — apoptosis — which complements mitosis in regulating cell populations and operates in development, tissue turnover and tumour regression.</strong></p>
@@ -103,9 +103,31 @@
 <footer class="footer">
   <div class="wrap">
     <p>每周论文导读 · 每周日 12:00 更新 ｜ 论文元数据经 PubMed E-utilities 核实，开放全文与图片来自 Europe PMC / PMC / 出版社开放资源 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
-    <p>生成于 2026-12-16 20:43 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+    <p>生成于 2026-12-16 20:51 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
   </div>
 </footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
 <script src="../assets/app.js"></script>
 
 </body>

@@ -34,7 +34,7 @@
 <div class="table-wrap"><table class="doc-table"><tr><th>项目</th><th>内容</th></tr><tr><td>标题</td><td>Whole-genome sequencing of 490,640 UK Biobank participants</td></tr><tr><td>中文题</td><td>49 万 640 名英国生物银行参与者的全基因组测序</td></tr><tr><td>作者</td><td>UK Biobank Whole-Genome Sequencing Consortium（英国生物银行全基因组测序联盟）</td></tr><tr><td>期刊</td><td>Nature, 2025, 645(8081): 692–701（2025-08-06 在线）</td></tr><tr><td>编号</td><td>PMID: 40770095 ｜ DOI: 10.1038/s41586-025-09272-9 ｜ PMC12443626</td></tr><tr><td>链接</td><td>PubMed：https://pubmed.ncbi.nlm.nih.gov/40770095/ ｜ 开放全文：https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/</td></tr></table></div>
 <h4 class="doc-h">为什么选这篇</h4>
 <p>前面三篇都在讲「一个细胞里发生了什么」，这一篇把镜头拉到人群尺度：49 万人的全基因组，一次读完。它是遗传学里「资源型论文」的典型——不提出某个新机制，而是造出一个<strong>所有人都能用的基础设施</strong>，然后展示它能回答哪些以前答不了的问题。</p>
-<p>对大一学生，这篇的价值在于三个「概念区分」：①<strong>芯片分型 vs 外显子组测序 vs 全基因组测序</strong>（WGS）各能看见什么、看不见什么；②<strong>常见变异 vs 罕见变异</strong>，以及为什么「关联」在罕见变异上要靠「折叠分析（collapsing）」而不是逐个位点；③<strong>结构变异（SV）</strong>——大段 DNA 的缺失、重复、插入，芯片根本看不见，但常常直接破坏基因。</p>
+<p>这篇论文的价值在于三个「概念区分」：①<strong>芯片分型 vs 外显子组测序 vs 全基因组测序</strong>（WGS）各能看见什么、看不见什么；②<strong>常见变异 vs 罕见变异</strong>，以及为什么「关联」在罕见变异上要靠「折叠分析（collapsing）」而不是逐个位点；③<strong>结构变异（SV）</strong>——大段 DNA 的缺失、重复、插入，芯片根本看不见，但常常直接破坏基因。</p>
 <h4 class="doc-h">一句话核心结论</h4>
 <p><strong>【中文】</strong> <strong>对 49 万英国生物银行参与者完成平均 32.5× 的全基因组测序，发现超过 10 亿个 SNP、能可靠检出结构变异与罕见变异；相比芯片与外显子组，它显著提升了关联发现与精细定位能力，并揭示出跨祖先人群的差异与新关联。</strong></p>
 <p><strong>【English】</strong> <strong>Whole-genome sequencing of 490,640 UK Biobank participants at ~32.5× coverage yields over a billion SNPs, reliable structural and rare variant calls, and substantially greater power for association discovery and fine-mapping than array or exome data, including ancestry-specific signals.</strong></p>
@@ -100,9 +100,31 @@
 <footer class="footer">
   <div class="wrap">
     <p>每周论文导读 · 每周日 12:00 更新 ｜ 论文元数据经 PubMed E-utilities 核实，开放全文与图片来自 Europe PMC / PMC / 出版社开放资源 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
-    <p>生成于 2026-12-16 20:43 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+    <p>生成于 2026-12-16 20:51 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
   </div>
 </footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
 <script src="../assets/app.js"></script>
 
 </body>

@@ -308,8 +308,98 @@
     }).catch(function () { statusEl.textContent = "搜索索引加载失败，请刷新重试。"; });
   }
 
+  /* ---------- 许愿箱 ---------- */
+  var WISH_NTFY_TOPIC = "bw-wish-7k3m9q2x";
+  var WISH_REPO = "https://github.com/Wq-pW/biomed-weekly/issues/new";
+  function initWish() {
+    var fab = document.getElementById("wish-fab");
+    var modal = document.getElementById("wish-modal");
+    if (!fab || !modal) return;
+    var closeBtn = document.getElementById("wish-close");
+    var typeBtns = $all("#wish-types .chip");
+    var textEl = document.getElementById("wish-text");
+    var contactEl = document.getElementById("wish-contact");
+    var sendBtn = document.getElementById("wish-send");
+    var copyBtn = document.getElementById("wish-copy");
+    var ghLink = document.getElementById("wish-gh");
+    var msgEl = document.getElementById("wish-msg");
+    var wtype = "内容建议";
+
+    function currentMessage() {
+      return "【" + wtype + "】" + textEl.value.trim() +
+        "\n—— 来自 " + (contactEl.value.trim() || "匿名读者") +
+        " · 页面：" + location.pathname + location.hash.replace(/&/g, "") ;
+    }
+    function refreshGh() {
+      var title = "[许愿] " + wtype;
+      var body = textEl.value.trim() + "\n\n—— " + (contactEl.value.trim() || "匿名读者") + "\n页面：" + location.href;
+      ghLink.href = WISH_REPO + "?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body) + "&labels=wish";
+    }
+    function open() {
+      modal.hidden = false;
+      fab.style.display = "none";
+      setTimeout(function () { textEl.focus(); }, 50);
+      try { textEl.value = localStorage.getItem("wish-draft") || ""; } catch (e) {}
+      refreshGh();
+    }
+    function close() {
+      modal.hidden = true;
+      fab.style.display = "";
+      try { localStorage.setItem("wish-draft", textEl.value); } catch (e) {}
+    }
+    fab.addEventListener("click", open);
+    fab.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    closeBtn.addEventListener("click", close);
+    modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) close(); });
+    typeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        typeBtns.forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        wtype = b.getAttribute("data-wtype");
+        refreshGh();
+      });
+    });
+    textEl.addEventListener("input", refreshGh);
+    contactEl.addEventListener("input", refreshGh);
+    function say(t, isErr) { msgEl.textContent = t; msgEl.className = "small " + (isErr ? "wish-err" : "wish-ok"); }
+    sendBtn.addEventListener("click", function () {
+      var text = textEl.value.trim();
+      if (text.length < 3) { say("先写几个字再发送吧～", true); textEl.focus(); return; }
+      if (text.length > 1000) { say("内容太长了，请控制在 1000 字以内。", true); return; }
+      sendBtn.disabled = true;
+      say("正在发送…", false);
+      var payload = JSON.stringify({
+        topic: WISH_NTFY_TOPIC,
+        title: "许愿箱 · " + wtype,
+        message: currentMessage(),
+        tags: ["love_letter"],
+        priority: 3
+      });
+      fetch("https://ntfy.sh/", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload })
+        .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+        .then(function () {
+          say("已收到，谢谢你的许愿！🎉", false);
+          textEl.value = "";
+          try { localStorage.removeItem("wish-draft"); } catch (e) {}
+          refreshGh();
+        })
+        .catch(function () {
+          say("没发出去（网络可能受限）。可以点「复制内容」发给站主，或点「用 GitHub Issue 提交」。", true);
+        })
+        .then(function () { sendBtn.disabled = false; });
+    });
+    copyBtn.addEventListener("click", function () {
+      var t = currentMessage();
+      if (!textEl.value.trim()) { say("还没有内容可以复制。", true); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function () { say("已复制，可以粘贴发给站主。", false); }, function () { say("复制失败，请手动选中复制。", true); });
+      } else { say("当前浏览器不支持自动复制，请手动选中复制。", true); }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
-    initTabs(); initReader(); initQuiz(); initSearch();
+    initTabs(); initReader(); initQuiz(); initSearch(); initWish();
     var y = $("#buy-me") ; // noop
     $all("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
   });

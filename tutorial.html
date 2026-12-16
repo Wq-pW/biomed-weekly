@@ -17,13 +17,13 @@
 <div class="crumbs"><a href="../index.html">首页</a> / 新手读论文保姆级教程</div>
 <article class="doc tutorial">
 <h1 class="doc-title" style="color:var(--brand)">📖 新手读论文保姆级教程</h1>
-<blockquote class="doc-quote">写给：生物医学专业大一新生，第一次读英文科研论文、不知道从哪看起。读完照着做，一篇 90 分钟能走通「读懂大意 → 看懂图 → 能讲给别人听」。<br>配套使用：<a href="../issues/basics.html">读论文与图表基本素养</a> ｜ <a href="../search.html">全站搜索</a> ｜ <a href="../issues/issue-09.html">第 9 期导读</a></blockquote>
+<blockquote class="doc-quote">第一次读英文科研论文、不知道从哪看起？读完照着做，一篇 90 分钟能走通「读懂大意 → 看懂图 → 能讲给别人听」。<br>配套使用：<a href="../issues/basics.html">读论文与图表基本素养</a> ｜ <a href="../search.html">全站搜索</a> ｜ <a href="../issues/issue-09.html">第 9 期导读</a></blockquote>
 <nav class="toc"><strong>目录</strong><a href="#prep">0. 读前准备：工具和心态</a><a href="#structure">1. 先认路：论文的骨架 IMRaD</a><a href="#three">2. 核心方法：三遍阅读法</a><a href="#title">3. 标题与摘要怎么拆</a><a href="#figures">4. 图表怎么读（最值钱的一步）</a><a href="#methods">5. 方法部分读什么</a><a href="#results">6. 结果与讨论：分清「看到了」和「以为」</a><a href="#blocked">7. 卡住了怎么办</a><a href="#after">8. 读完怎么巩固</a><a href="#week">9. 每周怎么安排（时间表）</a><a href="#pitfalls">10. 新手 10 个常见误区</a><a href="#glossary">11. 术语速查表</a><a href="#checklist">12. 读前读后检查清单</a></nav>
 
 <h2 id="prep">0. 读前准备：工具和心态</h2>
 <p><strong>你需要的东西</strong>：一台电脑或平板（屏幕大一点）、PDF 阅读器（能高亮和批注即可）、一个笔记本或文档（记生词、记问题）、这个网站的论文页（左边原页、右边中文翻译和分析）。</p>
 <ul>
-<li><strong>先接受一件事：读不懂是正常的。</strong>论文是写给同领域研究者看的，不是写给大一学生的。第一遍能看懂标题和摘要就够了。</li>
+<li><strong>先接受一件事：读不懂是正常的。</strong>论文是写给同领域研究者看的，不是写给初学者的。第一遍能看懂标题和摘要就够了。</li>
 <li><strong>不要逐词翻译。</strong>先通读一段，划出不认识的词，猜意思，再对照我们的中文翻译。把 5–8 个反复出现的关键术语抄进笔记本，比背 50 个生词有用。</li>
 <li><strong>一次只读一篇。</strong>别在手机上碎片化地刷；准备一段不被打扰的 45–90 分钟。</li>
 <li><strong>带着问题读</strong>：这篇想解决什么问题？怎么证明的？证据强不强？对我有什么用？</li>
@@ -180,9 +180,31 @@
 <footer class="footer">
   <div class="wrap">
     <p>每周论文导读 · 每周日 12:00 更新 ｜ 论文元数据经 PubMed E-utilities 核实，开放全文与图片来自 Europe PMC / PMC / 出版社开放资源 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
-    <p>生成于 2026-12-16 20:43 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+    <p>生成于 2026-12-16 20:51 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
   </div>
 </footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
 <script src="assets/app.js"></script>
 
 </body>

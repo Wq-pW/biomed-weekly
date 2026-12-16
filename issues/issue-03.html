@@ -18,12 +18,12 @@
 
 <article class="doc">
 <h2 class="doc-h">📚 每周论文导读 · 第 3 期（2026-11-01）</h2>
-<p class="doc-p"><em>读者：生物医学科学专业大一新生 ｜ 导读语言：中英双语 ｜ 交付：Word（.docx）</em></p>
+
 <p class="doc-p"><em>本期主题：神经科学 + 微生物学/传染病——两篇「改变教科书」的经典奠基论文 + 两篇 2025 年前沿论文，附原文图表与读图要点。</em></p>
 <h3 class="doc-h">本期论文一览</h3>
 <div class="table-wrap"><table class="doc-table"><tr><th><p class="doc-p">#</p></th><th><p class="doc-p">论文</p></th><th><p class="doc-p">领域</p></th><th><p class="doc-p">期刊 / 年份</p></th><th><p class="doc-p">类型</p></th><th><p class="doc-p">入门友好度</p></th></tr><tr><td><p class="doc-p">1</p></td><td><p class="doc-p">视觉皮层的感受野</p></td><td><p class="doc-p">神经科学</p></td><td><p class="doc-p">J Physiol, 1959</p></td><td><p class="doc-p">经典奠基</p></td><td><p class="doc-p">⭐⭐⭐⭐</p></td></tr><tr><td><p class="doc-p">2</p></td><td><p class="doc-p">幽门螺杆菌与胃溃疡</p></td><td><p class="doc-p">微生物学 · 消化</p></td><td><p class="doc-p">Lancet, 1984</p></td><td><p class="doc-p">经典奠基</p></td><td><p class="doc-p">⭐⭐⭐⭐</p></td></tr><tr><td><p class="doc-p">3</p></td><td><p class="doc-p">小鼠视觉皮层功能连接组（MICrONS）</p></td><td><p class="doc-p">神经科学 · 连接组学</p></td><td><p class="doc-p">Nature, 2025</p></td><td><p class="doc-p">前沿大数据资源</p></td><td><p class="doc-p">⭐⭐</p></td></tr><tr><td><p class="doc-p">4</p></td><td><p class="doc-p">噬菌体治疗多重耐药感染</p></td><td><p class="doc-p">微生物学 · 传染病</p></td><td><p class="doc-p">J Clin Invest, 2025</p></td><td><p class="doc-p">前沿综述</p></td><td><p class="doc-p">⭐⭐⭐</p></td></tr></table></div>
 <p class="doc-p"><em>阅读建议：每篇 1–1.5 小时；经典读「思想」，前沿读「数据与图」。</em></p>
-<h3 class="doc-h">使用建议：大一新生如何读论文（三遍法）</h3>
+<h3 class="doc-h">使用建议：如何读论文（三遍法）</h3>
 <p class="doc-li">• 第一遍（10 分钟）：标题 → 摘要 → 图注 → 结论，回答：这篇论文解决什么问题？</p>
 <p class="doc-li">• 第二遍（30–45 分钟）：逐段细读，配合「背景导读」和「术语表」；前沿论文先吃透图。</p>
 <p class="doc-li">• 第三遍（20 分钟）：合上论文，用自己的话复述「背景 → 问题 → 方法 → 结果 → 意义」，再答思考题。</p>
@@ -198,9 +198,31 @@
 <footer class="footer">
   <div class="wrap">
     <p>每周论文导读 · 每周日 12:00 更新 ｜ 论文元数据经 PubMed E-utilities 核实，开放全文与图片来自 Europe PMC / PMC / 出版社开放资源 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
-    <p>生成于 2026-12-16 20:43 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+    <p>生成于 2026-12-16 20:51 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
   </div>
 </footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
 <script src="../assets/app.js"></script>
 
 </body>
