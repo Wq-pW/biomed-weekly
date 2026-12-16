@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 4 · 一次读完 49 万人的基因组 · 每周论文导读</title>
+<meta name="description" content="生物医学 · 每周四篇 · 原文逐页精读 · 在线习题">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>生物医学 · 每周四篇 · 原文逐页精读 · 在线习题</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-09.html">本期导读</a><a href="../papers/issue9-p1.html">逐页精读</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-09.html">第 9 期</a> / 论文 4</div>
+<section class="paper-hero">
+  <div class="kicker">论文 4 · 遗传学 · 基因组学</div>
+  <h1>一次读完 49 万人的基因组</h1>
+  <p class="en">Whole-genome sequencing of 490,640 UK Biobank participants</p>
+  <div class="badges"><span class="badge blue">前沿 · 2025</span> <span class="badge">遗传学 · 基因组学</span></div>
+  <p class="meta-line" style="margin:10px 0 0">UK Biobank Whole-Genome Sequencing Consortium<br>Nature, 2025, 645(8081): 692–701<br>PMID 40770095 · DOI 10.1038/s41586-025-09272-9 · PMC12443626</p>
+  <div class="link-row"><a class="link-pill" href="https://pubmed.ncbi.nlm.nih.gov/40770095/" target="_blank" rel="noopener">PubMed ↗</a><a class="link-pill" href="https://doi.org/10.1038/s41586-025-09272-9" target="_blank" rel="noopener">DOI / 全文 ↗</a><a class="link-pill" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/" target="_blank" rel="noopener">PMC 原文 ↗</a></div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<hr class="doc-hr">
+<h3 class="doc-h">论文四 🧬 一次读完 49 万人的基因组（前沿 2025）</h3>
+<div class="table-wrap"><table class="doc-table"><tr><th>项目</th><th>内容</th></tr><tr><td>标题</td><td>Whole-genome sequencing of 490,640 UK Biobank participants</td></tr><tr><td>中文题</td><td>49 万 640 名英国生物银行参与者的全基因组测序</td></tr><tr><td>作者</td><td>UK Biobank Whole-Genome Sequencing Consortium（英国生物银行全基因组测序联盟）</td></tr><tr><td>期刊</td><td>Nature, 2025, 645(8081): 692–701（2025-08-06 在线）</td></tr><tr><td>编号</td><td>PMID: 40770095 ｜ DOI: 10.1038/s41586-025-09272-9 ｜ PMC12443626</td></tr><tr><td>链接</td><td>PubMed：https://pubmed.ncbi.nlm.nih.gov/40770095/ ｜ 开放全文：https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/</td></tr></table></div>
+<h4 class="doc-h">为什么选这篇</h4>
+<p>前面三篇都在讲「一个细胞里发生了什么」，这一篇把镜头拉到人群尺度：49 万人的全基因组，一次读完。它是遗传学里「资源型论文」的典型——不提出某个新机制，而是造出一个<strong>所有人都能用的基础设施</strong>，然后展示它能回答哪些以前答不了的问题。</p>
+<p>对大一学生，这篇的价值在于三个「概念区分」：①<strong>芯片分型 vs 外显子组测序 vs 全基因组测序</strong>（WGS）各能看见什么、看不见什么；②<strong>常见变异 vs 罕见变异</strong>，以及为什么「关联」在罕见变异上要靠「折叠分析（collapsing）」而不是逐个位点；③<strong>结构变异（SV）</strong>——大段 DNA 的缺失、重复、插入，芯片根本看不见，但常常直接破坏基因。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong> <strong>对 49 万英国生物银行参与者完成平均 32.5× 的全基因组测序，发现超过 10 亿个 SNP、能可靠检出结构变异与罕见变异；相比芯片与外显子组，它显著提升了关联发现与精细定位能力，并揭示出跨祖先人群的差异与新关联。</strong></p>
+<p><strong>【English】</strong> <strong>Whole-genome sequencing of 490,640 UK Biobank participants at ~32.5× coverage yields over a billion SNPs, reliable structural and rare variant calls, and substantially greater power for association discovery and fine-mapping than array or exome data, including ancestry-specific signals.</strong></p>
+<h4 class="doc-h">背景导读（读前需要知道什么）</h4>
+<ul><li><strong>遗传变异的类型</strong>：SNP（单碱基替换）、indel（小插入/缺失）、SV（结构变异：&gt;50 bp 的缺失、重复、插入、倒位）、CNV（拷贝数变异）。<strong>芯片主要看 SNP，SV 基本看不见。</strong></li><li><strong>三代测序工具的区别</strong>：芯片分型（genotyping array）便宜、覆盖常见变异，靠「已知位点」；WES（全外显子组测序）只读编码区，覆盖深但漏掉非编码与结构变异；<strong>WGS（全基因组测序）读全部 DNA</strong>，能发现新变异、SV 和非编码区变异。</li><li><strong>GWAS</strong>：全基因组关联分析——把每个常见变异的频率与疾病/性状做统计关联。它擅长「找位点」，但常见变异效应小，且往往不直接指明「哪个基因」。</li><li><strong>罕见变异与折叠分析</strong>：罕见变异在人群里频率极低，单个位点样本量不够，于是把「同一个基因内的多个罕见变异」合并起来检验（collapsing / burden test），看携带者是否更易患病。</li><li><strong>祖先多样性</strong>：大多数 GWAS 数据来自欧洲裔。不同人群的等位基因频率、连锁不平衡结构不同，直接套用会漏掉人群特异的关联。</li><li><strong>UK Biobank</strong>：英国的大型前瞻性队列，约 50 万人，含电子健康记录、影像、生化、蛋白组等多层表型——是「基因型 × 表型」研究的标杆资源。</li></ul>
+<h4 class="doc-h">方法解读（他们是怎么做的）</h4>
+<ol><li><strong>测序</strong>：Illumina NovaSeq 6000，平均覆盖 32.5×（每人至少 23.5×），另测 1,175 份重复样本做质控。</li><li><strong>变异检出</strong>：用 GraphTyper 做全样本联合 calling，另用 DRAGEN 做单样本 calling；对每个变异做质量过滤（AAscore、重复一致性）。</li><li><strong>祖先分类</strong>：用 gnomAD 数据训练的分类器，把参与者分成非洲（AFR）、德系犹太（ASJ）、东亚（EAS）、非芬兰欧洲（NFE）、南亚（SAS）等队列。</li><li><strong>关联分析</strong>：对 764 个 ICD-10 疾病编码（病例数 &gt;200）与 71 个定量表型（n&gt;1,000）做 GWAS；再做跨 5 个祖先的 meta 分析、罕见变异折叠分析（18,930 个基因 × 751 个表型）、以及 SV 关联。</li><li><strong>与既有平台对比</strong>：在相同个体上比较 WGS 与 WES、WGS 与芯片分型，量化「多发现了多少变异、多找到了多少关联」。</li></ol>
+<h4 class="doc-h">主要结果与意义</h4>
+<ul><li><strong>规模与深度</strong>：490,640 人、32.5× 覆盖；GraphTyper 检出 <strong>1,037,556,156 个 SNP</strong> 与 <strong>101,188,713 个 indel</strong>，其中 98.80% 的 SNP、96.05% 的 indel 通过可靠性过滤。</li><li><strong>比 WES 多得多</strong>：WGS 发现的变异数是 WES 的 <strong>42 倍</strong>；WES 漏掉了 69.2% 的 5′UTR 变异、89.9% 的 3′UTR 变异，即使在 ENCODE 注释的编码外显子内也漏掉 13.7%。</li><li><strong>关联发现</strong>：在 763 个二分类 + 71 个定量 GWAS 数据集中，共找到 <strong>33,123 个显著关联</strong>（P &lt; 5×10⁻⁸）。</li><li><strong>跨祖先 meta 分析</strong>：28,674 个全基因组显著关联，其中 <strong>4,760 个（16.6%）此前未见报道</strong>；126 个关联在非欧洲裔中信号更强（AFR 83 个、SAS 37 个、EAS 5 个、ASJ 1 个），例如 HBB 的 rs334——镰刀型贫血的致病变异，在非洲人群高频，因为杂合携带者对疟疾有保护作用。</li><li><strong>「人类敲除」资源</strong>：10,071 个常染色体基因有 ≥100 名杂合携带者，1,202 个基因有 ≥3 名纯合携带者（相当于天然的基因敲除个体）；在 ACMG 推荐的 81 个临床可报告基因中，找到 7,313 个 pLoF / 致病 / 可能致病变异，携带者共 51,107 人，其中 14 个基因上有 81 名纯合携带者（56 人的变异落在 MUTYH、PMS2、MSH6 等 DNA 修复基因上）。</li><li><strong>罕见变异关联</strong>：在同样的 460,552 人上做折叠分析，1,359 个基因–表型关联显著，其中 87.4% 在 WGS 与 WES 中一致，<strong>7.7%（105 个）只有 WGS 能发现</strong>，4.9%（66 个）只有 WES 能发现。</li><li><strong>结构变异</strong>：例如 PCSK9 区域检出 13 个 SV（163 人携带），把 PCSK9 功能缺失携带者总数推到 1,124 人；这些携带者的非 HDL 胆固醇平均低 1.22 个标准差——这是「抑制 PCSK9 可降胆固醇」这一药物靶点的人类遗传学证据。</li><li><strong>总体增益</strong>：相比芯片插补数据，WGS 发现的变异多 <strong>18.8 倍</strong>；相比 WES 多 <strong>40 倍以上</strong>。</li></ul>
+<p><strong>前沿在哪</strong>：不是某个基因的发现，而是「基础数据集」的换代——从「芯片 + 插补」进入「人人有全基因组」的阶段。它把罕见变异、结构变异、非编码区、跨祖先差异放进同一个可查询的资源里，任何研究者都可以拿它做二次分析。</p>
+<p><strong>为什么重要</strong>：①药物靶点验证——携带功能缺失变异的人天然「敲除」了某个基因，如果他们的表型良好，就提示抑制该基因是安全的；②精准医学——变异解读、多基因风险评分、罕见病诊断都需要这样的参照人群；③公平性——强调跨祖先分析，避免「只在欧洲人里成立」的遗传学结论。</p>
+<h4 class="doc-h">原文图表</h4>
+<figure class="doc-fig"><img class="doc-img" src="assets/papers/issue9/p4/fig-1.png" alt="变异检出概况。a：五个祖先人群（AFR、ASJ、EAS、NFE、SAS、OTH）中，每个个体检出的 SNP、indel、" loading="lazy"><figcaption><p class="doc-p"><strong>中文图注：</strong>变异检出概况。a：五个祖先人群（AFR、ASJ、EAS、NFE、SAS、OTH）中，每个个体检出的 SNP、indel、单例（singleton）变异、SV 插入/重复、SV 缺失的数量分布——各人群的峰值位置不同，说明「变异数量」本身带有祖源特征；b：按频率分bin的 SV 缺失长度（箱线图）；c：检出的 SV 总数按类型拆分——重复 262,720、插入 479,265、缺失 1,184,147，合计 1,926,132；d：不同长度尺度下的 SV 数量分布（横轴为 SM 长度分箱）。</p><p class="doc-p small muted">原文图注（节选）：Variant call sets. a, Density of per-individual number of variants split by the five populations. b, Length of SV deletions split by frequency. c, Number of variants discovered split by variant class (duplication, insertion and deletion). d, Size of SVs shown in ranges from 50 bp to 100 kb.</p><p><strong>读图要点</strong></p><ul><li><strong>a 图要看「峰的位置」而不是「峰的高度」</strong>：AFR 个体的 SNP 数峰值高于 NFE——这与非洲人群内部遗传多样性更高一致。读这类图时先问：横轴单位是什么？每条曲线代表多少人？</li><li><strong>c 图是「总量与构成」</strong>：缺失（deletion）最多（118 万），插入次之（48 万），重复最少（26 万）。这符合「缺失比插入更容易被可靠检出」的技术现实，不完全是生物学差异——读图时要区分「技术偏倚」和「真实分布」。</li><li><strong>b、d 图说明 SV 的尺度</strong>：绝大多数 SV 在几百 bp 到几 kb，长到几十 kb 的很少。这正是芯片与 WES 难以覆盖的区域。</li><li><strong>局限</strong>：SV 检出依赖测序深度与算法，重复序列区（着丝粒、端粒、串联重复）仍然困难；不同祖先的样本量差异巨大（NFE 占 93.5%），人群特异性结论要谨慎。</li></ul></figcaption></figure>
+<figure class="doc-fig"><img class="doc-img" src="assets/papers/issue9/p4/fig-2.png" alt="全基因组测序（WGS）比全外显子组测序（WES）找到更多「携带高影响变异的人」。横轴是参与人数（×10³），纵轴是「至少" loading="lazy"><figcaption><p class="doc-p"><strong>中文图注：</strong>全基因组测序（WGS）比全外显子组测序（WES）找到更多「携带高影响变异的人」。横轴是参与人数（×10³），纵轴是「至少有多少个常染色体基因，其携带 pLoF（预测功能缺失）/致病或可能致病变异的个体数 ≥ 阈值」。实线为「≥1 个携带者」，虚线依次为 ≥25、≥50、≥100 个携带者。同一人数下，WGS 曲线（红）始终高于 WES（青）。</p><p class="doc-p small muted">原文图注（节选）：Observed number of genes in carriers of heterozygous pLoF, P or LP variants in WGS and WES. The number of autosomal genes (y axis) with at least 1, 25, 50 and 100 heterozygous carriers among the number of individuals (x axis) to the total number of 452,728 participants with both WES and WGS data.</p><p><strong>读图要点</strong></p><ul><li><strong>这张图回答的是「同样的钱，哪个平台更划算」</strong>：横轴是样本量，纵轴是「找到多少可研究的基因」。人数相同时，WGS 在四条阈值曲线上都更高——意味着达到同样的统计功效，WGS 需要的样本更少。</li><li><strong>曲线上翘后趋平</strong>：随着人数增加，能新增的「基因数」越来越少（因为可及基因总数有限），这符合「边际收益递减」，也提示：继续扩样对「找新基因」的收益有限，对「看清罕见变异」仍有价值。</li><li><strong>实线 vs 虚线的间距</strong>体现了「携带者阈值」的影响：要求 ≥100 个携带者时，能研究的基因数从约 16,000 掉到约 13,000（WGS），说明「高频高影响」的基因是少数。</li><li><strong>局限</strong>：这是同一批样本的两套测序结果对比，WGS 覆盖更均匀更深，天然有优势；且「基因数」不等于「关联数」，真正能解释疾病的基因还要经过统计与功能验证。</li></ul></figcaption></figure>
+<h4 class="doc-h">术语表</h4>
+<div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>全基因组测序</td><td>whole-genome sequencing (WGS)</td><td>对全部 DNA 序列进行测序，覆盖编码区与非编码区，可检出结构变异</td></tr><tr><td>全外显子组测序</td><td>whole-exome sequencing (WES)</td><td>只测编码外显子，覆盖深但漏掉非编码区与多数结构变异</td></tr><tr><td>基因分型芯片</td><td>genotyping array</td><td>检测预先设计的已知位点，便宜、适合大样本常见变异研究</td></tr><tr><td>结构变异</td><td>structural variant (SV)</td><td>长度 &gt;50 bp 的缺失、插入、重复、倒位等基因组改变</td></tr><tr><td>全基因组关联分析</td><td>GWAS</td><td>在全基因组范围内检验每个常见变异与疾病/性状的统计关联</td></tr><tr><td>折叠分析</td><td>collapsing / burden test</td><td>把一个基因内的多个罕见变异合并检验，提升罕见变异研究的功效</td></tr><tr><td>功能缺失变异</td><td>loss-of-function (LoF) variant</td><td>导致蛋白功能完全或部分丧失的变异，如无义突变、移码突变</td></tr><tr><td>人类敲除</td><td>human knockout</td><td>天然携带某基因纯合功能缺失变异的个体，是研究基因功能的天然模型</td></tr><tr><td>全基因组显著</td><td>genome-wide significant (GWS)</td><td>P &lt; 5×10⁻⁸，经多重检验校正后的显著阈值</td></tr><tr><td>连锁不平衡</td><td>linkage disequilibrium (LD)</td><td>相邻变异一起遗传的倾向，决定了 GWAS 能否精细定位</td></tr></table></div>
+<h4 class="doc-h">思考题</h4>
+<ol><li>WGS 发现的变异数是 WES 的 42 倍，但论文强调「关联发现」的提升远没有 42 倍。为什么「更多变异」不等于「更多结论」？（提示：样本量、统计功效、效应大小）</li><li>为什么跨祖先的 meta 分析能发现只在欧洲人群中做不出来的关联？请用 HBB/镰刀型贫血的例子说明「人群历史如何塑造等位基因频率」。</li><li>如果你是药企的遗传学负责人，看到「1,124 人携带 PCSK9 功能缺失变异、胆固醇低 1.22 SD」，你会怎么设计下一步？请列出三个需要验证的问题。</li></ol>
+<h4 class="doc-h">English Key Points</h4>
+<p>The UK Biobank Whole-Genome Sequencing Consortium reports whole-genome sequencing of 490,640 participants at a mean coverage of 32.5×, yielding more than one billion SNPs and 101 million indels, and about 1.9 million structural variants. Compared with exome and array data, WGS captures far more rare, non-coding and structural variation: 42-fold more variants than WES and 18.8-fold more than imputed array data, with better fine-mapping. Association analyses identified 33,123 significant associations, and a cross-ancestry meta-analysis found 28,674 genome-wide significant associations, 16.6% of them previously unreported, including ancestry-specific signals such as HBB rs334. The resource also enables &#x27;human knockout&#x27; analyses, rare-variant collapsing studies and drug-target validation, and it exemplifies how large sequencing resources shift human genetics from candidate genes to population-scale inference.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="data/papers/issue9-p4.json" data-img="assets/papers/issue9/p4/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 18 页（含扩展数据、报告摘要））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="data/papers/issue9-p4-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue9-p3.html">← 上一篇</a><a class="btn ghost" href="../issues/issue-09.html">回到第 9 期导读 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 论文元数据经 PubMed E-utilities 核实，开放全文与图片来自 Europe PMC / PMC / 出版社开放资源 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-16 20:20 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
