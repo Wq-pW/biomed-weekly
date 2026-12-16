@@ -1,12 +1,21 @@
 {
  "topic": "bw-wish-7k3m9q2x",
- "updated": "2026-12-16T13:05:12Z",
+ "updated": "2026-12-16T13:06:28Z",
  "wishes": [
   {
    "id": "Z5Bs6heaJyRy",
    "time": 1797425808,
    "title": "许愿箱 · 内容建议",
    "message": "【内容建议】测试许愿：想读一篇关于 mRNA 疫苗的综述（来自自动验证）\n—— 来自 匿名读者 · 页面：/biomed-weekly/",
+   "tags": [
+    "love_letter"
+   ]
+  },
+  {
+   "id": "41tpUj4JnMyH",
+   "time": 1797426372,
+   "title": "许愿箱 · 功能建议",
+   "message": "【功能建议】测试：希望每周导读加一个“术语小测”小游戏。\n—— 来自 测试同学 · 页面：/biomed-weekly/papers/issue9-p3.html",
    "tags": [
     "love_letter"
    ]
