@@ -178,8 +178,138 @@
     });
   }
 
+  /* ---------- 全站搜索 ---------- */
+  function initSearch() {
+    var form = document.getElementById("search-form");
+    var input = document.getElementById("search-input");
+    var resultsEl = document.getElementById("search-results");
+    if (!form || !input || !resultsEl) return;
+    var statusEl = document.getElementById("search-status");
+    var chips = $all("#search-chips .chip");
+    var sortSel = document.getElementById("search-sort");
+    var entries = [], typeFilter = "all", sortMode = "relevance";
+
+    function norm(s) { return String(s == null ? "" : s).toLowerCase(); }
+    function termsOf(q) {
+      var t = String(q || "").trim();
+      t = t.replace(/第\s*(\d+)\s*期/g, "第$1期").replace(/issue\s*(\d+)/gi, "第$1期");
+      return t.split(/\s+/).filter(Boolean).map(norm);
+    }
+    function field(entry, name) {
+      if (name === "title") return norm((entry.title || "") + " " + (entry.title_en || ""));
+      if (name === "meta") return norm((entry.meta || "") + " " + ((entry.tags || []).join(" ")));
+      return norm(entry.text || "");
+    }
+    function scoreEntry(e, terms) {
+      var total = 0, title = field(e, "title"), meta = field(e, "meta"), text = field(e, "text");
+      for (var i = 0; i < terms.length; i++) {
+        var t = terms[i], sc = 0;
+        var mIssue = /^第(\d+)期$/.exec(t);
+        if (mIssue && e.issue === parseInt(mIssue[1], 10)) sc += 16;
+        if (/^(19|20)\d{2}$/.test(t)) {
+          if (String(e.year || "") === t || (e.date || "").indexOf(t) === 0) sc += 10;
+        }
+        if (title.indexOf(t) >= 0) sc += 12;
+        else if (meta.indexOf(t) >= 0) sc += 7;
+        else if (text.indexOf(t) >= 0) {
+          var cnt = text.split(t).length - 1;
+          sc += 3 + Math.min(cnt, 6);
+        }
+        if (sc === 0) return -1;
+        total += sc;
+      }
+      if (e.type === "paper") total += 1;
+      return total;
+    }
+    function escRe(x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+    function hl(s, terms) {
+      var out = esc(s);
+      terms.forEach(function (t) {
+        if (!t) return;
+        var tt = t.replace(/^第(\d+)期$/, "$1");
+        try {
+          var re = new RegExp(escRe(tt), "gi");
+          out = out.replace(re, function (m) { return "<mark>" + m + "</mark>"; });
+        } catch (err) {}
+      });
+      return out;
+    }
+    function snippet(e, terms) {
+      var raw = String(e.text || "");
+      var low = norm(raw), pos = -1;
+      for (var i = 0; i < terms.length; i++) {
+        var p = low.indexOf(terms[i]);
+        if (p >= 0) { pos = p; break; }
+      }
+      var start = 0, end = Math.min(raw.length, 150);
+      if (pos > 60) { start = pos - 50; end = Math.min(raw.length, start + 170); }
+      var snip = raw.slice(start, end).replace(/\s+/g, " ");
+      return (start > 0 ? "…" : "") + hl(snip, terms) + (end < raw.length ? "…" : "");
+    }
+    var TYPE_LABEL = { paper: "论文", page: "原文页", issue: "期刊" };
+    function run() {
+      var q = input.value.trim();
+      var terms = termsOf(q);
+      if (!terms.length) {
+        statusEl.textContent = "输入关键词开始搜索（支持中文、英文、期号、年份、作者）。";
+        resultsEl.innerHTML = "";
+        return;
+      }
+      var hits = [];
+      entries.forEach(function (e) {
+        if (typeFilter !== "all" && e.type !== typeFilter) return;
+        var sc = scoreEntry(e, terms);
+        if (sc > 0) hits.push({ e: e, score: sc });
+      });
+      if (sortMode === "relevance") hits.sort(function (a, b) { return b.score - a.score; });
+      else if (sortMode === "newest") hits.sort(function (a, b) { return (b.e.date || "").localeCompare(a.e.date || ""); });
+      else if (sortMode === "oldest") hits.sort(function (a, b) { return (a.e.date || "").localeCompare(b.e.date || ""); });
+      else if (sortMode === "issue_desc") hits.sort(function (a, b) { return (b.e.issue || 0) - (a.e.issue || 0); });
+      else if (sortMode === "issue_asc") hits.sort(function (a, b) { return (a.e.issue || 0) - (b.e.issue || 0); });
+      statusEl.textContent = "「" + q + "」：找到 " + hits.length + " 条结果";
+      if (!hits.length) {
+        resultsEl.innerHTML = '<div class="card"><p>没有找到匹配内容。建议：换更短的关键词（如「凋亡」而不是整句）、英文缩写（PDIA6 / WGS）、或用「第 9 期」「2025」按期/年份找。</p></div>';
+        return;
+      }
+      var html = hits.slice(0, 80).map(function (h) {
+        var e = h.e;
+        var badge = '<span class="badge ' + (e.type === "paper" ? "blue" : (e.type === "page" ? "" : "gold")) + '">' + TYPE_LABEL[e.type] + "</span>";
+        return '<article class="result card">' +
+          '<div class="result-head">' + badge + '<h3><a href="' + esc(e.url) + '">' + hl(e.title || "", terms) + "</a></h3></div>" +
+          '<div class="meta small muted">' + hl(e.meta || "", terms) + "</div>" +
+          '<p class="result-snip">' + snippet(e, terms) + "</p></article>";
+      }).join("");
+      resultsEl.innerHTML = (hits.length > 80 ? '<p class="small muted">只显示前 80 条，请缩小关键词范围。</p>' : "") + html;
+      try {
+        var qs = "?q=" + encodeURIComponent(q) + (typeFilter !== "all" ? "&type=" + typeFilter : "") + (sortMode !== "relevance" ? "&sort=" + sortMode : "");
+        history.replaceState(null, "", qs);
+      } catch (err) {}
+    }
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        chips.forEach(function (x) { x.classList.remove("active"); });
+        c.classList.add("active");
+        typeFilter = c.getAttribute("data-type");
+        run();
+      });
+    });
+    if (sortSel) sortSel.addEventListener("change", function () { sortMode = sortSel.value; run(); });
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
+    var params = new URLSearchParams(location.search);
+    if (params.get("q")) input.value = params.get("q");
+    if (params.get("type")) {
+      typeFilter = params.get("type");
+      chips.forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-type") === typeFilter); });
+    }
+    if (params.get("sort") && sortSel) { sortMode = params.get("sort"); sortSel.value = sortMode; }
+    fetch("data/search-index.json").then(function (r) { return r.json(); }).then(function (d) {
+      entries = d.entries || [];
+      run();
+    }).catch(function () { statusEl.textContent = "搜索索引加载失败，请刷新重试。"; });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
-    initTabs(); initReader(); initQuiz();
+    initTabs(); initReader(); initQuiz(); initSearch();
     var y = $("#buy-me") ; // noop
     $all("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
   });

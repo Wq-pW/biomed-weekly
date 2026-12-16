@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>搜索 · 每周论文导读</title>
+<meta name="description" content="生物医学 · 每周四篇 · 原文逐页精读 · 在线习题">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="index.html">📚 每周论文导读 <small>生物医学 · 每周四篇 · 原文逐页精读 · 在线习题</small></a>
+  <nav class="nav"><a href="index.html">首页</a><a href="tutorial.html">新手教程</a><a href="search.html">搜索</a><a href="issues/issue-09.html">本期导读</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="index.html">首页</a> / 搜索</div>
+<section class="card search-hero">
+  <h1 style="margin:0 0 6px;color:var(--brand)">🔎 全站搜索</h1>
+  <p class="small muted" style="margin:0 0 10px">可按内容关键词、主题、期号（如「第 8 期」）、年份（如「2025」）、作者（如「Kerr」）查找：论文、原文逐页翻译、整期导读都会出现在结果里。</p>
+  <form class="search-form dark-font" id="search-form" role="search">
+    <input type="search" id="search-input" name="q" placeholder="输入关键词，例如：凋亡 / PDIA6 / CRISPR / 第 8 期 / 2025 / Kerr" aria-label="搜索">
+    <button class="btn" type="submit">搜索</button>
+  </form>
+  <div class="search-opts">
+    <div class="chips" id="search-chips">
+      <button class="chip active" data-type="all">全部</button>
+      <button class="chip" data-type="paper">论文</button>
+      <button class="chip" data-type="page">原文页</button>
+      <button class="chip" data-type="issue">期刊</button>
+    </div>
+    <label class="small muted">排序
+      <select id="search-sort">
+        <option value="relevance">相关度</option>
+        <option value="newest">时间最新</option>
+        <option value="oldest">时间最早</option>
+        <option value="issue_desc">期号从新到旧</option>
+        <option value="issue_asc">期号从旧到新</option>
+      </select>
+    </label>
+  </div>
+</section>
+<div id="search-status" class="small muted" style="margin:14px 2px"></div>
+<div id="search-results"></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 论文元数据经 PubMed E-utilities 核实，开放全文与图片来自 Europe PMC / PMC / 出版社开放资源 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-16 20:43 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+
+</body>
+</html>
