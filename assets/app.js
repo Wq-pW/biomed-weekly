@@ -322,6 +322,7 @@
     var sendBtn = document.getElementById("wish-send");
     var copyBtn = document.getElementById("wish-copy");
     var ghLink = document.getElementById("wish-gh");
+    var mailLink = document.getElementById("wish-mail");
     var msgEl = document.getElementById("wish-msg");
     var wtype = "内容建议";
 
@@ -334,6 +335,7 @@
       var title = "[许愿] " + wtype;
       var body = textEl.value.trim() + "\n\n—— " + (contactEl.value.trim() || "匿名读者") + "\n页面：" + location.href;
       ghLink.href = WISH_REPO + "?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body) + "&labels=wish";
+      if (mailLink) mailLink.href = "mailto:13212136037@163.com?subject=" + encodeURIComponent("[许愿箱] " + wtype) + "&body=" + encodeURIComponent(currentMessage());
     }
     function open() {
       modal.hidden = false;
