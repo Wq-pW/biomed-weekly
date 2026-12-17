@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 13 · N-of-1 替代终点：为个体选对治疗 · 每周论文导读</title>
+<meta name="description" content="生物医学 · 论文精读 · 原文逐页翻译 · 在线习题">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>生物医学 · 论文精读 · 原文逐页翻译 · 在线习题</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-09.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-09.html">第 9 期</a> / 论文 13</div>
+<section class="paper-hero">
+  <div class="kicker">论文 13 · 统计学 · 个体化治疗决策</div>
+  <h1>N-of-1 替代终点：为个体选对治疗</h1>
+  <p class="en">N-of-1 Surrogacy: Evaluating and Learning Surrogate Maps for Individual-level Treatment Decisions</p>
+  <div class="badges"><span class="badge arxiv">arXiv · 2026</span> <span class="badge">统计学 · 个体化治疗决策</span> <span class="badge arxiv">arXiv 分区：stat.ML · cs.LG</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Julia Kostin, Christina Heinze-Deml, Felix Schur, Guillermo Sapiro, Andrew C. Miller, Sorawit Saengkyongam<br>arXiv preprint arXiv:2612.26783 (2026)<br>arXiv:2612.26783 ｜ 主分区 stat.ML ｜ 交叉 cs.LG</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.26783v1" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.26783v1" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇 <strong>arXiv 预印本（v1，2026-12-16，尚未经同行评审）</strong> 抓住了一个常被忽视的错位：替代终点的验证几乎都在群体平均效应层面进行，但 N-of-1 要回答的是「对这个人，哪种治疗更好」。作者用「个体层面遗憾」把问题变成可检验的排序目标，并以可穿戴健康数据展示：预测结局更准的替代映射，未必更会为个体选治疗。</p>
+<p>对做因果推断、生存分析或数字健康的人，这篇文章的价值在于一条完整链路：<strong>定义 → 可识别性 → 插补估计 → 泛化条件 → 学习</strong>。假设 2（潜在类型可恢复）与假设 3（完全中介）都不轻，案例本身也是观察性研究；但论文把假设违背下的敏感性分析、合成实验和失败案例一并交代，很适合用来练习「结论究竟依赖什么」。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>论文用替代映射诱导治疗策略的个体层面遗憾来刻画个体层面替代性，在可识别条件下用结局插补从观察性数据估计它，并表明加性混杂下因果替代映射最优。</p>
+<p><strong>【English】</strong>The paper formalizes individual-level surrogacy as the regret of a surrogate-map-induced treatment policy, identifies and estimates this regret from observational data through outcome imputation, and shows that the causal surrogate map is optimal under additive confounding.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>N-of-1 试验是在单个个体内随机或依次尝试多种治疗的实验设计，常被视为个体化治疗决策的金标准；但长期结局（如寿命、慢性病发病）往往延迟、昂贵或每人最多只能观察一次，因此决策只能依赖较早可测的替代结局。</li><li>现有替代性验证几乎都面向群体：Prentice 统计准则、Freedman 的治疗效应比例、元分析的试验层面 R²_trial，以及主替代性、强替代性等，都相对于群体平均治疗效应定义；论文的例 2 说明群体层面替代性与个体层面替代性互不蕴含。</li><li>高维中间测量需要压成一个标量：替代指数 f_SI(s,x)=E[Y|S=s,X=x] 是给定替代响应与协变量时长期结局的最佳预测器，但相关文献通常在 Prentice 条件与跨研究可迁移性下讨论它，目标是估计平均治疗效应。</li><li>与 CATE 或个体化治疗规则（ITR）的区别：CATE 规则只根据治疗前协变量从固定治疗集中选治疗；在 N-of-1 设定中，决策发生在观察到该个体对多个治疗的替代响应之后，而且替代映射必须能用于没有结局数据的新治疗。</li><li>核心难点在于 N-of-1 受试者的长期潜在结局不可观测，且存在无法靠协变量消除的潜在混杂 U^j；因此这里要评估的是「对这个人而言哪种治疗更好」的排序问题，而不是校准效应大小。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>定义：目标是 μ^j(a)=E_j[Y^j(a)] 的个体内真实排序；替代映射 f(S,X) 诱导治疗策略 π_f。定义 2 的个体层面遗憾 r_j(f) 对受试者尝试过的每一对治疗计算「按替代值所选治疗相对该对最佳治疗的损失」，再在所有治疗对上取平均。</li><li>识别：假设 1（支撑包含）保证个体替代响应落在群体研究支撑内，假设 2 要求潜在类型 U^j 在个体内稳定且可由 (A,X,S) 恢复。用群体结局回归在个体替代响应上取期望得到伪结局 μ̃^j(a)=E_j[m_obs(a,X^j,S^j(a))]；定理 1 证明 μ^j(a)=μ̃^j(a)，进而 r_j(f)=r̃_j(f)。</li><li>估计：算法 1 先在独立样本 D_obs 上拟合结局模型 m_obs，再对每名 N-of-1 受试者及每个治疗插补伪结局、计算替代值 f(S^j(a),X^j)，对每对治疗按替代值选优并算遗憾，最后对治疗对与受试者平均；命题 2 的误差界 |r̂_j(f)−r_j(f)|≤2max_a|e_j(a)| 给出一致性。</li><li>泛化到新治疗：假设 3（完全中介）要求治疗只通过完整替代向量 S 影响结局；定理 2 在评估受试者满足假设 1–2、测试受试者潜在类型稳定且 Q^tst≪Q^eval 下，保证零伪遗憾推出零测试遗憾；若密度上界为 B，则 R^tst(f)≤B·R̃^eval(f)。</li><li>学习：有 N-of-1 训练数据时可以直接做训练时伪遗憾最小化（式 9）；仅有观察性数据时，比较替代指数与因果替代映射 f_causal(s,x)=E[Y|X=x,do(S=s)]。定理 3 表明在加性混杂（假设 4）下因果映射对每个受试者零遗憾，可用 IV 或控制函数估计；命题 1 说明非加性交互时观察性数据无法确定唯一最佳映射。</li><li>扩展与实证：附录 C 把识别推广到个体内变化协变量 X=(X_fix,X_rand)（假设 5–7，并给出线性 Cox 简化）；第 5 节与附录 D 使用结局和条件期望可闭式计算的合成 DGP（κ 控制 S×U 交互，σ_S 控制潜在类型噪声）；第 6 节在 AHMS 上用 20 折交叉拟合比较固定标志物、PPG 嵌入以及未调整、调整和控制函数 Cox 映射。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>群体有效不等于个体有效：例 2 中 f_pop 的 R²_trial=1，却在每个受试者上都选到更差的治疗；f_het 的 R²_trial=0，却对每个受试者零遗憾。例 3 取 κ=0、2&lt;c&lt;3 时，替代指数正确判断平均效应符号，却对每个低响应者错排治疗（r_j=1），因果映射则对两类都正确。</li><li>识别与有限样本：合成实验中（n_eval 从 5k 增至 1M），加性混杂下正确设定的合并 probit 的遗憾估计 MAE 随 n_eval 增大而消失；非加性混杂下正确设定的二次 probit 能恢复 f_SI、f_causal 与随机映射的真实遗憾，probit 类模型在各样本量下都能正确排序候选映射。</li><li>固定生物标志物（图 4a）：六项可穿戴生物标志物全部优于随机映射；VO2max 与静息心率在 ≥3 个月的变化窗口上遗憾最低，且 VO2max 的替代性随窗口时长增加而改善。</li><li>学习映射（图 4b）：仅用可穿戴指标拟合的映射在 0、3、9 个月窗口遗憾最低，12 个月时也属最佳；调整 Cox 模型与控制函数映射通常优于未调整替代指数，短窗口改善更明显；PPG 嵌入扩充大多无改善，仅 PPG 映射始终较差。</li><li>预测能力与个体排序的背离（图 5）：三个调整 Cox 映射的留出 C-index 相近，仅指标映射 C-index 最低，却同时具有最低的个体层面遗憾；这说明长期结局预测性能不能替代个体层面替代性评估。</li><li>假设违背消融（附录 D.5）：潜在类型噪声 σ_S 在加性混杂（κ=0）下与遗憾误差呈非单调关系——既损害类型恢复，又给 S 增加与治疗无关的去偏信号；在交互混杂（κ=1）下误差随 σ_S 单调增大，此时正确设定的二次 probit MAE 最低为 0.021。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>N-of-1 试验</td><td>N-of-1 trial</td><td>在单个个体内依次或随机暴露于多种治疗的设计；本文用它观察替代响应，长期结局 Y^j 通常不可得。</td></tr><tr><td>替代结局</td><td>surrogate outcome</td><td>较早、较便宜或可重复测量的中间结局，用来代替延迟、昂贵或每人最多只能观察一次的主要结局。</td></tr><tr><td>替代映射</td><td>surrogate map</td><td>可测函数 f(S,X)，把替代向量与协变量压成标量，并按 E_j[f(S^j(a),X^j)] 排序个体尝试过的治疗。</td></tr><tr><td>个体层面替代性</td><td>individual-level surrogacy</td><td>替代映射能否为每个个体正确排序其尝试过的治疗；本文用个体层面遗憾 r_j(f) 衡量它，而不要求校准效应大小或估计平均效应。</td></tr><tr><td>个体层面遗憾</td><td>individual-level regret</td><td>对受试者尝试过的每一对治疗，按替代策略所选治疗相对该对更优者的期望潜在结局损失，再对所有治疗对取平均。</td></tr><tr><td>结局插补</td><td>outcome imputation</td><td>用群体观察性研究的结局回归 m_obs 在个体替代响应处取值并平均，构造伪结局 μ̃^j(a)=E_j[m_obs(a,X^j,S^j(a))]；定理 1 保证它识别 μ^j(a)。</td></tr><tr><td>可识别性</td><td>identifiability</td><td>在假设 1（支撑包含）与假设 2（潜在类型稳定且可恢复）下，不可观测的 μ^j(a) 与真实遗憾等于可由观测数据计算的伪结局与伪遗憾。</td></tr><tr><td>潜在类型</td><td>latent type</td><td>驱动个体异质性的未观测变量 U^j（如生理或遗传特征）；假设 2 要求它在个体内稳定且由 (A,X,S) 可恢复，但不要求无混杂。</td></tr><tr><td>完全中介</td><td>full mediation</td><td>假设 3：治疗只通过完整替代向量 S 影响结局，没有直接边 A→Y；这是泛化到新治疗并让治疗成为有效工具变量的关键。</td></tr><tr><td>替代指数</td><td>surrogate index</td><td>f_SI(s,x)=E[Y|S=s,X=x]，给定替代响应与协变量时长期结局的最佳预测器；例 3 说明它可能群体有效但个体排序失败。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>论文为何用「成对治疗遗憾的平均」而不是「在全部治疗集合 A^j 上未选中最佳治疗的损失」？这种选择对定理 2 的泛化条件和案例解释各有什么影响？</li><li>假设 2 的「潜在类型可由 (A,X,S) 恢复」在 N-of-1 设定中意味着什么？若它被违背，伪遗憾本身和替代映射之间的比较分别会受到什么影响？附录 B.3 的敏感性分析如何使用？</li><li>替代指数 f_SI 是给定 (S,X) 时 Y 的最佳预测器，为什么仍可能不是好的个体层面替代映射？结合 AHMS 的 C-index 与遗憾结果，说明什么时候不应按预测指标挑选替代映射。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This preprint (arXiv:2612.26783v1, not yet peer reviewed) studies how to evaluate and learn surrogate maps for treatment decisions within a single person. It defines individual-level regret as the average loss from following a surrogate-map-induced treatment ranking over all treatment pairs tried by that person. Because long-term counterfactuals are unobserved, the authors impute potential outcome means from a population outcome regression evaluated at the subject&#x27;s own surrogate responses. Under support inclusion and recoverability and stability of the latent type, this pseudo-regret identifies the true individual-level regret. They give a consistent plug-in estimator, conditions for generalizing to new treatments under full mediation, and learning results: the causal surrogate map has zero regret under additive confounding, whereas observational data alone cannot determine a best map in general. Synthetic experiments and the Apple Heart and Movement Study illustrate the framework, showing that predictive accuracy and individual-level treatment ranking can diverge.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue9-p13.json" data-img="../assets/papers/issue9/p13/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue9-p13-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue9-p13-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 38 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue9-p13-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue9-p12.html">← 上一篇</a><a class="btn ghost" href="issue9-p14.html">下一篇 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 论文元数据经 PubMed E-utilities 核实，开放全文与图片来自 Europe PMC / PMC / 出版社开放资源 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-17 12:59 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>

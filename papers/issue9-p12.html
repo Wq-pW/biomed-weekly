@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 12 · 单分子对的量子相干能量转移 · 每周论文导读</title>
+<meta name="description" content="生物医学 · 论文精读 · 原文逐页翻译 · 在线习题">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>生物医学 · 论文精读 · 原文逐页翻译 · 在线习题</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-09.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-09.html">第 9 期</a> / 论文 12</div>
+<section class="paper-hero">
+  <div class="kicker">论文 12 · 化学 · 物理化学</div>
+  <h1>单分子对的量子相干能量转移</h1>
+  <p class="en">Spatiotemporal observation of quantum coherent energy transfer in a single donor-acceptor molecular pair</p>
+  <div class="badges"><span class="badge arxiv">arXiv · 2026</span> <span class="badge">化学 · 物理化学</span> <span class="badge arxiv">arXiv 分区：physics.chem-ph</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Caiyun Chen, Michele Pisarra, Giulio Cerullo, Klaus Kern, Fernando Martin, Manish Garg<br>arXiv preprint arXiv:2612.24529 (2026)<br>arXiv:2612.24529 ｜ 主分区 physics.chem-ph ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.24529" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.24529" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本把长期争论的“电子相干还是振动耦合”问题，落实到一个可逐原子调节的模型体系：<strong>单个 PtPc 给体与单个 ZnPc 受体</strong>。作者不只报告振荡，还通过双脉冲波包干涉同时读出周期、相位与退相干时间，并用约2.1 nm到约1.4 nm的间距扫描把周期、谱峰移动和强耦合离域态串成一条证据链。</p>
+<p>更难得的是，论文把实验、TDSE/TDDFT 模拟和波包重构放在同一套时间分辨框架中，既适合讲解量子拍、波包干涉和 STM 近场激发，也给出了“如何从时域信号提取相干信息”的清晰范例。阅读时请注意，它仍是 arXiv 预印本，<strong>未经同行评审</strong>，TDDFT 跃迁能也只有定性一致性。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>作者用超快 STM 波包干涉直接观测单个 PtPc 给体与单个 ZnPc 受体之间长达约800 fs的激子波状能量振荡，并发现把间距从约2.1 nm缩至约1.4 nm可使慢拍周期由约100 fs缩短至约70 fs，而在约1.42 nm强耦合时还会出现离域激子态和约830 fs的长退相干。</p>
+<p><strong>【English】</strong>Using ultrafast STM wave-packet interferometry, the authors directly observe long-lived, wavelike exciton-mediated energy transfer between a single PtPc donor and a single ZnPc acceptor, with an oscillation period and coherence time tuned by intermolecular separation.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>光合作用的光捕获复合体可将激发能汇聚到反应中心；关于这种传递能否依靠电子态之间的量子相干以波状方式进行，长期存在争论。</li><li>二维电子光谱报道的长寿命振荡曾被视为电子相干证据，但环境涨落、振动电子耦合与系综平均使解释复杂化，需要单分子时空测量来区分。</li><li>STM 已能在实空间研究酞菁异质二聚体的非相干与相干能量转移，但此前多为稳态研究，缺少明确的飞秒时间信息。</li><li>金属酞菁 PtPc 与 ZnPc 具有不同光学带隙和相似尺寸，适合在 NaCl/Ag(111) 上由针尖精确排布并选择性激发。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>超高真空、液氦温度的 STM：Ag 纳米针尖与 Ag(111)/三层 NaCl 基底，热蒸发单分子，依靠 STM 形貌选择分子对、间距和针尖位置。</li><li>光学链路：超宽带 Ti:Sa 振荡器经光子晶体光纤展宽和啁啾镜压缩，滤波至约610–675 nm，得到约10 fs的双脉冲并聚焦到 STM 结。</li><li>探测：针尖按预设位置靠近后采用开环反馈，记录激光诱导隧穿电流随 pulse-1 与 pulse-2 延迟的变化，用 FFT 提取快、慢相干峰。</li><li>理论：TDDFT 给出激发态能量和跃迁偶极矩；TDSE 求解双脉冲下的含时响应，用两个点偶极模拟针尖局域场，并以局部积分近似针尖收集电流。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>单分子对照：PtPc 的快速量子拍周期约2.12 fs、T2约790 fs；ZnPc 约2.17 fs、T2约350 fs。两者都远快于分子间慢拍，且裸 NaCl 上的信号约20 fs内消失。</li><li>给体激发、受体响应：d≈2.2 nm 时只像孤立 PtPc；d≈1.69 和1.56 nm 时光电流与 FFT 同时出现 PtPc、ZnPc 特征，并多出周期约70–80 fs、持续超过600 fs的慢拍，对应约50 meV能差。</li><li>间距调控：d从约2.08 nm减至约1.42 nm，慢拍周期从约100 fs缩短为约70 fs；ZnPc 峰增强并红移，PtPc 峰减弱并蓝移；d&gt;2.1 nm时没有转移信号。</li><li>强耦合与重构：约1.42 nm时出现 Edimer/E&#x27;dimer 离域态，T2约830 fs，ZnPc 上方也能测到长寿命慢拍；由 φ(τ) 与谱振幅重构的快照显示波包在260与300 fs处相消，每半周期反向。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>给体</td><td>donor</td><td>本文中光学带隙较高的 PtPc（约1951 meV），先被局域光激发，再把激发能转移给 ZnPc。</td></tr><tr><td>受体</td><td>acceptor</td><td>光学带隙较低的 ZnPc（约1905 meV），接收来自 PtPc 的激发能。</td></tr><tr><td>扫描隧道显微镜</td><td>scanning tunneling microscope (STM)</td><td>利用金属针尖与导电基底之间的隧穿电流成像和局域探测；本文把它与超快激光结合做时间分辨测量。</td></tr><tr><td>量子拍</td><td>quantum beat</td><td>两个能级相干叠加时，干涉强度随时间出现的周期调制；周期由能级差决定。</td></tr><tr><td>激子波包</td><td>excitonic wavepacket</td><td>多个激子态的相干叠加；本文重构其在 PtPc 与 ZnPc 之间的往返运动。</td></tr><tr><td>波包干涉术</td><td>wavepacket interferometry</td><td>用一对时间延迟、相位相干的超短脉冲先后激发，借光电流对延迟的干涉响应测量能级差和相干时间。</td></tr><tr><td>退相干时间</td><td>decoherence time (T2)</td><td>相位关系衰减到 e⁻¹ 所对应的特征时间；本文由振荡包络拟合得到。</td></tr><tr><td>离域态</td><td>delocalized state</td><td>电子激发跨越两个分子的状态；约1.42 nm强耦合时出现，使给体与受体的区分变弱。</td></tr><tr><td>时间依赖密度泛函理论</td><td>time-dependent density functional theory (TD-DFT/TDDFT)</td><td>计算激发态能量、跃迁偶极矩和跃迁密度的第一性原理方法；本文用于输入 TDSE 模拟。</td></tr><tr><td>时间依赖薛定谔方程</td><td>time-dependent Schrödinger equation (TDSE)</td><td>对给定能级和光场求解波函数随时间的演化；本文用于模拟局域光电流和波包运动。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>如果把分子间距进一步压小，如何区分离域激子态与真正的分子间电荷转移态？</li><li>怎样用二维光谱或同位素取代分离电子相干与振动电子耦合对长寿命慢拍的贡献？</li><li>这种由间距调控的相干传输能否在有限温度、实际器件接触和更复杂分子聚集体中保持？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Using an ultrafast scanning tunneling microscope, the authors follow energy transfer between one PtPc donor and one ZnPc acceptor on three-monolayer NaCl/Ag(111). A pair of ~10 fs laser pulses locally excites PtPc, and the photon-induced tunneling current is recorded versus pulse delay. Besides intramolecular excitonic quantum beats with ~2 fs periods, the photocurrent reveals a longer intermolecular coherent oscillation with a typical period near 70 fs that persists for up to ~800 fs. Reducing the spacing from ~2.1 nm to ~1.4 nm shortens the oscillation period from ~100 fs to ~70 fs. At ~1.42 nm, stronger coupling creates delocalized excitonic states and extends the decoherence time to ~830 fs. Phase-resolved wavepacket interferometry combined with TDSE/TDDFT modeling reconstructs the excitonic wavepacket oscillating between the molecules, supporting wavelike, exciton-mediated energy transfer. This work is an arXiv preprint and has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue9-p12.json" data-img="../assets/papers/issue9/p12/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue9-p12-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue9-p12-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 48 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue9-p12-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue9-p11.html">← 上一篇</a><a class="btn ghost" href="issue9-p13.html">下一篇 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 论文元数据经 PubMed E-utilities 核实，开放全文与图片来自 Europe PMC / PMC / 出版社开放资源 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-17 12:59 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>

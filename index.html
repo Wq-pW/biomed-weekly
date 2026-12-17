@@ -11,13 +11,13 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="index.html">📚 每周论文导读 <small>生物医学 · 论文精读 · 原文逐页翻译 · 在线习题</small></a>
-  <nav class="nav"><a href="index.html">首页</a><a href="issues/issue-09.html">本期导读</a><a href="arxiv.html">arXiv 分区</a><a href="tutorial.html">新手教程</a><a href="search.html">搜索</a><a href="changelog.html">更新日志</a></nav>
+  <nav class="nav"><a href="index.html">首页</a><a href="issues/issue-09.html">本期导读</a><a href="arxiv.html">学科分区</a><a href="tutorial.html">新手教程</a><a href="search.html">搜索</a><a href="changelog.html">更新日志</a></nav>
 </div></header>
 <div class="wrap">
 <section class="hero home-hero">
   <div class="kicker">WEEKLY PAPER READING · BIOMEDICINE</div>
   <h1>每周论文导读 · 生物医学论文精读站</h1>
-  <p>每周精选论文（2 篇经典奠基 + 2 篇前沿；第 9 期起加入 <strong>arXiv 分区</strong>拓展论文），中英双语导读、<strong>原文逐页中文翻译与批注</strong>、<strong>读完就能做的在线习题</strong>、<strong>Word / PDF 导出</strong>。第 9 期已上线 8 篇（2026-12-13，2026-12-16 新增 4 篇 arXiv 论文）。</p>
+  <p>每周精选论文（2 篇经典奠基 + 2 篇前沿；第 9 期起加入 <strong>arXiv 分区</strong>拓展论文），中英双语导读、<strong>原文逐页中文翻译与批注</strong>、<strong>读完就能做的在线习题</strong>、<strong>Word / PDF 导出</strong>。第 9 期已上线 17 篇，覆盖 10 个学科分区（2026-12-17 更新）。</p>
   <form class="search-form" action="search.html" method="get" role="search">
     <input type="search" name="q" placeholder="搜索论文、原文内容、主题… 例如：凋亡、PDIA6、CRISPR、第 8 期、2025" aria-label="搜索">
     <button class="btn light" type="submit">搜索</button>
@@ -46,7 +46,7 @@
   <a class="card feat-card" href="papers/issue9-p3.html#reader">
     <div class="feat-icon">📖</div>
     <h3>原文逐页精读</h3>
-    <p class="small">每篇论文的 PDF 原页 + 逐页中文翻译 + 分析批注，支持翻页、键盘左右键、查看原页大图，并可导出 Word / PDF。第 9 期 8 篇共 216 页。</p>
+    <p class="small">每篇论文的 PDF 原页 + 逐页中文翻译 + 分析批注，支持翻页、键盘左右键、查看原页大图，并可导出 Word / PDF。第 9 期 17 篇共 452 页。</p>
     <span class="feat-go">看示例：内质网折叠车间 →</span>
   </a>
   <a class="card feat-card" href="papers/issue9-p1.html#quiz">
@@ -69,9 +69,9 @@
   </a>
   <a class="card feat-card" href="arxiv.html">
     <div class="feat-icon">🛰️</div>
-    <h3>arXiv 分区拓展</h3>
-    <p class="small">按 arXiv 专业分区（q-bio.* / cs.* / stat.* / physics.bio-ph / eess.IV）拓展选文：本期新增 4 篇最新预印本，同样做导读 + 逐页精读 + 习题。</p>
-    <span class="feat-go">浏览 arXiv 分区 →</span>
+    <h3>学科分区与选文来源</h3>
+    <p class="small">不再只做生物医学：计算机科学、数学、物理、化学、统计学、天文、地球与环境、经济金融、电气工程等 10 个分区各有一篇导读；查找范围覆盖 arXiv 各分区、PubMed/PMC、bioRxiv/medRxiv、ChemRxiv、SSRN、Research Square 等。</p>
+    <span class="feat-go">查看分区与来源 →</span>
   </a>
   <a class="card feat-card" href="changelog.html">
     <div class="feat-icon">🗒️</div>
@@ -81,71 +81,148 @@
   </a>
 </div>
 
-<h2 class="sec">本期推荐论文 · 第 9 期（2026-12-13）</h2>
-<div class="grid2">
-<article class="card paper-card">
-  <div class="badges"><span class="badge gold">经典 · 1972</span><span class="badge">细胞生物学</span><span class="badge">逐页翻译 + 习题</span></div>
+<h2 class="sec">本期论文 · 第 9 期（按学科分区浏览）</h2>
+<p class="small muted" style="margin:-4px 0 10px">点击分区筛选本期论文；每个分区都有对应方向的论文导读、原文逐页精读和习题。分区说明与选文来源见 <a href="arxiv.html">学科分区与选文来源</a>。</p>
+<div class="area-bar" id="area-bar" role="tablist" aria-label="按学科分区筛选">
+<button type="button" class="chip active" data-area-btn="all">全部分区</button><button type="button" class="chip" data-area-btn="life">生命科学与医学</button><button type="button" class="chip" data-area-btn="cs">计算机科学</button><button type="button" class="chip" data-area-btn="math">数学</button><button type="button" class="chip" data-area-btn="physics">物理学</button><button type="button" class="chip" data-area-btn="chemistry">化学</button><button type="button" class="chip" data-area-btn="stats">统计学</button><button type="button" class="chip" data-area-btn="astro">天文学</button><button type="button" class="chip" data-area-btn="earth">地球与环境科学</button><button type="button" class="chip" data-area-btn="econ">经济学与金融</button><button type="button" class="chip" data-area-btn="eess">电气工程与系统科学</button>
+<span class="area-count" id="area-count">共 17 篇</span>
+</div>
+<div class="grid2" id="paper-grid">
+<article class="card paper-card" data-area="life" data-idx="1">
+  <div class="badges"><span class="badge area">生命科学与医学</span><span class="badge gold">经典 · 1972</span><span class="badge">细胞生物学</span><span class="badge">逐页翻译 + 习题</span></div>
   <h3><a href="papers/issue9-p1.html">凋亡：细胞不只是「坏掉」，还会「主动退场」</a></h3>
   <div class="meta">Kerr JFR, Wyllie AH, Currie AR · British Journal of Cancer, 1972, 26(4): 239–257</div>
   <div class="link-row"><a class="link-pill" href="https://pubmed.ncbi.nlm.nih.gov/4561027/" target="_blank" rel="noopener">PubMed ↗</a><a class="link-pill" href="https://doi.org/10.1038/bjc.1972.33" target="_blank" rel="noopener">期刊原文（DOI） ↗</a><a class="link-pill" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2008650/" target="_blank" rel="noopener">PMC 全文 ↗</a></div>
   <div class="actions">
     <a class="btn sm" href="papers/issue9-p1.html">导读 + 逐页精读 + 习题</a>
   </div>
-</article><article class="card paper-card">
-  <div class="badges"><span class="badge gold">经典 · 1950</span><span class="badge">遗传学</span><span class="badge">逐页翻译 + 习题</span></div>
+</article><article class="card paper-card" data-area="life" data-idx="2">
+  <div class="badges"><span class="badge area">生命科学与医学</span><span class="badge gold">经典 · 1950</span><span class="badge">遗传学</span><span class="badge">逐页翻译 + 习题</span></div>
   <h3><a href="papers/issue9-p2.html">跳跃基因：染色体上的「控制元件」</a></h3>
   <div class="meta">McClintock B · Proceedings of the National Academy of Sciences (PNAS), 1950, 36(6): 344–355</div>
   <div class="link-row"><a class="link-pill" href="https://pubmed.ncbi.nlm.nih.gov/15430309/" target="_blank" rel="noopener">PubMed ↗</a><a class="link-pill" href="https://doi.org/10.1073/pnas.36.6.344" target="_blank" rel="noopener">期刊原文（DOI） ↗</a><a class="link-pill" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1063197/" target="_blank" rel="noopener">PMC 全文 ↗</a></div>
   <div class="actions">
     <a class="btn sm" href="papers/issue9-p2.html">导读 + 逐页精读 + 习题</a>
   </div>
-</article><article class="card paper-card">
-  <div class="badges"><span class="badge blue">前沿 · 2025</span><span class="badge">分子与细胞生物学</span><span class="badge">逐页翻译 + 习题</span></div>
+</article><article class="card paper-card" data-area="life" data-idx="3">
+  <div class="badges"><span class="badge area">生命科学与医学</span><span class="badge blue">前沿 · 2025</span><span class="badge">分子与细胞生物学</span><span class="badge">逐页翻译 + 习题</span></div>
   <h3><a href="papers/issue9-p3.html">内质网里的「折叠车间」：伴侣蛋白抱成一团</a></h3>
   <div class="meta">Leder A, Mas G, Szentgyörgyi V, Jakob RP, Maier T, Spang A, Hiller S · Nature Cell Biology, 2025, 27(9): 1422–1430</div>
   <div class="link-row"><a class="link-pill" href="https://pubmed.ncbi.nlm.nih.gov/40789936/" target="_blank" rel="noopener">PubMed ↗</a><a class="link-pill" href="https://doi.org/10.1038/s41556-025-01730-w" target="_blank" rel="noopener">期刊原文（DOI） ↗</a><a class="link-pill" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12431857/" target="_blank" rel="noopener">PMC 全文 ↗</a></div>
   <div class="actions">
     <a class="btn sm" href="papers/issue9-p3.html">导读 + 逐页精读 + 习题</a>
   </div>
-</article><article class="card paper-card">
-  <div class="badges"><span class="badge blue">前沿 · 2025</span><span class="badge">遗传学 · 基因组学</span><span class="badge">逐页翻译 + 习题</span></div>
+</article><article class="card paper-card" data-area="life" data-idx="4">
+  <div class="badges"><span class="badge area">生命科学与医学</span><span class="badge blue">前沿 · 2025</span><span class="badge">遗传学 · 基因组学</span><span class="badge">逐页翻译 + 习题</span></div>
   <h3><a href="papers/issue9-p4.html">一次读完 49 万人的基因组</a></h3>
   <div class="meta">UK Biobank Whole-Genome Sequencing Consortium · Nature, 2025, 645(8081): 692–701</div>
   <div class="link-row"><a class="link-pill" href="https://pubmed.ncbi.nlm.nih.gov/40770095/" target="_blank" rel="noopener">PubMed ↗</a><a class="link-pill" href="https://doi.org/10.1038/s41586-025-09272-9" target="_blank" rel="noopener">期刊原文（DOI） ↗</a><a class="link-pill" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/" target="_blank" rel="noopener">PMC 全文 ↗</a></div>
   <div class="actions">
     <a class="btn sm" href="papers/issue9-p4.html">导读 + 逐页精读 + 习题</a>
   </div>
-</article><article class="card paper-card">
-  <div class="badges"><span class="badge arxiv">arXiv · 2026</span><span class="badge">神经科学 · 脑活动基础模型</span><span class="badge">逐页翻译 + 习题</span></div>
+</article><article class="card paper-card" data-area="life" data-idx="5">
+  <div class="badges"><span class="badge area">生命科学与医学</span><span class="badge arxiv">arXiv · 2026</span><span class="badge">神经科学 · 脑活动基础模型</span><span class="badge">逐页翻译 + 习题</span></div>
   <h3><a href="papers/issue9-p5.html">NeuroPlato：跨模态跨物种的视觉脑模型</a></h3>
   <div class="meta">Dongyang Li, Fan Ye, Liyuan Wang, Xiaoxuan Jia · arXiv preprint arXiv:2612.24909 (2026)</div>
   <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.24909v1" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.24909v1" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
   <div class="actions">
     <a class="btn sm" href="papers/issue9-p5.html">导读 + 逐页精读 + 习题</a>
   </div>
-</article><article class="card paper-card">
-  <div class="badges"><span class="badge arxiv">arXiv · 2026</span><span class="badge">免疫学 · 结构生物信息</span><span class="badge">逐页翻译 + 习题</span></div>
+</article><article class="card paper-card" data-area="life" data-idx="6">
+  <div class="badges"><span class="badge area">生命科学与医学</span><span class="badge arxiv">arXiv · 2026</span><span class="badge">免疫学 · 结构生物信息</span><span class="badge">逐页翻译 + 习题</span></div>
   <h3><a href="papers/issue9-p6.html">EPIC：从序列联合预测抗体–抗原界面</a></h3>
   <div class="meta">Yijingxiu Lu, Yin Li, Wuyu Yang, Xinyu Chen, Tianyuan Wang · arXiv preprint arXiv:2612.23929 (2026)</div>
   <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.23929v1" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.23929v1" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
   <div class="actions">
     <a class="btn sm" href="papers/issue9-p6.html">导读 + 逐页精读 + 习题</a>
   </div>
-</article><article class="card paper-card">
-  <div class="badges"><span class="badge arxiv">arXiv · 2026</span><span class="badge">肿瘤免疫 · 数学建模</span><span class="badge">逐页翻译 + 习题</span></div>
+</article><article class="card paper-card" data-area="life" data-idx="7">
+  <div class="badges"><span class="badge area">生命科学与医学</span><span class="badge arxiv">arXiv · 2026</span><span class="badge">肿瘤免疫 · 数学建模</span><span class="badge">逐页翻译 + 习题</span></div>
   <h3><a href="papers/issue9-p7.html">先高后低：营养输注的免疫时间窗</a></h3>
   <div class="meta">Liuyu Wang, Chenghang Li, Xiyin Liang, Jinzhi Lei · arXiv preprint arXiv:2612.19888 (2026)</div>
   <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.19888v1" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.19888v1" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
   <div class="actions">
     <a class="btn sm" href="papers/issue9-p7.html">导读 + 逐页精读 + 习题</a>
   </div>
-</article><article class="card paper-card">
-  <div class="badges"><span class="badge arxiv">arXiv · 2026</span><span class="badge">合成生物学 · 酵母遗传学</span><span class="badge">逐页翻译 + 习题</span></div>
+</article><article class="card paper-card" data-area="life" data-idx="8">
+  <div class="badges"><span class="badge area">生命科学与医学</span><span class="badge arxiv">arXiv · 2026</span><span class="badge">合成生物学 · 酵母遗传学</span><span class="badge">逐页翻译 + 习题</span></div>
   <h3><a href="papers/issue9-p8.html">毛细组装让酵母孢子成对杂交</a></h3>
   <div class="meta">Matthias Le Bec, Eleonora Secchi, Lucio Isa · arXiv preprint arXiv:2612.24103 (2026)</div>
   <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.24103v1" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.24103v1" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
   <div class="actions">
     <a class="btn sm" href="papers/issue9-p8.html">导读 + 逐页精读 + 习题</a>
+  </div>
+</article><article class="card paper-card" data-area="cs" data-idx="9">
+  <div class="badges"><span class="badge area">计算机科学</span><span class="badge arxiv">arXiv · 2026</span><span class="badge">计算机科学 · 医疗AI智能体</span><span class="badge">逐页翻译 + 习题</span></div>
+  <h3><a href="papers/issue9-p9.html">DiME：让生物医学智能体积累方法</a></h3>
+  <div class="meta">Chen Jin, Kexin Xu, Hossein A. Rahmani, Mozhgan Saeidi, Colleen McGregor, Chloe Hyun-Jung Lee et al. · arXiv preprint arXiv:2612.24873 (2026)</div>
+  <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.24873" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.24873" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  <div class="actions">
+    <a class="btn sm" href="papers/issue9-p9.html">导读 + 逐页精读 + 习题</a>
+  </div>
+</article><article class="card paper-card" data-area="math" data-idx="10">
+  <div class="badges"><span class="badge area">数学</span><span class="badge arxiv">arXiv · 2026</span><span class="badge">数学 · 组合数学</span><span class="badge">逐页翻译 + 习题</span></div>
+  <h3><a href="papers/issue9-p10.html">拉姆齐数 r(4,t) 的紧下界</a></h3>
+  <div class="meta">Chong Shangguan · arXiv preprint arXiv:2612.25127 (2026)</div>
+  <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.25127" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.25127" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  <div class="actions">
+    <a class="btn sm" href="papers/issue9-p10.html">导读 + 逐页精读 + 习题</a>
+  </div>
+</article><article class="card paper-card" data-area="physics" data-idx="11">
+  <div class="badges"><span class="badge area">物理学</span><span class="badge arxiv">arXiv · 2026</span><span class="badge">物理学 · 量子物理</span><span class="badge">逐页翻译 + 习题</span></div>
+  <h3><a href="papers/issue9-p11.html">黑体光子分辨立方量子转子的取向</a></h3>
+  <div class="meta">Hamid Reza Naeij, Mohammadreza Moeini · arXiv preprint arXiv:2612.25076 (2026)</div>
+  <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.25076" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.25076" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  <div class="actions">
+    <a class="btn sm" href="papers/issue9-p11.html">导读 + 逐页精读 + 习题</a>
+  </div>
+</article><article class="card paper-card" data-area="chemistry" data-idx="12">
+  <div class="badges"><span class="badge area">化学</span><span class="badge arxiv">arXiv · 2026</span><span class="badge">化学 · 物理化学</span><span class="badge">逐页翻译 + 习题</span></div>
+  <h3><a href="papers/issue9-p12.html">单分子对的量子相干能量转移</a></h3>
+  <div class="meta">Caiyun Chen, Michele Pisarra, Giulio Cerullo, Klaus Kern, Fernando Martin, Manish Garg · arXiv preprint arXiv:2612.24529 (2026)</div>
+  <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.24529" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.24529" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  <div class="actions">
+    <a class="btn sm" href="papers/issue9-p12.html">导读 + 逐页精读 + 习题</a>
+  </div>
+</article><article class="card paper-card" data-area="stats" data-idx="13">
+  <div class="badges"><span class="badge area">统计学</span><span class="badge arxiv">arXiv · 2026</span><span class="badge">统计学 · 个体化治疗决策</span><span class="badge">逐页翻译 + 习题</span></div>
+  <h3><a href="papers/issue9-p13.html">N-of-1 替代终点：为个体选对治疗</a></h3>
+  <div class="meta">Julia Kostin, Christina Heinze-Deml, Felix Schur, Guillermo Sapiro, Andrew C. Miller, Sorawit Saengkyongam · arXiv preprint arXiv:2612.26783 (2026)</div>
+  <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.26783v1" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.26783v1" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  <div class="actions">
+    <a class="btn sm" href="papers/issue9-p13.html">导读 + 逐页精读 + 习题</a>
+  </div>
+</article><article class="card paper-card" data-area="astro" data-idx="14">
+  <div class="badges"><span class="badge area">天文学</span><span class="badge arxiv">arXiv · 2026</span><span class="badge">天文学 · 系外行星</span><span class="badge">逐页翻译 + 习题</span></div>
+  <h3><a href="papers/issue9-p14.html">TESS独立搜寻：30颗K/M矮星候选体</a></h3>
+  <div class="meta">Marc Faschian · arXiv preprint arXiv:2612.26493 (2026)</div>
+  <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.26493v1" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.26493v1" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  <div class="actions">
+    <a class="btn sm" href="papers/issue9-p14.html">导读 + 逐页精读 + 习题</a>
+  </div>
+</article><article class="card paper-card" data-area="earth" data-idx="15">
+  <div class="badges"><span class="badge area">地球与环境科学</span><span class="badge arxiv">arXiv · 2026</span><span class="badge">地球与环境科学 · 台风预报</span><span class="badge">逐页翻译 + 习题</span></div>
+  <h3><a href="papers/issue9-p15.html">HITStorm：台风内核与快速增强预报</a></h3>
+  <div class="meta">Xinhai Han, Zeyi Niu, Wei Huang, Sirong Huang, Haofei Sun, Zhaoyang Huo et al. · arXiv preprint arXiv:2612.26315 (2026)</div>
+  <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.26315v1" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.26315v1" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  <div class="actions">
+    <a class="btn sm" href="papers/issue9-p15.html">导读 + 逐页精读 + 习题</a>
+  </div>
+</article><article class="card paper-card" data-area="econ" data-idx="16">
+  <div class="badges"><span class="badge area">经济学与金融</span><span class="badge arxiv">arXiv · 2026</span><span class="badge">经济学与金融 · 金融机器学习</span><span class="badge">逐页翻译 + 习题</span></div>
+  <h3><a href="papers/issue9-p16.html">金融 LLM 的前视偏差与 PIT 建模</a></h3>
+  <div class="meta">Yuetong Wu, Yi Yang · arXiv preprint arXiv:2612.13003 (2026)</div>
+  <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.13003v1" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.13003v1" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  <div class="actions">
+    <a class="btn sm" href="papers/issue9-p16.html">导读 + 逐页精读 + 习题</a>
+  </div>
+</article><article class="card paper-card" data-area="eess" data-idx="17">
+  <div class="badges"><span class="badge area">电气工程与系统科学</span><span class="badge arxiv">arXiv · 2026</span><span class="badge">电气工程 · 医学成像</span><span class="badge">逐页翻译 + 习题</span></div>
+  <h3><a href="papers/issue9-p17.html">CLOUPE：加速 MRI 的条件化采样与重建</a></h3>
+  <div class="meta">Ilias I. Giannakopoulos, Marcelo V. Zibetti, Patricia M. Johnson, Steven H. Baete, Sumit Chopra, Li Feng et al. · arXiv preprint arXiv:2612.26912 (2026)</div>
+  <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.26912v1" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.26912v1" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  <div class="actions">
+    <a class="btn sm" href="papers/issue9-p17.html">导读 + 逐页精读 + 习题</a>
   </div>
 </article>
 </div>
@@ -201,7 +278,7 @@
 <footer class="footer">
   <div class="wrap">
     <p>每周论文导读 · 每周日 12:00 更新 ｜ 论文元数据经 PubMed E-utilities 核实，开放全文与图片来自 Europe PMC / PMC / 出版社开放资源 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
-    <p>生成于 2026-12-16 23:28 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+    <p>生成于 2026-12-17 12:59 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
   </div>
 </footer>
 <div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>

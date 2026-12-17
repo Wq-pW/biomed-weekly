@@ -412,8 +412,39 @@
     });
   }
 
+  /* ---------- 主页：学科分区筛选 ---------- */
+  function initAreaFilter() {
+    var bar = document.getElementById("area-bar");
+    if (!bar) return;
+    var btns = $all("[data-area-btn]", bar);
+    var cards = $all("#paper-grid .paper-card");
+    var countEl = document.getElementById("area-count");
+    function apply(k, push) {
+      var n = 0;
+      cards.forEach(function (c) {
+        var show = (k === "all" || c.getAttribute("data-area") === k);
+        c.style.display = show ? "" : "none";
+        if (show) n++;
+      });
+      btns.forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-area-btn") === k); });
+      if (countEl) countEl.textContent = "共 " + n + " 篇";
+      if (push) {
+        try {
+          var u = new URL(location.href);
+          if (k === "all") u.searchParams.delete("area"); else u.searchParams.set("area", k);
+          history.replaceState(null, "", u.pathname + (u.search || "") + u.hash);
+        } catch (e) {}
+      }
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () { apply(b.getAttribute("data-area-btn"), true); }); });
+    var params = new URLSearchParams(location.search);
+    var init = params.get("area") || "all";
+    if (!btns.some(function (b) { return b.getAttribute("data-area-btn") === init; })) init = "all";
+    apply(init, false);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
-    initTabs(); initReader(); initQuiz(); initSearch(); initWish();
+    initTabs(); initReader(); initQuiz(); initSearch(); initWish(); initAreaFilter();
     var y = $("#buy-me") ; // noop
     $all("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
   });

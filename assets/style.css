@@ -275,3 +275,9 @@ mark { background: #ffe9a8; color: inherit; border-radius: 3px; padding: 0 2px; 
 .changelog-head h3 { margin: 0; font-size: 17.5px; color: var(--brand); }
 .changelog-item ul { margin: 4px 0 0; padding-left: 22px; }
 .changelog-item li { margin: 4px 0; font-size: 15px; color: var(--ink-2); }
+
+
+/* ---------- 主页：学科分区筛选 ---------- */
+.area-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 4px 0 16px; }
+.area-count { margin-left: auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.badge.area { background: #e8f0fb; color: var(--brand-2); }

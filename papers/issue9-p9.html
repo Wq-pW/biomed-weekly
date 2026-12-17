@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 9 · DiME：让生物医学智能体积累方法 · 每周论文导读</title>
+<meta name="description" content="生物医学 · 论文精读 · 原文逐页翻译 · 在线习题">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>生物医学 · 论文精读 · 原文逐页翻译 · 在线习题</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-09.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-09.html">第 9 期</a> / 论文 9</div>
+<section class="paper-hero">
+  <div class="kicker">论文 9 · 计算机科学 · 医疗AI智能体</div>
+  <h1>DiME：让生物医学智能体积累方法</h1>
+  <p class="en">Memory Enables Continual Improvement of Biomedical AI Agents</p>
+  <div class="badges"><span class="badge arxiv">arXiv · 2026</span> <span class="badge">计算机科学 · 医疗AI智能体</span> <span class="badge arxiv">arXiv 分区：cs.AI</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Chen Jin, Kexin Xu, Hossein A. Rahmani, Mozhgan Saeidi, Colleen McGregor, Chloe Hyun-Jung Lee et al.<br>arXiv preprint arXiv:2612.24873 (2026)<br>arXiv:2612.24873 ｜ 主分区 cs.AI ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.24873" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.24873" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本（arXiv:2612.24873）触及一个常被基准分数掩盖的问题：生物医学智能体能否把“怎么做研究”留下来，而不是每换一个任务就从零开始。作者用外部、可读、可审计的记忆积累方法，而不是继续调模型权重；这个方向既有科学意味，也方便人检查与纠偏。</p>
+<p><strong>值得读的不只是涨分。</strong> 论文把同一套机制推进到真实克罗恩病数据，既有失败基线、盲法专家比较，也保留单次运行和标签缺失等限制。读者可以同时看到潜力与证据边界。需要先说明：这是未经同行评审的 arXiv 预印本，结论应视为初步证据。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>DiME 用不看标准答案的逐项评分与选择性记忆管理，把科研尝试蒸馏为可复用的方法原则，使权重冻结的生物医学智能体在多项任务和真实克罗恩病分析中持续改进。</p>
+<p><strong>【English】</strong>DiME is a label-free, externally governed memory that distills scored scientific attempts into reusable methodological principles, enabling fixed biomedical agents to improve across benchmarks and a real-world Crohn&#x27;s disease study without weight updates.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>科研依赖方法学的累积：科学家会记住哪些分析策略有效、哪些检查必要，并把经验带入下一次研究；当前 AI 科学智能体却大多每次从零开始，不能可靠地把自身经验转化为能力。</li><li>生物医学反馈特殊：正确答案常常缺失、带噪或延迟，单细胞与空间分析中的每一步又依赖数据与问题情境。看似合理的分析选择可能把错误带进下游，等到很久以后才被揭穿。</li><li>外部记忆因此很有吸引力：它显式、可读、可追溯，不改模型权重；但以往方法常按结果标签或整条轨迹判断成败，只会把错误一并存下来。直接堆经验既浪费上下文，也可能没有收益。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>将长程尝试拆成证据项，由不看答案的 LLM 逐项评价方法学稳健性；用非对称信任更新保留可靠项、隔离不确定项、删除低信任项，再把可靠经验蒸馏为描述分析策略与检查的原则。</li><li>对长任务加入可选治理：反思 LLM 按整次尝试评分并写原则；入门口拦截含答案或单个问题细节的原则，搁置审计隔离低分尝试写出的决策规则，选择器按当前问题筛原则，问题台账与时间衰减的回答采纳避免被早期错误答案锁死。</li><li>用泛化闸门、原则修订与遗忘维持紧凑原则库；设置 P1 在线学习、P2 冻结迁移、P3 无标签迭代三种评估协议，并以跨模型、跨划分和跨基准迁移检验记忆是方法而非答案缓存。</li><li>在克罗恩病中，先用公共数据教程和练习任务学习，再在 Nature 瘘管研究的未见数据上完成 20 个单细胞与空间分析任务；随后用自有注释提名靶点，在 IBD Plexus 做跨研究验证，并辅以时间截断的文献评估。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>BioMysteryBench v11 上，24 轮后 Claude Opus 5.5 由 79.3% 升至 85.6%，超过排行榜最佳 Claude Fable 5.2 的 83.7%；DeepSeek V4.1 Flash 由 67.8% 升至 76.7%，其原则由更强的 Opus 5.5 编写，属于外部反馈。</li><li>另外六个基准确认增益：DiME 在 ACE、ReasoningBank 与无记忆等条件中平均准确率最高，在智能体生物任务上单位正确率成本最低，并提升全部六种执行框架–模型组合；记忆可跨模型、数据划分和部分基准迁移。</li><li>管理步骤不可缺少：458 题混合流中，无管理记忆相对无记忆无增益，且比有管理的 DiME 低 8.4 分；第 24 轮原则数达 2,035 条，最终记忆容量的对照中无管理版本膨胀到 27 倍。</li><li>真实任务上，Xenium 注释基线缩放失败后手工重建对象而超时，DiME 用 JoinLayers 等原则合并 19 个样本层并迁移 32 个标签，聚合前准确率 61.4%；四位盲法专家在九个问题上 67% 偏好 DiME，独立队列中多数靶点方向一致，但每组仅一次运行，不能声称临床疗效。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>DiME</td><td>Distilled Memory Evolution</td><td>本文提出的外部记忆框架：无标签地评估科研尝试，选择性蒸馏和治理可复用方法原则。</td></tr><tr><td>无标签学习</td><td>label-free learning</td><td>记忆的写入与更新不使用正确答案标签；评分器仍可在外部评估时对照答案。</td></tr><tr><td>证据项</td><td>evidence item</td><td>从一次尝试轨迹拆出的工具调用、推理步骤或答案等单元，可单独评分和追溯。</td></tr><tr><td>原则</td><td>principle</td><td>从可靠证据抽象出的自然语言规则，说明分析策略、检查或应避免的失败模式，不直接给答案。</td></tr><tr><td>信任分</td><td>trust score</td><td>0–1 的内部分数，按评审信号非对称更新，决定证据保留、隔离或删除以及是否可检索。</td></tr><tr><td>搁置审计</td><td>hold audit</td><td>将低分尝试写出的“决策规则”留在库中但不用于其他问题的风险控制步骤。</td></tr><tr><td>回答采纳</td><td>answer adoption</td><td>无标签地按时间衰减权重汇总同一问题的多次答案，只有新答案明显领先才替换存储答案。</td></tr><tr><td>P3 协议</td><td>iterative label-free self-improvement</td><td>反复研究同一批问题、只靠自身尝试更新记忆，正确答案不进入更新环；本文主设定。</td></tr><tr><td>泛化闸门</td><td>generalisation gate</td><td>在留出问题上监控表现；若持续下降，就把原则库回滚到此前最佳快照。</td></tr><tr><td>跨研究验证</td><td>cross-study validation</td><td>在另一队列中检验发现；需处理组织、检测模态、分辨率和对照定义不一致，单次运行不能证明因果。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>DiME 的“无标签”究竟指什么？如果外部评分器仍然使用参考答案，为什么这套方法还可以被称作 label-free？</li><li>为什么“保留所有蒸馏出的经验”没有带来收益？请从证据粒度、信任门控、选择、遗忘和答案采纳分别解释。</li><li>克罗恩病链路上的哪些结果最有说服力，哪些还只是单次运行的案例证据？为何不能把独立队列中的方向一致说成临床疗效或原则的单独贡献？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>DiME is an external, human-readable memory that lets fixed biomedical AI agents improve without retraining or ground-truth answer labels. An LLM reviews evidence items without seeing the reference answer, assigns trust, distills reliable experience into reusable methodological principles, and selectively retrieves, revises, or removes them. On BioMysteryBench v11, DiME raises Claude Opus 5.5 from 79.3% to 85.6% and DeepSeek V4.1 Flash from 67.8% to 76.7%; gains and transfer also appear across six benchmarks. In Crohn&#x27;s disease, learned principles improve unseen annotation and expert-rated interpretations and support target nomination with partial independent-cohort replication. Uncurated memory brings no gain, and label-free scores remain imperfect. The Crohn&#x27;s pipeline is a single-run, multi-stage case study, not evidence of clinical efficacy; the work is a preprint and has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue9-p9.json" data-img="../assets/papers/issue9/p9/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue9-p9-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue9-p9-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 46 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue9-p9-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue9-p8.html">← 上一篇</a><a class="btn ghost" href="issue9-p10.html">下一篇 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 论文元数据经 PubMed E-utilities 核实，开放全文与图片来自 Europe PMC / PMC / 出版社开放资源 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-17 12:59 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>

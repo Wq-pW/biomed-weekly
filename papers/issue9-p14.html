@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 14 · TESS独立搜寻：30颗K/M矮星候选体 · 每周论文导读</title>
+<meta name="description" content="生物医学 · 论文精读 · 原文逐页翻译 · 在线习题">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>生物医学 · 论文精读 · 原文逐页翻译 · 在线习题</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-09.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-09.html">第 9 期</a> / 论文 14</div>
+<section class="paper-hero">
+  <div class="kicker">论文 14 · 天文学 · 系外行星</div>
+  <h1>TESS独立搜寻：30颗K/M矮星候选体</h1>
+  <p class="en">Thirty Planet Candidates around K and M Dwarfs from an Independent Search of TESS Light Curves</p>
+  <div class="badges"><span class="badge arxiv">arXiv · 2026</span> <span class="badge">天文学 · 系外行星</span> <span class="badge arxiv">arXiv 分区：astro-ph.EP</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Marc Faschian<br>arXiv preprint arXiv:2612.26493 (2026)<br>arXiv:2612.26493 ｜ 主分区 astro-ph.EP ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.26493v1" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.26493v1" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p><strong>选择理由：</strong> 这是一篇适合观察“独立搜索如何为已有信号补充复核”的案例。它把公开TESS数据、自动筛选与逐星复核串成完整管线，同时清楚暴露方法的边界：30颗中至少28颗此前已有报告，真正在所查来源中未见先前报告的只有2颗，而且没有任何一颗被宣称已完成统计验证。</p>
+<p><strong>阅读价值：</strong> 论文覆盖10,334颗2分钟目标与55,080颗FFI目标，结果跨越温带亚海王星、超短周期行星与可能的多行星系统。读它可以练习区分发现、再检测与验证，并看到FPP、像素邻居检验、档案AO和AI代理评估在真实研究中的分工。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>基于公开TESS光变曲线的独立搜索筛出30颗绕K/M矮星的行星候选体，其中至少28颗此前已有报告，且没有任何一颗被宣称完成统计验证。</p>
+<p><strong>【English】</strong>An independent search of public TESS light curves yields 30 transiting planet candidates around K and M dwarfs (P = 0.34–18.7 d; Rp = 0.98–3.38 R⊕), at least 28 of which were previously reported, and none is claimed as statistically validated.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>TESS自2018年起反复扫描大部分天空，其2分钟目标像素、全帧图像（FFI）及多家管线产品形成了海量公开光变曲线；低信噪比、主要落在FFI中的信号和周期低于半天的信号可能不进入TOI名单。</li><li>凌星法通过行星遮挡恒星造成的周期性变暗来探测行星。近邻K/M矮星半径小，同类行星的凌星较深，且不少宿主在近红外足够亮，适合后续质量测量和大气研究。</li><li>独立搜索包括公民科学、机器学习和统一复核项目；本文的30颗均不是TOI或CTOI，但至少28颗已出现在同行评议星表、SPOC/TESS-SPOC TCE列表、在线BLS表或公共仓库中。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>样本来自TIC筛选：主搜索含10,334颗2分钟SPOC目标、55,080颗至少5个可用扇区的TESS-SPOC FFI K/M矮星，另在9,351颗已知行星宿主中遮罩已知凌星后寻找额外信号。</li><li>光变曲线按扇区归一化，用1.0 d稳健biweight滤波去趋势，再以astropy的BLS搜索周期信号，并另设超短周期、短凌星搜索；保留信号需满足SDE、红噪声SNR、凌星次数和单次事件占比等条件。</li><li>第一阶段用持续时间、次食、奇偶差、深度一致性等七类规则剔除假信号；第二阶段重做凌星拟合、分扇区/分年份/分管线深度比较，并以差值图像和PRF模型检验目标与所有已分辨Gaia DR3邻居。</li><li>逐一复核结合档案底片、视宁度限制或档案AO对比曲线、APOGEE/GALAH等光谱、bootstrap/零检验及TRICERATOPS；主观评估概率由AI软件代理参与给出，不是统计量。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>最终给出30颗候选体，周期0.34–18.7 d，半径0.98–3.38 R⊕；11颗小于1.6 R⊕，12颗绕M矮星、18颗绕K型矮星，宿主距离约36–197 pc。</li><li>五颗周期短于1 d，其中三颗短于0.5 d；三颗接收的日照低于地球的3.1倍。TIC 262843927还出现两个可能的额外观测信号，但因深度跨年变化和TTV缺失只列为40%评估概率。</li><li>至少28/30此前已有公开报告；只有TIC 309149950和TIC 347005276在所查来源未发现先前报告。前者有共动白矮星伴星，后者是高速贫金属M矮星宿主。</li><li>TRICERATOPS FPP为0.0008–0.25，所有NFPP≤0.001；四颗FPP&lt;0.015，但其中三颗依赖档案AO对比曲线，TIC 309149950的NFPP恰在阈值。未分辨束缚伴星无法排除，因此30颗均只称候选体。</li><li>论文还报告TIC 9066956 b被独立探测并统计验证，故从自身星表移除；五颗深度&gt;2 ppt的候选体适合小望远镜跟进，2027年预测凌星时刻已列入复核摘要。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>TESS</td><td>Transiting Exoplanet Survey Satellite</td><td>NASA的凌日系外行星巡天卫星，监测大量近邻恒星，提供2分钟目标像素和全帧图像光变曲线。</td></tr><tr><td>凌星法</td><td>Transit method</td><td>行星从恒星前方经过时遮挡部分星光，造成周期性、浅而常呈U形的亮度下降。</td></tr><tr><td>SPOC</td><td>Science Processing Operations Center</td><td>TESS科学处理运营中心；其2分钟PDCSAP光变是本文主要搜索数据，并发布TCE与数据验证产品。</td></tr><tr><td>FFI</td><td>Full-Frame Image</td><td>TESS全帧图像；由TESS-SPOC管线提取光变，本文搜索其中至少5个可用扇区的K/M矮星。</td></tr><tr><td>BLS</td><td>Box Least Squares</td><td>箱形最小二乘算法；在折叠光变上匹配周期性箱形下陷，是本文的主周期搜索算法。</td></tr><tr><td>TCE</td><td>Threshold-Crossing Event</td><td>阈值穿越事件；管线探测到的周期性信号，未必被提升为TOI，仍可能是假阳性。</td></tr><tr><td>TOI</td><td>TESS Object of Interest</td><td>TESS感兴趣天体，经任务复核后公布；本文30颗均不在TOI或CTOI名单中。</td></tr><tr><td>TRICERATOPS</td><td>TRICERATOPS validation tool</td><td>Giacalone等开发的开源统计验证工具，用蒙特卡洛抽样估计FPP和NFPP，可计入Gaia邻居。</td></tr><tr><td>FPP</td><td>False Positive Probability</td><td>假阳性概率；估计信号并非绕目标行星的概率。本文范围0.0008–0.25，验证阈值取&lt;0.015。</td></tr><tr><td>Gaia DR3</td><td>Gaia Data Release 3</td><td>欧洲空间局Gaia第三批数据；提供视差、自行、天体测量和变星信息，用于宿主参数及邻居检验。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>论文为何反复强调“至少28颗此前已被报告”？如果删掉这一检索，读者会怎样误读它的新颖性？</li><li>比较TIC 284190863与TIC 137609439：前者缺少SPOC TCE、后者周期只比一天短0.8%，两例分别说明了哪类搜索阈值或系统误差？</li><li>若你要验证TIC 309149950的3.38 R⊕候选体，下一步最需要哪些观测？它们分别能排除哪些仍未解决的假阳性场景？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Faschian reports 30 transiting planet candidates around K and M dwarfs from an independent search of public TESS light curves. It covers 10,334 stars with two-minute SPOC photometry and 55,080 stars with at least five sectors of TESS-SPOC FFI data, using BLS periodograms, automated triage, transit fits, difference imaging, archival observations, and TRICERATOPS. The candidates have periods of 0.34–18.7 d and radii of 0.98–3.38 R⊕; five have periods shorter than one day, three receive less than 3.1 times Earth’s insolation, and 12 orbit M dwarfs. False-positive probabilities span 0.0008–0.25, and none is statistically validated. Importantly, at least 28 of the 30 signals were previously reported, so most results are independent recoveries and vetting rather than new discoveries. Only TIC 309149950 and TIC 347005276 lack prior reports in the searched sources. This is a preprint and has not been peer reviewed; AI-based agents assisted the search, vetting, analysis, and writing.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue9-p14.json" data-img="../assets/papers/issue9/p14/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue9-p14-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue9-p14-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 21 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue9-p14-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue9-p13.html">← 上一篇</a><a class="btn ghost" href="issue9-p15.html">下一篇 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 论文元数据经 PubMed E-utilities 核实，开放全文与图片来自 Europe PMC / PMC / 出版社开放资源 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-17 12:59 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>
