@@ -19,6 +19,9 @@
 <p class="small muted">这里记录网站的每一次更新：新增了什么、改了什么。最新在最上面。</p>
 <div class="changelog">
 <section class="card changelog-item">
+  <div class="changelog-head"><span class="changelog-date">2026-12-17 15:05</span><h3>修复论文页「上一篇 / 下一篇」无法跳转</h3></div>
+  <ul><li>原因：论文页位于 /papers/ 目录，上一篇/下一篇链接却写成了 papers/issue9-pX.html，点下去变成 /papers/papers/… 而 404。</li><li>修复：上一篇/下一篇改为同目录相对链接（issue9-pX.html）；同时全站扫描了站内相对链接，确认其它页面与导出链接正常。</li></ul>
+</section><section class="card changelog-item">
   <div class="changelog-head"><span class="changelog-date">2026-12-17 14:45</span><h3>修复术语速查页分区按钮「点了没反应」：给脚本/样式加版本号，绕过浏览器旧缓存</h3></div>
   <ul><li>原因：新上线的 app.js / style.css 与旧文件同名，浏览器缓存里还是旧版本（没有术语筛选脚本、也没有新样式），所以分区按钮无反应、搜索框样式缺失。</li><li>修复：全站页面的样式和脚本引用统一加 ?v=修改时间戳 版本号；页面刷新后自动拉取新版 app.js / style.css。若当前标签页还是旧的，按 Ctrl+F5 强制刷新一次即可。</li><li>实测（无头 Edge）：术语速查 406 个术语；点「计算机科学」显示 10 个并提示「找到 10 个术语（共 406 个）」；搜 CRISPR 显示 18 个；无匹配时显示提示。</li></ul>
 </section><section class="card changelog-item">
@@ -58,7 +61,7 @@
 <footer class="footer">
   <div class="wrap">
     <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
-    <p>生成于 2026-12-17 14:31 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+    <p>生成于 2026-12-17 14:59 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
   </div>
 </footer>
 <div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
