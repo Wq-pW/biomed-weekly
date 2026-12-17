@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 30 · 最小假设下的因果效应界：一篇统计教程 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797488514">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-09.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-09.html">第 9 期</a> / 论文 30</div>
+<section class="paper-hero">
+  <div class="kicker">论文 30 · 统计学 · 因果推断教程</div>
+  <h1>最小假设下的因果效应界：一篇统计教程</h1>
+  <p class="en">Bounding Causal Effects Under Minimal Assumptions: A Tutorial</p>
+  <div class="badges"><span class="badge area">统计学</span> <span class="badge arxiv">arXiv · 2026</span> <span class="badge">统计学 · 因果推断教程</span> <span class="badge arxiv">arXiv 分区：stat.ME · cs.AI · cs.LG</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Vasant G Honavar, Naixin Zhang, Zehao Liu<br>arXiv preprint arXiv:2612.23766 (2026)<br>arXiv:2612.23766 ｜ 主分区 stat.ME ｜ 交叉 cs.AI、cs.LG</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.23766" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.23766" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇教程关心的不是“效应等于多少”的单一点估计，而是<strong>给定观测与愿意坚持的假设之后，效应可能落在什么范围</strong>。作者用“构造能复现观测数据的总体”这一条主线，把二值、多水平与连续处理的 Manski 界，选择与缺失、工具变量、联合潜在结果、主层、合并研究与政策决策串成一套可计算、可证明尖锐性的框架——每个端点都有完整总体作为见证，而不是靠把若干区间取交凑出来。</p>
+<p><strong>值得读的是它对“不确定性”的拆解。</strong>识别不确定性（同一个总体规律下仍未知的部分）、抽样误差与数值优化差距被明确分开；书中反复用同一组辅导数据（40人参加28人通过、60人未参加24人通过）演示每加一条假设界怎样移动。对因果推断、算法公平、离线策略评估与可解释性感兴趣的读者，都能从中找到“证据只够支持哪种决策”的判断工具。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>在只假设一致性、已知结果界限等最小前提时，本教程用完整总体的构造与线性规划推导二值、多水平、连续处理及缺失、选择、IV 等场景的因果效应尖锐界，并区分识别歧义、抽样误差与优化误差，最终回答政策是否越过门槛。</p>
+<p><strong>【English】</strong>This tutorial derives sharp bounds on causal effects under minimal assumptions for binary, multilevel, and continuous treatments, as well as incomplete observation, selective labels, instruments, joint potential outcomes, and policy contrasts. It constructs compatible populations as witnesses and separates identification ambiguity from sampling error and numerical error.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>随机实验识别的是平均效应，但实验常常不可行；即使有随机化，每个单元也只在一个处理组贡献结果，因此仍有缺失的反事实（例如受伤害的比例）。</li><li>潜在结果：Y_i(d) 是单元 i 在处理 d 下的结果；一致性把 D_i=d 时的观测结果与 Y_i(d) 连接。观测均值 E[Y|D=d] 不等于干预均值 E[Y|do(D=d)]，后者需对所有单元取平均。</li><li>部分识别：当相容模型对目标给出不同值时，识别集 I_θ(P)={θ(F):F∈F(P)} 是推断对象；尖锐界是相容规律上的下确界与上确界，端点须有相容总体作为见证。</li><li>Manski 的起点是用已知结果界限补全每个缺失结果，使候选总体复现所有处理组与数据来源；不同边际界相减或取交可能过宽或过窄，因为两端可能要求不同的、不相容的总体。</li><li>可交换性/正性、单调响应（MTR）、单调选择（MTS）、IV 的排除限制、主层单调性都是可选的额外假设；每条只对特定目标有效，且“单调”有不同对象：MTR 比较同一单元的两个潜在结果，MTS 比较两个群体。</li><li>推断还分三个层次：识别集的歧义（总体规律精确已知时仍未知）、估计端点的抽样误差，以及优化未收敛留下的数值差距；第11节用覆盖整个识别集或只覆盖真实参数两种标准区分置信区间。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>二值处理：将 ATE 写成 τ=p(m₁−v)+(1−p)(u−m₀)。在 u,v∈[a,b] 下得到 Manski 尖锐界 L=p(m₁−b)+(1−p)(a−m₀)、U=p(m₁−a)+(1−p)(b−m₀)，宽度恒为 b−a；二值结果可写成 [q−1,q]，q=P(D=1,Y=1)+P(D=0,Y=0)。</li><li>多水平与连续处理：用联合贡献 s_k=E[Y 1{D=k}] 避免空组，得 ∏_k[ℓ_k,h_k] 与两两对比宽 (2−p_j−p_k)(b−a)；连续剂量先给边际 [a,b]、[a−b,b−a]，再加逐单元 Lipschitz 限制 |Y(t)−Y(s)|≤κ|t−s|，由锚点包络 l(t)、h(t) 与式(8) 取交得到尖锐界。</li><li>响应类型与线性规划：把每个观测单元格的概率写成响应类型质量（如8种、16种、64种）的线性约束，最小化/最大化目标得到尖锐界；对偶向量 Aᵀλ≤c 给出可验证的下界证书，端点可由同一总体中的极端补全或混合达到。</li><li>选择、缺失与 IV：命题6.1 用 r_d 与记录均值给出 [r_dȳ_d+(1−r_d)a, r_dȳ_d+(1−r_d)b]；Lee 截尾界保留受训工资最高或最低 ρ=e₀/e₁ 比例的均值；IV 用随机邀请、排除限制与单调依从，推论7.1 给总体 ATE 界 [Δ_Z+s_A−s_N−p_A, Δ_Z+s_A−s_N+p_N]。</li><li>联合结果、合并与决策：引理8.2 给受伤害比例 H 的界 E[(r₀−r₁)+] 到 E[min{r₀,1−r₁}]；第9节用试验均值补出登记系统缺失的 u、v；第12节直接优化政策对比 V(π)−V(π₀)，并在日志行动支撑不足时给出 V_seen 到 V_seen+u_π；对估计端点则用同时置信区域投影或预测辅助的保守下界。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>二值辅导例：q=0.64，无假设 ATE∈[−0.36,0.64]；MTR 后 [0,0.64]；正 MTS 后 [−0.36,0.30]；两者同时 [0,0.30]。同时满足两者的总体可在每组内取40%总是通过、30%受益、30%总是失败。</li><li>多水平/连续例：三档推理预算的边际贡献为 (0.20,0.18,0.16)，最高与最低预算差界为 [−0.54,0.76]；服务器功耗例中边际相减允许0.5的差，但 κ=1 与锚点约束下两剂量最大差只有0.1。</li><li>IV 例：Balke–Pearl 界 [−0.08,0.42] 位于 Manski 界 [−0.38,0.62] 内；加单调依从后依从者占0.50、效应0.20、贡献0.10；再加 MTR 后联合优化得 [0.10,0.42]，而只把 [0,0.62] 与 [−0.08,0.42] 取交只得 [0,0.42]。维生素A例得 [−0.1946,0.0054]。</li><li>抽样/决策例：K=64 时 q 的95% Clopper–Pearson 区间为 [0.5379,0.7336]，投影为 [−0.4621,0.7336]；例22 中20点选择优势上界让全民辅导相对无辅导的 τ∈[0.10,0.30]，但扩大自愿项目的 G∈[0.06,0.18]，且考虑抽样后下界可低至 −0.200，不能声称有保证。</li><li>双向结果与边界：平均 ATE 为零并不排除大量伤害（例18 的两层 (0.8,0.2)、(0.2,0.8) 使总体至少30%受害）；边际成功率 0.70 对 0.40 时，联合潜在结果的受益/受害比例分别为 B∈[0.30,0.60]、H∈[0,0.30]。例12 全预审总体中 A−B 的标记率差界为 [−0.044,0.280]，排序可反转。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>部分识别</td><td>Partial identification</td><td>数据与假设不足以让所有相容模型对目标给出同一值时，用识别集或界刻画目标可能取值的做法；识别集为空或点识别是其边界情形。</td></tr><tr><td>潜在结果</td><td>Potential outcome</td><td>Y_i(d)：单元 i 在处理被设为 d 时的结果。每个单元至多观测到其中一个，缺失的反事实需靠假设或补全处理；Y_i(d) 与 SCM 的 do(D=d) 对应。</td></tr><tr><td>尖锐界</td><td>Sharp bound</td><td>相容规律上目标的下确界与上确界；有限端点须可由相容总体任意逼近（最好有见证达到）。仅给出一个包含识别集的外界，不等于尖锐。</td></tr><tr><td>Manski 界</td><td>Manski bounds</td><td>只利用一致性、已知结果界限 [a,b] 与观测分布得到的界；二值处理 ATE 宽为 b−a，二值结果时写作 [q−1,q]。</td></tr><tr><td>单调处理响应</td><td>Monotone treatment response (MTR)</td><td>Y(1)≥Y(0) 几乎必然：对同一个单元比较两个潜在结果，排除负效应。它不同于关于谁接受处理的假设，也不能靠观测均值直接检验。</td></tr><tr><td>单调处理选择</td><td>Monotone treatment selection (MTS)</td><td>正 MTS：E[Y(d)|D=1]≥E[Y(d)|D=0]（d=0,1），比较两个群体的同一潜在结果均值，不是同一个体的两个结果。</td></tr><tr><td>主层</td><td>Principal stratum</td><td>由潜在选择指标 (S(0),S(1)) 定义的子群；总是被选中层 A={S(0)=S(1)=1} 中两种处理下的结果都有定义，例如两种分配下都就业者的工资。</td></tr><tr><td>Lee 截尾界</td><td>Lee trimming bounds</td><td>在单调选择 S(1)≥S(0) 下，总是被选中层在受选处理组中占 ρ=e₀/e₁；用受选者结果分布最低或最高 ρ 比例的均值来界定该层的均值效应。</td></tr><tr><td>工具变量</td><td>Instrumental variable (IV)</td><td>随机邀请 Z 仅通过实际接受 D 影响 Y，并满足排除限制与单调依从时，用16种响应类型的线性规划得到总体 ATE 的 Balke–Pearl 界；依从者效应与总体 ATE 是不同目标。</td></tr><tr><td>敏感性模型</td><td>Sensitivity model</td><td>用 Λ 限定给定 (X,U) 与给定 X 时处理几率的比值落在 [1/Λ,Λ] 内，或限定选择优势 s_d∈[0,δ]；不同尺度不可互换，且必须执行模型隐含的归一化等全部限制。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>本教程把同一组辅导数据反复用于不同限制。若观测改为50人参加、35人通过，50人未参加、20人通过，请重算 q 与无假设 Manski 界；若再同时施加 MTR 与正 MTS，界会是什么（先检查 m₁ 与 m₀ 的相对大小是否带来冲突）？</li><li>为什么作者说“只把两个来源的边际界取交”通常不是最优？请用第5.1节的 θ(F₁∩F₂)⊆θ(F₁)∩θ(F₂) 以及例8或例15，说明需要联合优化的情形，并给出一个能证明端点尖锐的见证构造思路。</li><li>在例22中，大学只关心“每100名符合条件学生至少新增10人通过”。若把比较对象从“无项目→全民辅导”换成“已有自愿项目→扩大至全员”，同样的数据与假设会如何改变结论？再考虑抽样误差，你会向大学报告哪些量（识别区间、置信下界、样本量或额外观测的价值）来支持部署决策？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This tutorial explains how to bound causal effects when only minimal assumptions are credible. Using potential outcomes, consistency, known outcome limits, and sometimes monotonicity, exclusion restrictions, or randomization, it constructs complete populations that reproduce the observed data and derives sharp bounds for binary, multilevel, and continuous treatments. It covers missing outcomes, selective labels, principal strata, instrumental variables, joint potential outcomes and harm, mediation, data fusion, and policy contrasts. The unifying tool is linear programming over latent response types; dual certificates and explicit extremal populations prove sharpness. A running tutoring example yields an unrestricted ATE interval of [−0.36, 0.64], narrowed to [0, 0.30] under monotone response and positive selection. Throughout, identification uncertainty is separated from sampling error and numerical approximation. This is an arXiv preprint (arXiv:2612.23766v1, stat.ME) that has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue9-p30.json" data-img="../assets/papers/issue9/p30/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue9-p30-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue9-p30-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 35 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue9-p30-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue9-p29.html">← 上一篇：网格上的 Kohn–Sham DFT：先离散</a><a class="btn ghost" href="issue9-p31.html">下一篇：最短哈密顿路径：任意维变点检测的精确推断 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-17 16:02 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script src="../assets/app.js?v=1797488514"></script>
+
+</body>
+</html>

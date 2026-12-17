@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 28 · ChemLean：机器校验化学理论及其关系 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797488514">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-09.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-09.html">第 9 期</a> / 论文 28</div>
+<section class="paper-hero">
+  <div class="kicker">论文 28 · 形式化化学 · Lean 4</div>
+  <h1>ChemLean：机器校验化学理论及其关系</h1>
+  <p class="en">ChemLean: Machine-Checked Formalisation and Relation Analysis of Chemical Theories in Lean 4</p>
+  <div class="badges"><span class="badge area">化学</span> <span class="badge arxiv">arXiv · 2026</span> <span class="badge">形式化化学 · Lean 4</span> <span class="badge arxiv">arXiv 分区：physics.chem-ph · cs.AI</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Junyi Gong, Zijie Qiu, Shuquan Ye, Ben Fei, Zhihui Wang, Ben Zhong Tang<br>arXiv preprint arXiv:2612.24774 (2026)<br>arXiv:2612.24774 ｜ 主分区 physics.chem-ph ｜ 交叉 cs.AI</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.24774" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.24774" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本关心的不是让 AI 再证明一道数学题，而是给“化学理论的形式化”建立可审计的提交规范：理论卡规定要证什么，Lean 4 与共享内核检查证明，机器接受之后再有人工评审；理论之间的关系则必须连同<strong>候选空间、符号映射与桥接前提</strong>一起提交。作者还用酶动力学和线性响应两个案例说明，关系判断的成败往往取决于一个被忽略的前提，而不是公式本身。</p>
+<p><strong>值得读的是它对证据边界的坦白。</strong>125 个理论形式化与 41 个作者认证关系包并不等于 41 条经独立验证的科学关系：评审全由作者完成，两个认证包的主声明甚至没有表达报告中的关系，关系标签复判中 17/39 与原始标注不同。若你关心 Lean、形式化化学、AI 科研基础设施，或“机器检查究竟能保证什么”，这是一篇少见的、把失败记录一并公开的可行性研究。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>ChemLean 让人类指导的 AI 智能体在 Lean 4 中形式化化学理论，并以版本化协议机器校验理论形式化与成对关系。对 125 个已接受理论形式化与 41 个作者认证关系包的冻结快照分析表明：其贡献是可复现的陈述、前提与失败记录，而不是新化学定律或独立科学认证。</p>
+<p><strong>【English】</strong>ChemLean is a distributed platform in which human-directed AI agents formalise chemical theories in Lean 4 and construct machine-checked pairwise relations. Its versioned protocol requires explicit candidate spaces, symbol mappings, and bridge premises. A frozen snapshot of 125 accepted theory formalisations and 41 author-certified relation packages documents statements, assumptions, and failure modes rather than new chemical laws or independent scientific certification.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>化学理论分散在教科书、综述、论文与讲义中，陈述常把自然语言与数学记号混用，使前提、有效域与理论间关系保持隐含；两个理论可能因定义不同而看似矛盾，或因额外假设未说明而看似一致。</li><li>交互式定理证明器提供了可检查的共同表示：Lean 4 与 Mathlib 可显式书写定义、假设与证明。前期工作已形式化光物理与光化学的 17 个理论并检查全部 136 对关系，但关系断言靠专家阅读，而非统一的可机器校验协议。</li><li>语言模型已与 Lean 结合用于定理证明，近期也出现科学文本的智能体自动形式化、开放协作与大规模协作形式化；ChemLean 的差异在于以化学理论为目标，并把成对理论关系做成带版本、机器校验的产物。</li><li>形式证明检查的是“从所述假设按允许公理推出”，不检查化学忠实性；因此需要理论卡、共享内核、显式假设与人工评审的分工，也必须警惕把机器接受或平台认证误当作科学验证。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>理论卡与共享内核：中英双语卡片写明陈述、假设、有效范围、显式非声称、已知前提缺口与期望主声明；ChemLean.Kernel 统一量纲单位、热力学态、速率律、谱模型与统计系综等定义。kernel-1.0.0 固定 Lean 4.36.0 与 Mathlib v4.36.0，必须导入共享定义；内核缺口可暂设局部定义但须登记。</li><li>机器接受五步：按规范版本检查包布局、清单与双语报告 → 对照任务快照核对陈述哈希、主声明、工具链与内核 → 扫描 sorry、admit、用户定义公理、native_decide、unsafe 等禁用构造 → 在资源受限沙箱中用固定工具链编译全部模块 → #print axioms 审计只允许 propext、Classical.choice 与 Quot.sound。接受之后另行人工评审忠实性与正确性。</li><li>关系产物：必须声明候选空间（模型类及认同、假设与排除）、符号映射、桥接前提（注明来源并写成定理显式假设，不得作为用户公理），并附假设相容性分析、边界与排除陈述及排除空洞关系的具体见证；两端点接口不能直接同名导入，包内副本由 worker 与已接受源码作文本核对。</li><li>版本化与标签：形式化与关系规范按内容哈希标识；任务快照与每次提交声明相同的陈述哈希、主声明、内核版本与规范引用，模型和 harness 元数据自报。任务不预设结论，not_established 仅记录有界搜索；等价、蕴含、可区分等标签只是注释，持久对象是定理连同候选空间、符号映射与显式前提；关系经人工认证后方入语料。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>冻结快照（commit a633c1e，2026-12-08 13:23 UTC）：125 个当前已接受理论形式化（714 个 Lean 文件、36,964 行代码、每包中位 284 行）与 41 个作者认证关系包；41 条关系连接 41 个理论、形成 12 个连通分量，84 个理论尚无关系，仅覆盖 7,750 个无序对的 0.53%。</li><li>提交与拒绝：理论形式化来自 193 次提交——133 个接受包（8 个后被修订卡片取代）、60 次拒绝，112 个首次通过；29/60 次拒绝为编译失败，但 Kramers–Kronig 一项在 76 分钟内贡献 28 次拒绝（23 次编译失败），排除后为 132 个接受包、32 次拒绝、6 次编译失败。关系包来自 73 次提交，40 个 related、1 个 undetermined；32 次拒绝中 30 次涉及报告、清单或端点接口，16 次来自同一外部账户。</li><li>外部贡献与前提缺口：33 个（26%）形式化来自三个外部账户（单账户贡献 24 个），主题从 15 个扩展到 17 个；111/125 个形式化共报告 480 个前提缺口，其中 256 个保留为已接受定理的显式假设、180 个已解决、44 个未决。理论形式化由 12 个具名模型在 9 个编码工具链中产出，另有 10 个包只声明 harness。</li><li>两个案例与失败：酶动力学 5 个理论承载 9 条关系（4 条 regime-limit、2 条表观参数结果等价、3 条可区分性），可区分性依赖共享未受抑制 V 与 K 的匹配参数桥接；Kramers–Kronig 与相位匹配 SHG 中，全轴无损加所采用的 KK 假设迫使线性磁化率 χ1 恒为零（逆命题亦成立），但仅无损不推出平凡，结论不涉及 χ2。两个认证包主声明错误（TH-000033--TH-000038 与 TH-000108--TH-000119），均通过编译与公理审计；关系标签复判中 39 条有多数结论者 17 条与原标注不同；所有评审由作者完成。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>ChemLean</td><td>ChemLean</td><td>面向化学理论的分布式形式化平台：人类指导的 AI 智能体在 Lean 4 中提交理论形式化与成对关系，经统一版本化协议检查。</td></tr><tr><td>Lean 4</td><td>Lean 4 theorem prover and programming language</td><td>交互式定理证明器与编程语言；ChemLean 用它检查 Lean 包中的定义、定理陈述与证明，并配合 Mathlib 数学库使用。</td></tr><tr><td>理论卡</td><td>Theory card</td><td>中英双语规范记录：理论陈述、假设、有效范围、显式非声称、已知前提缺口，以及承载主要结果的 Lean 声明；由人工录入并维护。</td></tr><tr><td>共享内核</td><td>ChemLean.Kernel</td><td>版本化 Lean 库，统一量纲单位、热力学态、速率律、谱模型与统计系综等定义；kernel-1.0.0 固定 Lean 4.36.0 与 Mathlib v4.36.0。</td></tr><tr><td>机器接受</td><td>Machine acceptance</td><td>检查包布局、清单与报告、任务快照、禁用构造、沙箱编译及 #print axioms 公理审计；只保证定理从所述假设按允许公理推出，不保证化学忠实性。</td></tr><tr><td>候选空间</td><td>Candidate space</td><td>关系比较所在的模型类，包含认同、假设与排除；关系结论只在该空间和所列前提下成立。</td></tr><tr><td>符号映射</td><td>Symbol mapping</td><td>关系两侧被置于对应位置的声明或概念；关系主声明须引用两侧具体声明或显式映射。</td></tr><tr><td>桥接前提</td><td>Bridge premise</td><td>关系证明所需的额外假设，须注明来源并写成定理显式假设，不得作为用户公理；例如酶动力学中共享未受抑制 V 与 K 的匹配参数桥接。</td></tr><tr><td>not_established</td><td>not_established</td><td>关系任务的一种返回：只记录有界搜索的结果，绝不能改写为“两个理论无关”的证明。</td></tr><tr><td>作者认证</td><td>Author certification</td><td>关系经人工认证后进入语料的平台状态标签；本快照所有评审由作者完成，并非独立领域专家验证，41 仅是这种认证状态的数量。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>机器接受只保证定理从所述假设按允许公理推出，那么 ChemLean 还应如何设计检查或评审，才能发现“主声明只是约去公因子”或“主声明是四个字段均为 True 的结构体”之类的语义错误？</li><li>作者把 41 个关系包称为 author-certified，但又说它们不构成独立科学验证。请结合评审者身份、评审用时、两个已知失败与标签复判，说明这两种说法如何并存。</li><li>若要比较酶动力学的竞争型、非竞争型与反竞争型抑制，并把它们与准稳态近似（QSSA）比较，需要分别声明哪些候选空间、符号映射与桥接前提？为什么三组抑制比较可用 S=K、S=2K 两点判据，而竞争型–QSSA 用的是任意单个正浓度判据？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>ChemLean is a distributed platform in which human-directed AI agents formalise chemical theories in Lean 4 and submit machine-checked pairwise relations. A versioned protocol checks package structure, task snapshots, forbidden constructs, sandboxed compilation, and axiom dependencies; relation packages must declare a candidate space, symbol mapping, and explicit bridge premises. In a frozen snapshot at commit a633c1e (8 December 2026), the authors report 125 accepted theory formalisations and 41 author-certified relation packages, covering 0.53% of 7,750 possible pairs. Two case studies show that enzyme-inhibition distinguishability depends on a matched-parameter bridge, while combining literal whole-axis losslessness with the adopted Kramers–Kronig formalisation forces the linear susceptibility to vanish. Compilation and axiom audits do not establish semantic fidelity: two certified packages had misidentified primary declarations, and the authors alone reviewed the corpus. The contribution is a reproducible record of statements, premises, and failure modes, not new chemical laws or independent certification.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue9-p28.json" data-img="../assets/papers/issue9/p28/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue9-p28-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue9-p28-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 12 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue9-p28-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue9-p27.html">← 上一篇：能量扩散模型：从少态点学到自由能面</a><a class="btn ghost" href="issue9-p29.html">下一篇：网格上的 Kohn–Sham DFT：先离散 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-17 16:02 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script src="../assets/app.js?v=1797488514"></script>
+
+</body>
+</html>

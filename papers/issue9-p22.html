@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 22 · 带1/5成功法则的(1+1)-ES收敛性 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797488514">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-09.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-09.html">第 9 期</a> / 论文 22</div>
+<section class="paper-hero">
+  <div class="kicker">论文 22 · 数学 · 优化理论与进化算法</div>
+  <h1>带1/5成功法则的(1+1)-ES收敛性</h1>
+  <p class="en">On the Convergence of the (1+1) Evolution Strategy with 1/5 Success Rule for Smooth Nonconvex Optimization</p>
+  <div class="badges"><span class="badge area">数学</span> <span class="badge arxiv">arXiv · 2026</span> <span class="badge">数学 · 优化理论与进化算法</span> <span class="badge arxiv">arXiv 分区：math.OC · cs.AI</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Xiaoyu He<br>arXiv preprint arXiv:2612.24510 (2026)<br>arXiv:2612.24510 ｜ 主分区 math.OC ｜ 交叉 cs.AI</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.24510" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.24510" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本处理的是进化策略理论中的一个基础空白：带 Rechenberg 1/5 成功法则的 (1+1)-ES 能否只在全局 L-光滑与目标值下有界的假设下收敛？作者用<strong>高斯耦合</strong>克服大步长未必收缩的困难，再用结合目标间隙、对数步长偏差与平稳性指示项的 <strong>Lyapunov 函数</strong>得到首达时间的非渐近上界，并进一步在 Polyak–Łojasiewicz 条件下建立线性收敛标度。</p>
+<p><strong>值得读的是证明如何与反例周旋。</strong> 一维函数 f_1(x)=e^{−x²/2} 说明大步长的成功概率可趋近 1，直接否定了“对称收缩”猜想；作者没有绕开它，而是转向解轨迹的期望下降。全文假设清晰、常数显式，适合关心零阶优化、进化算法理论及非凸收敛分析的读者。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>在仅有全局光滑性与下有界性的条件下，带 1/5 成功法则的 (1+1)-ES 从任意初始点和正初始步长出发几乎必然使梯度范数沿子列趋于零；期望首达时间为 O(nLΔ_0/ε²) 加对数步长项，并在 PL 条件下达到 O((nL/μ)log(1/ε)) 的线性收敛标度。</p>
+<p><strong>【English】</strong>Under only global L-smoothness and lower boundedness, the (1+1) evolution strategy with the 1/5 success rule drives the gradient norm to zero along a subsequence almost surely from any initialization and any positive initial step size; its expected hitting time is O(nLΔ₀/ε²) with only logarithmic dependence on the initial step size, and under the Polyak–Łojasiewicz condition it attains an O((nL/μ)log(1/ε)) expected hitting-time scaling without restarts.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>无约束连续优化中，(1+1) 进化策略只依靠函数值比较产生后代并保留更优点；1/5 成功法则用成功或失败调节步长，是衍生出 CMA-ES 等方法的经典启发式。</li><li>既有收敛分析多依赖球函数、二次函数、强凸性、有界下水平集、水平集体积正则性或唯一极小点等限制，并用极小点距离、平稳聚点或水平集体积衡量进展。</li><li>一旦下水平集无界、极小点不唯一，甚至极小点不存在（如 e^{−x²/2}），这些度量与证明都可能失效；同时算法不知道光滑常数 L 和目标精度 ε。</li><li>先前的大步长收缩论证通常借助有界改进区域；但仅有全局光滑与下有界时，大步长可能以接近 1 的概率继续改进，使这一论证崩溃。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>算法与更新：每步抽取 z_t∼N(0,I_n)，令 y_t=x_t+σ_t z_t；若 f(y_t)&lt;f(x_t) 则接受并令 log σ_{t+1}=log σ_t+4η/5，否则拒绝并令 log σ_{t+1}=log σ_t−η/5（η&gt;0 固定）。</li><li>分区间分析：取 σ^−_ε=εe^{−η}/(16Ln) 与 σ^+_ε=ε/(4Ln)。小步长区成功概率至少 3/10，驱动对数步长期望增长；中间区期望下降至少 σ_tε/4；大步长区用反例否定统一收缩猜想。</li><li>高斯耦合：为处理 A_t={f(y_t)&lt;f(x_t),‖∇f(y_t)‖≥ε}，构造 \tilde y_t=x_t+√(σ_t²−δ²)z_t+δw（w∼N(0,I_n) 独立），它在给定 F_t 时与 y_t 同分布；拆为共享方向的全局探索点 \hat y_t 与局部利用 δw，取 δ=ε/(256Ln)，以概率 ≥9/10 控制 \hat y_t 与 y_t 的差，得到 E_t[f(x_t)−f(x_{t+1})]≥(ε²/(2048Ln))(P_t{A_t}−1/10)_+。</li><li>Lyapunov函数：V_t=f(x_t)−f<em>+(10k_ε/η)|log(σ_t/σ</em>_ε)|+10k_εI{‖∇f(x_t)‖≥ε}，其中 σ*_ε=εe^{−η/5}/(4Ln)，C_η=max{576e^η,20480}，k_ε=ε²/(C_ηLn)。梯度≥ε 时 E_t[V_{t+1}−V_t]≤−k_ε；用截断停时过程证期望界并反复重启证几乎必然性。PL 条件下改取 ε_t=√(μΔ_t)，把相对目标下降求和并控制对数步长偏差。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>定理 1：在假设 1（L-光滑）与 2（下有界）下，任意 x_0、σ_0&gt;0、固定 η&gt;0，有 P{liminf_{t→∞}‖∇f(x_t)‖=0}=1，且 E[τ_ε]≤C_η nLΔ_0/ε²+(10/η)|log(4Lnσ_0/ε)|+12。</li><li>主项 O(nLΔ_0/ε²) 与已知最佳零阶光滑非凸优化速率一致，关于光滑常数、初始间隙与精度的 O(LΔ_0/ε²) 依赖与梯度下降同阶，因子 n 来自各向同性零阶探索；初始步长只进入对数项。</li><li>定理 2：附加 PL 条件 (1/2)‖∇f(x)‖²≥μ(f(x)−f<em>) 后，P{lim_{t→∞}f(x_t)=f</em>}=1，且 E[τ^f_ε]≤(C_η nL/μ+5/η+20)(log(Δ_0/ε)+1)+(10/η)|log(4Lnσ_0/√(μΔ_0))|+2；不需要重启，也不需要知道 L 或 μ。</li><li>PL 条件下主项 O((nL/μ+1/η)log(Δ_0/ε))：关于维度 n 与精度 log(1/ε) 匹配球面上各向同性 (1+1)-ES 的期望运行时间下界 Ω(n log(1/ε))，关于条件数 L/μ 则匹配已知最佳零阶方法。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>(1+1) 进化策略</td><td>(1+1) evolution strategy</td><td>每代从单个父代产生一个高斯变异子代，并仅在子代严格更优时替换父代的随机搜索算法；本文用 1/5 成功法则自适应其各向同性步长。</td></tr><tr><td>1/5 成功法则</td><td>1/5 success rule</td><td>Rechenberg 提出的步长调节规则：成功时乘 e^{4η/5}，失败时乘 e^{−η/5}，试图把长期成功率推向 1/5；η&gt;0 是固定的自适应率。</td></tr><tr><td>L-光滑性</td><td>L-smoothness</td><td>梯度为 L-Lipschitz：对所有 x,y，‖∇f(x)−∇f(y)‖≤L‖x−y‖；本文的两个基本假设是 L-光滑与 f 下有界，不要求 L 已知。</td></tr><tr><td>Polyak–Łojasiewicz 条件</td><td>Polyak–Łojasiewicz (PL) condition</td><td>存在 μ&gt;0 使 (1/2)‖∇f(x)‖²≥μ(f(x)−f*)；它弱于强凸性，允许非凸且有非孤立极小点，但保证每个平稳点都是全局最优。</td></tr><tr><td>ε-平稳点与首达时间</td><td>ε-stationary point and first hitting time</td><td>若 ‖∇f(x)‖&lt;ε 则称 x 为 ε-平稳点；τ_ε=inf{t≥0:‖∇f(x_t)‖&lt;ε} 是首次进入该集合的时间，文中以梯度范数衡量一阶收敛。</td></tr><tr><td>步长区间</td><td>Step-size regimes</td><td>在梯度范数 ≥ε 时，用 σ^−_ε=εe^{−η}/(16Ln) 和 σ^+_ε=ε/(4Ln) 将步长分成小、中、大三段，分别由成功概率扩张、逐次下降与大步长的耦合下降控制。</td></tr><tr><td>高斯耦合</td><td>Gaussian coupling</td><td>构造 \tilde y_t=x_t+√(σ_t²−δ²)z_t+δw（w∼N(0,I_n) 独立），它在给定 F_t 时与真实子代 y_t 同分布，可拆为全局探索步 \hat y_t 与局部探索步 δw，用于证明大步长时的期望下降。</td></tr><tr><td>Lyapunov 函数</td><td>Lyapunov function</td><td>本文取 V_t=f(x_t)−f<em>+(10k_ε/η)|log(σ_t/σ</em>_ε)|+10k_εI{‖∇f(x_t)‖≥ε}，三项分别衡量目标间隙、步长偏差与是否尚未达到 ε-平稳。</td></tr><tr><td>零阶优化</td><td>Zeroth-order optimization</td><td>只使用函数值（或比较）而不使用梯度的优化方法；本文的 (1+1)-ES 甚至不需要数值函数值，只需成对比较 f(y_t)&lt;f(x_t)。</td></tr><tr><td>期望迭代复杂度</td><td>Expected iteration complexity</td><td>本文用 E[τ_ε] 衡量达到 ε-平稳的期望迭代次数，给出非渐近上界；在 PL 条件下则用 E[τ^f_ε]（目标间隙首次小于 ε 的时间）。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>定理 1 的界允许任意初始步长 σ_0&gt;0，但式中仍出现 |log(4Lnσ_0/ε)|。为什么这仍被称为“只对数依赖初始步长”？若把 η 取得极大或极小，常数 C_η 与 5/η、10/η 项会怎样影响实际步数？</li><li>反例 f_1(x)=e^{−x²/2} 说明大步长时成功概率可趋近 1。作者为何不试图证明猜想 1，而转向定义 A_t 并用高斯耦合？请说明 A_t 中“幸运命中”和“棘手成功”的分类如何支撑引理 4。</li><li>PL 条件下的定理 2 仍使用定理 1 的 Lyapunov 函数，但把容差改为 ε_t=√(μΔ_t)。这种数据依赖的容差如何把百分比下降变为对数级的收敛保证？与强凸情形或旧有的有界下水平集分析相比，其适用边界宽在哪里？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This paper studies the (1+1) evolution strategy with Rechenberg&#x27;s 1/5 success rule for minimizing an L-smooth function bounded from below. Under only these two assumptions, the author proves that from any initialization, any positive initial step size, and any fixed adaptation rate, the gradient norm converges to zero along a subsequence almost surely. The expected number of iterations to reach an ε-stationary point is O(nLΔ₀/ε²) plus a term logarithmic in the initial step size, matching the best-known zeroth-order rate. The key tools are a Gaussian coupling argument that lower-bounds expected progress for troublesome large-step successes, and a Lyapunov function combining the objective gap, logarithmic step-size deviation, and a stationarity indicator. When f also satisfies the Polyak–Łojasiewicz inequality, the same algorithm converges in objective value almost surely with expected hitting time O((nL/μ) log(Δ₀/ε)), without restarts or knowledge of L and μ.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue9-p22.json" data-img="../assets/papers/issue9/p22/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue9-p22-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue9-p22-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 22 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue9-p22-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue9-p21.html">← 上一篇：多联骨牌包含问题不可判定：从瓦片到蛇的归约</a><a class="btn ghost" href="issue9-p23.html">下一篇：轴平行矩形穿刺数的线性上界 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-17 16:02 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script src="../assets/app.js?v=1797488514"></script>
+
+</body>
+</html>

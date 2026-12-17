@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 18 · CPGLM：可审计的临床指南智能体工作流 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797488514">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-09.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-09.html">第 9 期</a> / 论文 18</div>
+<section class="paper-hero">
+  <div class="kicker">论文 18 · 计算机科学 · 临床指南智能体</div>
+  <h1>CPGLM：可审计的临床指南智能体工作流</h1>
+  <p class="en">CPGLM: An Agentic Workflow for Drafting Clinical Practice Guidelines with Minimally Important Difference Context</p>
+  <div class="badges"><span class="badge area">计算机科学</span> <span class="badge arxiv">arXiv · 2026</span> <span class="badge">计算机科学 · 临床指南智能体</span> <span class="badge arxiv">arXiv 分区：cs.AI</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Xuan Zhong Feng, Keying Lyu, Anas H. Alzahrani<br>arXiv preprint arXiv:2612.25099 (2026)<br>arXiv:2612.25099 ｜ 主分区 cs.AI ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.25099" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.25099" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本不只是又一个“自动写指南”的 LLM 演示。CPGLM 把 PICO 检索、证据卡、GRADE 风格结局谱、MID 阈值、Evidence-to-Decision 记录、推荐起草和自动审查串成一条可审计流水线，并把推荐强度、结局分组和可追溯性检查交给确定性规则，让 LLM 只做抽取、叙述和对抗性审阅。</p>
+<p><strong>更值得读的是它的自我审计。</strong>在 6 项任务 × 8 种模型配置的基准中，证据到推荐一致性检查平均通过率报 100%，但 MID 使用仅 28.2%；对 11 份归档输出的复查进一步显示，“完美一致性”可能只是没有参考结论可比，阈值检查甚至会被“No threshold was used.”这类否定句骗过。想了解临床指南智能体、可审计生成与自动化评价局限的读者，会从方法设计和审计细节中都获得启发。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>CPGLM 是模型无关、可审计的临床指南起草智能体工作流：由 PICO 检索出发，串联证据卡、GRADE 谱、MID 阈值、EtD 与自动审查；基准中 EtD 一致性平均检查通过率 100%，MID 使用仅 28.2%，审计 11 份归档输出时 16 条数值阈值记录全部连到决策记录但仅 5 条连到推荐。</p>
+<p><strong>【English】</strong>CPGLM is a model-independent, auditable agentic workflow that turns a PICO question into a clinical practice guideline draft through PubMed search and screening, structured evidence cards, rule-based GRADE-style profiling, minimally important difference (MID) context, Evidence-to-Decision records, recommendation drafting, and automated review, with reported mean check pass rates of 100% for evidence-to-recommendation consistency but only 28.2% for MID use.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>临床指南制定需要反复检索、筛选、评价和综合证据，并把确定性、患者价值观、资源与公平等判断写成推荐；过程缓慢昂贵，面对众多结局时总结容易不均衡。</li><li>LLM 能生成流畅的总结和推荐文本，但直接生成存在幻觉、黑箱和不透明的证据—推荐链条；指南国际网络等强调透明度、可信度与问责，需要可核验的工作流。</li><li>现有自动化多集中在检索、去重、筛选、数据抽取和试验制表等上游步骤，通常在 GRADE 评价、EtD 推理、推荐起草与文档组装之前停止，工具链碎片化。</li><li>GRADE 与 EtD 要求评价偏倚风险、不一致性、间接性、不精确性、发表偏倚，并结合获益—危害、价值观与偏好、公平性等；MID 与应答者阈值用来判断效应是否对患者有临床意义，但来源与适用性常不充分。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>五阶段工作流：PICO 与查询构建 → PubMed 检索和分阶段智能体筛选（价值筛选、相关性排序、纳入筛选、排除裁判）→ 来源收集 → 证据抽取与 GRADE/MID 谱 → 推荐起草、一致性与对抗性审查、LaTeX/PDF 渲染；由检索流水线、生成流水线和 Web 界面三组件承载。</li><li>证据卡：同一提示在温度 0.1、0.5、0.9 下集成抽取并聚合，冲突以源文为真值；核验检查逐字引文支持，失败反馈注入下一轮，最多三轮且保留最后一张合并卡。</li><li>确定性规则：GRADE 五领域评价与关键/重要结局标记、MID 候选扫描、推荐方向和强度、可追溯性检查与评分由代码完成；LLM 仅做抽取、叙述注释、推荐文本和审查。强推荐要求关键结局≥中等确定性且明确净获益/危害、无重大障碍，否则为条件推荐。</li><li>评价：五个领域加权（来源与范围 0.20、证据到推荐一致性 0.25、结局数据忠实度 0.25、GRADE 一致性 0.20、MID/意义 0.10）；参考类检查对照 Cochrane 派生草稿。接受需无关键/重大发现且≥0.85，修订需无关键发现且≥0.60，否则拒绝；关键发现将得分封顶 0.40 并标记需人工审查。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>基准含 6 项任务、8 种模型配置；表 III 合计报告 40 次运行（各配置 3–6 次），而 6×8 允许 48 个任务—配置对；表 I–III 按原文报告，参考类检查依赖的 Cochrane 金标准草稿未经核验。</li><li>表 I：EtD 一致性平均分项得分与平均检查通过率均 1.000；GRADE 核验 0.890/0.821；来源与范围 0.753/0.714；结局数据忠实度 0.664/0.624；MID/临床意义 0.713/0.282。表 II：干预/对照符合 PICO 通过率仅 0.436、需审查 0.564；人群/范围一致性 0.667 通过、0.256 需审查。</li><li>审计 2026-06-25 快照的 11 份输出（卒中后挛缩 8 份、斑秃 3 份）：185 张卡、101 个最终谱、103 条阈值记录、21 条 EtD、22 条推荐；自动评审表 8 份修订、3 份拒绝、0 份接受。11 份推荐一致性均为 1.00，但 B1 参考结论比较 11 份全不适用、B2 仅 1 份可评，其余靠 B3 内部检查；C3 结局覆盖在 10 份可评估输出全部失败。</li><li>阈值追踪：103 条记录中 87 条未识别阈值；16 条数值记录（7 份输出）均连接最终谱与 EtD，但仅 5 条与推荐共享结局标识符且全来自一份卒中后输出；8 条“直接报告 MID”中 7 条引 Leung 等预设的腕部 5 度阈值，另 1 条把 Lannin 等观察到的 1 厘米疼痛差异误标为 MID。</li><li>评价器检验：E1 只搜索五个阈值关键词；追加“No threshold was used.”使通过率从 0/11 变为 11/11，而“No cutoff was used.”仍为 0/11。算术核对显示范围得分报告 0.753、按运行加权 0.744、等权 0.737；MID 检查通过率 0.282 经 0.6+0.4p 换算为 0.713，提示两个汇总量可能同源。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>CPG</td><td>Clinical Practice Guideline</td><td>临床实践指南：把研究证据转化为面向临床医生、患者、支付方和卫生系统的推荐意见；本文关注如何用智能体工作流起草其初稿。</td></tr><tr><td>PICO</td><td>Population, Intervention, Comparator, Outcomes</td><td>人群、干预、对照、结局的结构化提问框架。CPGLM 以 PICO 字段构建 PubMed 查询，并把它作为证据抽取与范围检查的上下文。</td></tr><tr><td>GRADE</td><td>Grading of Recommendations Assessment, Development and Evaluation</td><td>推荐分级的评估、制定与评价框架。本文按偏倚风险、不一致性、间接性、不精确性和发表偏倚给出高/中/低/极低确定性；随机试验从高起步，置信区间跨零或无估计值不能达到高或中等确定性。</td></tr><tr><td>EtD</td><td>Evidence-to-Decision</td><td>证据到决策框架。EtD 记录把结局谱与获益—危害、确定性、价值观与偏好、资源使用、公平性、可接受性、可行性和效应平衡等决策因素连接起来。</td></tr><tr><td>MID</td><td>Minimally Important Difference</td><td>最小重要差异：患者认为重要的最小变化量。CPGLM 用确定性采集器扫描源文明确陈述的 MID 或应答者阈值，作为临床意义背景，不替代 GRADE 确定性，且组件仍属初步。</td></tr><tr><td>应答者阈值</td><td>Responder threshold</td><td>定义个体是否达到某种有意义变化的截点。它与 MID 相关但不等同；原文提醒应答者定义描述个体变化，用于组间效应需单独论证，试验报告的阈值也不等于完整的 MID 证据综述。</td></tr><tr><td>证据卡</td><td>Evidence card</td><td>CPGLM 从每项研究抽取的结构化记录，含设计、人群、干预、对照、结局、效应估计与置信区间、偏倚风险信号、引文等；由三温度集成抽取、聚合与逐字引文核验生成，最多三轮。</td></tr><tr><td>来源与范围</td><td>Provenance and scope</td><td>评审领域之一（权重 0.20）：检查目标人群类别、干预/对照是否符合 PICO、引用是否对应纳入研究；人群不匹配被视为关键失败。</td></tr><tr><td>结局数据忠实度</td><td>Outcome data fidelity</td><td>评审领域之一（权重 0.25）：检查引文能否在源文定位、数值估计是否可追溯、是否可疑复用同一估计，以及预测结局覆盖与金标准的一致性。</td></tr><tr><td>二次加权 Cohen&#x27;s kappa</td><td>Quadratic-weighted Cohen&#x27;s kappa</td><td>GRADE 一致性评分使用的统计量：奖励与金标准完全一致的确定性标签，并按误差大小给部分分；高估两个及以上确定性等级被视为重大失败。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>CPGLM 把推荐方向与强度、GRADE 确定性和评分交给确定性规则，只让 LLM 做抽取、叙述和审查。你认为哪些指南制定步骤真正可以规则化？强推荐规则（关键结局≥中等确定性且明确净获益或净危害、无重大障碍）可能在哪些边界情形下失灵？</li><li>审计显示 E1 仅搜索五个关键词，追加“No threshold was used.”就让通过率从 0/11 变为 11/11。请设计一个更可靠的 MID 使用检查：它应要求哪些字段、如何识别否定、如何验证阈值与效应在同一量纲上，以及如何避免新的假阴性？</li><li>16 条数值阈值记录都连到最终谱和 EtD，却只有 5 条与推荐共享结局标识符；8 条“直接报告 MID”中 7 条其实来自同一项预设 5 度阈值的试验。如果要评估“阈值是否真的影响了推荐”，你会如何设计前瞻性审计并纳入评审小组的临床判断？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>CPGLM is a model-independent, agentic workflow for drafting clinical practice guidelines from PICO questions. It chains PubMed search and staged screening, structured evidence cards, rule-based GRADE-style outcome profiles, minimally important difference (MID) and responder-threshold context, Evidence-to-Decision records, recommendation drafting, consistency and adversarial review, and LaTeX/PDF rendering. Deterministic rules fix recommendation strength, outcome grouping, and traceability checks, while language models handle extraction, narrative annotation, drafting, and review. Across six tasks and eight model configurations, mean check pass rates were 100% for evidence-to-recommendation consistency and 28.2% for MID use. A retrospective audit of 11 archived outputs found all 16 numeric threshold records linked to decision records but only five linked to recommendations; no output had a reference conclusion enabling direction comparison, so consistency scores of 1.00 reflected unavailable or internal checks. The authors position CPGLM as first-draft and audit support, not autonomous guideline authorship; clinical validity remains untested. This is an arXiv preprint (arXiv:2612.25099v1 [cs.AI], 15 December 2026), not peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue9-p18.json" data-img="../assets/papers/issue9/p18/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue9-p18-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue9-p18-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 18 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue9-p18-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue9-p17.html">← 上一篇：CLOUPE：加速 MRI 的条件化采样与重</a><a class="btn ghost" href="issue9-p19.html">下一篇：衡量 AI 隐藏与检测偏离任务行为的能力 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-17 16:02 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script src="../assets/app.js?v=1797488514"></script>
+
+</body>
+</html>
