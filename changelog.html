@@ -19,6 +19,9 @@
 <p class="small muted">这里记录网站的每一次更新：新增了什么、改了什么。最新在最上面。</p>
 <div class="changelog">
 <section class="card changelog-item">
+  <div class="changelog-head"><span class="changelog-date">2026-12-17 17:20</span><h3>术语速查同步并入新增 18 篇论文的术语（406 → 585 个术语）</h3></div>
+  <ul><li>从新增的 p18–p35（计算机/数学/物理/化学/统计/天文 6 个方向）的 guide.json 术语表里抽出 180 条术语：179 条新术语并入，另 1 条与旧术语重复（合并出处）。</li><li>每条新术语同样用高中生到大学一年级也能看懂的大白话解释（40–120 字），并标注它出现在哪一篇论文、属于哪个学科分区；术语速查页搜索与分区筛选、全站搜索的「术语」类型同步更新（搜索索引 1559 → 1738 条）。</li><li>新增脚本 _scripts/update_glossary.py：以后每次加论文都会自动/按流程把新论文的术语合并进术语速查（已有术语合并出处，新术语追加条目）；每周日定时任务规则也已加入这一步。</li></ul>
+</section><section class="card changelog-item">
   <div class="changelog-head"><span class="changelog-date">2026-12-17 16:30</span><h3>第 9 期扩容：6 个学科分区各补到 4 篇（新增 18 篇 arXiv 论文，全期 35 篇）</h3></div>
   <ul><li>计算机科学、数学、物理学、化学、统计学、天文学 6 个分区各从 1 篇补齐到 4 篇：新增 18 篇 arXiv 论文（论文十八–三十五），第 9 期现共 35 篇。新增论文包括：CPGLM 临床指南智能体、AI 隐藏/检测偏离任务行为的能力测量、Theta 神经网络基础模型、多联骨牌不可判定、进化策略收敛性、轴平行矩形穿刺界、光子玻色采样、无缓冲猫量子比特、量子扰乱经典模拟、自由能状态方程的扩散模型、ChemLean 形式化化学、网格上的 Kohn–Sham DFT、因果效应界教程、最短哈密顿路径变点检测、高斯混合模型原型、超新星与哈勃张力、本星系群未来、Sgr A* 自旋。</li><li>生命科学与医学 8 篇；地球与环境科学、经济学与金融、电气工程与系统科学各保留原来的 1 篇（按「只要一篇就够了」；未完成的论文停止生成、不收录）。</li><li>新增 18 篇同样含：中英导读、原文逐页中文翻译与分析批注、8 选择 + 3 简答、Word/PDF 导出、原出处链接、全站搜索收录。</li><li>主页分区卡片与「学科分区」页计数自动更新：生命科学与医学 8、计算机/数学/物理/化学/统计/天文各 4、地球与环境/经济金融/电气各 1；每周日定时任务的规则也同步为「这 6 个方向各 4 篇，其余各 1 篇」。</li></ul>
 </section><section class="card changelog-item">
@@ -64,7 +67,7 @@
 <footer class="footer">
   <div class="wrap">
     <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
-    <p>生成于 2026-12-17 16:02 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+    <p>生成于 2026-12-17 17:05 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
   </div>
 </footer>
 <div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
