@@ -11,7 +11,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
-  <nav class="nav"><a href="index.html">首页</a><a href="issues/issue-09.html">本期导读</a><a href="arxiv.html">学科分区</a><a href="tutorial.html">新手教程</a><a href="search.html">搜索</a><a href="changelog.html">更新日志</a></nav>
+  <nav class="nav"><a href="index.html">首页</a><a href="issues/issue-09.html">本期导读</a><a href="arxiv.html">学科分区</a><a href="glossary.html">术语速查</a><a href="tutorial.html">新手教程</a><a href="search.html">搜索</a><a href="changelog.html">更新日志</a></nav>
 </div></header>
 <div class="wrap narrow">
 <div class="crumbs"><a href="index.html">首页</a> / 更新日志</div>
@@ -19,6 +19,9 @@
 <p class="small muted">这里记录网站的每一次更新：新增了什么、改了什么。最新在最上面。</p>
 <div class="changelog">
 <section class="card changelog-item">
+  <div class="changelog-head"><span class="changelog-date">2026-12-17 15:10</span><h3>新增「术语速查」栏目：406 个术语的通俗解释 + 搜索 + 分区筛选</h3></div>
+  <ul><li>从第 1–9 期全部论文的术语表里抽出 406 个不重复术语（跨论文重复的合并，并标注它出现在哪期哪篇论文），用高中生到大学一年级能看懂的大白话重写解释。</li><li>新增「术语速查」页（glossary.html）：搜索框支持中文术语、英文全称/缩写、解释里的关键词（多关键词用空格分隔），也可按 10 个学科分区筛选，并实时显示「找到 N 个术语」。</li><li>导航栏新增「术语速查」；主页「主要功能」区新增术语速查卡片；全站搜索新增「术语」类型（搜索索引新增 406 条术语）。</li></ul>
+</section><section class="card changelog-item">
   <div class="changelog-head"><span class="changelog-date">2026-12-17 14:05</span><h3>多期生成器重构 + 修复期页论文链接</h3></div>
   <ul><li>站点生成器支持多期：新一期论文不再改脚本，只需把本期信息写入 site_src/issues_extra.json、论文条目写入 site_src/papers_issues_extra.json，主页「本期」/分区卡片/筛选/论文页/搜索索引/导出/期页自动切换；第 1–9 期基线保持不变。</li><li>修复各期导读页顶部「逐页精读 + 习题」卡片链接：原来指到 issues/ 目录下（404），现在正确指向 ../papers/issueN-pK.html。</li><li>论文页新增分区徽章、上一篇/下一篇显示标题；每周日定时任务已按「第 9 期标准」重写（10 个学科分区 + 多来源 + 逐页精读/习题/导出 + 更新日志 + 许愿汇总）。</li></ul>
 </section><section class="card changelog-item">
@@ -52,7 +55,7 @@
 <footer class="footer">
   <div class="wrap">
     <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
-    <p>生成于 2026-12-17 14:02 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+    <p>生成于 2026-12-17 14:23 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
   </div>
 </footer>
 <div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>

@@ -292,3 +292,19 @@ mark { background: #ffe9a8; color: inherit; border-radius: 3px; padding: 0 2px; 
 .area-tile-count { font-size: 12.5px; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
 .area-tile-list { margin: 2px 0 2px; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
 .area-tile-list li { margin: 2px 0; }
+
+
+/* ---------- 术语速查 ---------- */
+.glossary-hero { margin-bottom: 14px; }
+.glossary-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 4px 0 10px; }
+.glossary-tools input[type="search"] { flex: 1; min-width: 240px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; font-size: 15px; background: #fff; color: var(--ink); }
+.glossary-count { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.glossary-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 900px) { .glossary-list { grid-template-columns: 1fr 1fr; align-items: start; } }
+.term-card { padding: 14px 18px; }
+.term-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.term-name { margin: 0; font-size: 20px; color: var(--brand); }
+.term-en { font-size: 13px; color: var(--muted); font-weight: 400; }
+.term-explain { margin: 6px 0 8px; line-height: 1.8; font-size: 15px; }
+.term-src { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.term-src a { color: var(--brand-2); }

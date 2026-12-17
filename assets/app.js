@@ -258,7 +258,7 @@
       var snip = raw.slice(start, end).replace(/\s+/g, " ");
       return (start > 0 ? "…" : "") + hl(snip, terms) + (end < raw.length ? "…" : "");
     }
-    var TYPE_LABEL = { paper: "论文", page: "原文页", issue: "期刊" };
+    var TYPE_LABEL = { paper: "论文", page: "原文页", issue: "期刊", term: "术语" };
     function run() {
       var q = input.value.trim();
       var terms = termsOf(q);
@@ -443,8 +443,66 @@
     apply(init, false);
   }
 
+  /* ---------- 术语速查：搜索 + 分区筛选 ---------- */
+  function initGlossary() {
+    var list = document.getElementById("glossary-list");
+    if (!list) return;
+    var input = document.getElementById("glossary-q");
+    var clearBtn = document.getElementById("glossary-clear");
+    var countEl = document.getElementById("glossary-count");
+    var emptyEl = document.getElementById("glossary-empty");
+    var areaChips = $all("#glossary-areas .chip");
+    var cards = $all(".term-card", list);
+    var total = cards.length;
+    cards.forEach(function (c) { c._blob = (c.textContent || "").toLowerCase(); });
+    var area = "all";
+    function apply(push) {
+      var q = (input.value || "").trim().toLowerCase();
+      var kws = q.split(/\s+/).filter(Boolean);
+      var n = 0;
+      cards.forEach(function (c) {
+        var okArea = (area === "all") || (" " + (c.getAttribute("data-areas") || "") + " ").indexOf(" " + area + " ") >= 0;
+        var okKw = kws.every(function (k) { return c._blob.indexOf(k) >= 0; });
+        var show = okArea && okKw;
+        c.style.display = show ? "" : "none";
+        if (show) n++;
+      });
+      if (countEl) countEl.textContent = (kws.length || area !== "all") ? ("找到 " + n + " 个术语（共 " + total + " 个）") : ("共 " + total + " 个术语");
+      if (emptyEl) emptyEl.hidden = (n !== 0);
+      if (push) {
+        try {
+          var u = new URL(location.href);
+          if (q) u.searchParams.set("q", input.value.trim()); else u.searchParams.delete("q");
+          if (area !== "all") u.searchParams.set("area", area); else u.searchParams.delete("area");
+          history.replaceState(null, "", u.pathname + (u.search || "") + u.hash);
+        } catch (e) {}
+      }
+    }
+    areaChips.forEach(function (b) {
+      b.addEventListener("click", function () {
+        areaChips.forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        area = b.getAttribute("data-garea") || "all";
+        apply(true);
+      });
+    });
+    if (input) {
+      input.addEventListener("input", function () { apply(true); });
+      var form = input.closest("form");
+      if (form) form.addEventListener("submit", function (ev) { ev.preventDefault(); apply(true); });
+    }
+    if (clearBtn) clearBtn.addEventListener("click", function () { input.value = ""; apply(true); input.focus(); });
+    var params = new URLSearchParams(location.search);
+    if (params.get("q") && input) input.value = params.get("q");
+    if (params.get("area")) {
+      area = params.get("area");
+      areaChips.forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-garea") === area); });
+    }
+    apply(false);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
-    initTabs(); initReader(); initQuiz(); initSearch(); initWish(); initAreaFilter();
+    initTabs(); initReader(); initQuiz(); initSearch(); initWish(); initAreaFilter(); initGlossary();
     var y = $("#buy-me") ; // noop
     $all("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
   });
