@@ -281,3 +281,14 @@ mark { background: #ffe9a8; color: inherit; border-radius: 3px; padding: 0 2px; 
 .area-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 4px 0 16px; }
 .area-count { margin-left: auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
 .badge.area { background: #e8f0fb; color: var(--brand-2); }
+
+
+/* ---------- 主页：学科分区卡片 ---------- */
+.area-tiles { margin-bottom: 6px; }
+.area-tile { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit; padding: 16px 18px; transition: transform .12s ease, box-shadow .12s ease; }
+.area-tile:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(28,36,48,.10); border-color: #b9c6da; }
+.area-tile-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.area-tile-name { font-weight: 800; color: var(--brand); font-size: 17px; }
+.area-tile-count { font-size: 12.5px; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.area-tile-list { margin: 2px 0 2px; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+.area-tile-list li { margin: 2px 0; }
