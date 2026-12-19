@@ -336,6 +336,7 @@
       chips.forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-type") === "all"); });
       if (sortSel) sortSel.value = "relevance";
       if (yearSel) yearSel.value = "all"; if (issueSel) issueSel.value = "all"; if (areaSel) areaSel.value = "all";
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
       run();
     });
     form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
