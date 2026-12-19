@@ -22,6 +22,21 @@
     }).join("");
   }
 
+  /* ---------- 数学公式（MathJax）---------- */
+  function typesetMath(el) {
+    if (!el) return;
+    var run = function () {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([el]).catch(function () {});
+      }
+    };
+    if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+      window.MathJax.startup.promise.then(run).catch(function () {});
+    } else {
+      setTimeout(run, 600);
+    }
+  }
+
   /* ---------- Tabs ---------- */
   function initTabs() {
     var btns = $all("[data-tab]");
@@ -67,6 +82,7 @@
       if (cur.analysis && String(cur.analysis).trim()) {
         a.innerHTML = '<div class="analysis-head">分析批注</div>' + textToHtml(cur.analysis);
       } else a.innerHTML = "";
+      typesetMath($("#tab-reader"));
       $("#reader-prev").disabled = (n <= 1);
       $("#reader-next").disabled = (n >= pages.length);
       $("#reader-select").value = String(n);
@@ -118,6 +134,7 @@
           '<div class="opts">' + opts + "</div>" +
           '<div class="mcq-fb" hidden></div></div>';
       }).join("");
+      typesetMath(mcqEl);
     }
 
     function grade() {
@@ -143,6 +160,7 @@
         }
       });
       $all("input[type=radio]", mcqEl).forEach(function (r) { r.disabled = true; });
+      typesetMath(mcqEl);
       var pct = Math.round(correct / data.mcq.length * 100);
       scoreEl.hidden = false;
       scoreEl.innerHTML = "选择题得分：<b>" + correct + " / " + data.mcq.length + "</b>（" + pct + "%）" + (unanswered ? "，有 " + unanswered + " 题未作答" : "") +
@@ -177,6 +195,7 @@
           btn.textContent = show ? "收起参考答案" : "点击展开参考答案";
         });
       });
+      typesetMath(shortEl);
     }
 
     fetch(dataFile).then(function (r) { return r.json(); }).then(function (d) {
@@ -314,6 +333,7 @@
           '<p class="result-snip">' + snippet(e, terms) + "</p></article>";
       }).join("");
       resultsEl.innerHTML = (hits.length > 80 ? '<p class="small muted">只显示前 80 条，请缩小关键词范围。</p>' : "") + html;
+      typesetMath(resultsEl);
       try {
         var qs = "?q=" + encodeURIComponent(q) + (typeFilter !== "all" ? "&type=" + typeFilter : "") + (sortMode !== "relevance" ? "&sort=" + sortMode : "") + (yearFilter !== "all" ? "&year=" + yearFilter : "") + (issueFilter !== "all" ? "&issue=" + issueFilter : "") + (areaFilter !== "all" ? "&area=" + areaFilter : "");
         history.replaceState(null, "", qs);

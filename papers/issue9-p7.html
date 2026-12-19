@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>论文 7 · 先高后低：营养输注的免疫时间窗 · 每周论文导读</title>
 <meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
-<link rel="stylesheet" href="../assets/style.css?v=1797681192">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
 
 </head>
 <body>
@@ -36,10 +36,10 @@
 <p><strong>【中文】</strong>在作者校准的肿瘤–免疫–葡萄糖动力学模型中，相同累积剂量下“先高后低”的递减营养递送比恒定输注更能促进早期T细胞扩增并降低肿瘤负荷；这是尚待实验验证的模型预测。</p>
 <p><strong>【English】</strong>In a calibrated tumor–immune–glucose model, a front-loaded, gradually tapering nutrient delivery schedule is predicted to produce stronger early T cell expansion and better tumor control than constant infusion at the same cumulative dose.</p>
 <h4 class="doc-h">背景导读</h4><ul><li>免疫检查点抑制剂和过继细胞治疗虽已改变多种晚期癌症的治疗，但相当比例患者原发无应答或获得性复发，免疫抑制性肿瘤微环境（TME）是主要障碍之一。</li><li>肿瘤细胞通过Warburg效应等代谢重编程大量消耗葡萄糖，与需要葡萄糖支持增殖、细胞因子产生和细胞毒活性的CTL竞争；系统性营养不良与恶病质又进一步损害免疫监视。</li><li>现有肿瘤-免疫数学模型多把营养当作固定输入或用离散规则，很少显式刻画营养对肿瘤增殖、T细胞增殖和杀伤的动态调控，也缺乏对营养给药时间表的比较。</li></ul>
-<h4 class="doc-h">方法解读</h4><ul><li>建立二维肿瘤-免疫基线ODE模型：肿瘤做logistic增长，CTL按质量作用杀伤；由Hill型抗原激活函数驱动CTL增殖与初始T细胞分化，并用无量纲化与Dulac判据研究稳定性、有界性和跨临界分岔。</li><li>引入局部有效葡萄糖浓度R(t)：将肿瘤最大增殖率α(R)、CTL杀伤效率η(R)和T细胞增殖率λ(R)设为R的Hill型递增函数，并以质量平衡描述R0输入及被肿瘤、T细胞和自然清除的竞争消耗，取γ_C≈10γ_T。</li><li>用小鼠乳腺癌的PBS与抗CTLA-4纵向肿瘤数据分步校准参数（换算细胞数-体积），用±15%包络内1000组参数与Spearman秩相关做全局敏感性分析，再以(α0,η0)等双参数分岔图与Routh–Hurwitz判据划分稳定性区域。</li><li>构建N=1000只虚拟小鼠的异质性队列（6个参数拉丁超立方抽样，限于R²&gt;0.95的参数域），比较低/高剂量、1–3次/日、恒定与线性递减的6套营养输注方案。</li></ul>
-<h4 class="doc-h">主要结果与意义</h4><ul><li>模型对PBS组和抗CTLA-4组的拟合R²分别为0.9714和0.9664；敏感性分析中α0、α_R与终末肿瘤负荷正相关最强，λ0、λ_R与R0负相关。</li><li>营养调控使无瘤稳态失稳的临界肿瘤增殖阈值α_c从0.034升至0.529（约15.6倍），并在参数空间中产生双稳态和含两个稳定有瘤态的多稳态区域。</li><li>在低剂量下，恒定输注导致肿瘤持续，而递减输注诱导早期T细胞峰值并维持肿瘤抑制；高剂量下两种策略都有效，但递减策略消退更快更完全（肿瘤约10²个细胞）。</li><li>跨全部剂量与给药频率，递减策略的累积肿瘤负荷（AUC）更低、四分位距更窄；早期T细胞峰值与第80天肿瘤细胞数强负相关，作者据此提出“早期代谢助推—随后限制供应”的机制假说。</li></ul>
-<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>细胞毒性T淋巴细胞</td><td>cytotoxic T lymphocyte (CTL)</td><td>识别并杀伤肿瘤细胞的效应免疫细胞，本文用T表示其群体。</td></tr><tr><td>肿瘤微环境</td><td>tumor microenvironment (TME)</td><td>肿瘤周围的细胞、基质、血管与代谢物构成的局部环境。</td></tr><tr><td>免疫控制数</td><td>immune control number</td><td>R_I=α/α_c，肿瘤增长率相对临界免疫控制阈值的比值。</td></tr><tr><td>双稳态</td><td>bistability</td><td>同一参数下有两个稳定吸引态，长期结局取决于初始状态。</td></tr><tr><td>跨临界分岔</td><td>transcritical bifurcation</td><td>两个平衡点碰撞并交换稳定性的分岔，对应本文无瘤与有瘤态的阈值。</td></tr><tr><td>分岔分析</td><td>bifurcation analysis</td><td>研究参数变化如何引起平衡点数目与稳定性定性改变的方法。</td></tr><tr><td>虚拟小鼠队列</td><td>virtual mouse cohort</td><td>按参数分布抽样得到的大量计算个体，用于计算机模拟试验。</td></tr><tr><td>营养辅助治疗</td><td>nutritional adjuvant therapy</td><td>作为免疫治疗辅助手段的营养干预，本文指葡萄糖输注方案。</td></tr><tr><td>Hill函数</td><td>Hill function</td><td>描述饱和、S形剂量–反应关系的函数，本文用于营养依赖参数与免疫激活。</td></tr><tr><td>前置负荷给药</td><td>front-loaded dosing</td><td>先给较高剂量、随后逐渐递减的输注曲线，本文也叫递减策略。</td></tr></table></div>
-<h4 class="doc-h">思考题</h4><ol><li>如果营养递送的时间结构真的重要，你会如何设计动物实验，把“先高后低”的剂量分配与总剂量、输注次数分开检验？</li><li>模型只追踪葡萄糖且假设空间均匀。若加入谷氨酰胺竞争或空间梯度，哪些结论最可能改变，哪些可能仍保持稳健？</li><li>论文用“λ_R大于α_R=η_R”的假设来获得免疫清除优势。若在另一种肿瘤中这些营养敏感性参数反过来，分岔图可能如何变化？又该如何用实验估计它们？</li></ol>
+<h4 class="doc-h">方法解读</h4><ul><li>建立二维肿瘤-免疫基线ODE模型：肿瘤做logistic增长，CTL按质量作用杀伤；由Hill型抗原激活函数驱动CTL增殖与初始T细胞分化，并用无量纲化与Dulac判据研究稳定性、有界性和跨临界分岔。</li><li>引入局部有效葡萄糖浓度R(t)：将肿瘤最大增殖率α(R)、CTL杀伤效率η(R)和T细胞增殖率λ(R)设为R的Hill型递增函数，并以质量平衡描述R0输入及被肿瘤、T细胞和自然清除的竞争消耗，取\(γ_{C}\approx 10γ_{T}\)。</li><li>用小鼠乳腺癌的PBS与抗CTLA-4纵向肿瘤数据分步校准参数（换算细胞数-体积），用\(\pm 15\%\)包络内1000组参数与Spearman秩相关做全局敏感性分析，再以(α0,η0)等双参数分岔图与Routh–Hurwitz判据划分稳定性区域。</li><li>构建\(N=1000\)只虚拟小鼠的异质性队列（6个参数拉丁超立方抽样，限于\(R^{2}&gt;0.95\)的参数域），比较低/高剂量、1–3次/日、恒定与线性递减的6套营养输注方案。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>模型对PBS组和抗CTLA-4组的拟合\(R^{2}\)分别为0.9714和0.9664；敏感性分析中α0、\(α_{R}\)与终末肿瘤负荷正相关最强，λ0、\(λ_{R}\)与R0负相关。</li><li>营养调控使无瘤稳态失稳的临界肿瘤增殖阈值\(α_{c}\)从0.034升至0.529（约15.6倍），并在参数空间中产生双稳态和含两个稳定有瘤态的多稳态区域。</li><li>在低剂量下，恒定输注导致肿瘤持续，而递减输注诱导早期T细胞峰值并维持肿瘤抑制；高剂量下两种策略都有效，但递减策略消退更快更完全（肿瘤约\(10^{2}\)个细胞）。</li><li>跨全部剂量与给药频率，递减策略的累积肿瘤负荷（AUC）更低、四分位距更窄；早期T细胞峰值与第80天肿瘤细胞数强负相关，作者据此提出“早期代谢助推—随后限制供应”的机制假说。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>细胞毒性T淋巴细胞</td><td>cytotoxic T lymphocyte (CTL)</td><td>识别并杀伤肿瘤细胞的效应免疫细胞，本文用T表示其群体。</td></tr><tr><td>肿瘤微环境</td><td>tumor microenvironment (TME)</td><td>肿瘤周围的细胞、基质、血管与代谢物构成的局部环境。</td></tr><tr><td>免疫控制数</td><td>immune control number</td><td>\(R_{I}=α/α_{c}\)，肿瘤增长率相对临界免疫控制阈值的比值。</td></tr><tr><td>双稳态</td><td>bistability</td><td>同一参数下有两个稳定吸引态，长期结局取决于初始状态。</td></tr><tr><td>跨临界分岔</td><td>transcritical bifurcation</td><td>两个平衡点碰撞并交换稳定性的分岔，对应本文无瘤与有瘤态的阈值。</td></tr><tr><td>分岔分析</td><td>bifurcation analysis</td><td>研究参数变化如何引起平衡点数目与稳定性定性改变的方法。</td></tr><tr><td>虚拟小鼠队列</td><td>virtual mouse cohort</td><td>按参数分布抽样得到的大量计算个体，用于计算机模拟试验。</td></tr><tr><td>营养辅助治疗</td><td>nutritional adjuvant therapy</td><td>作为免疫治疗辅助手段的营养干预，本文指葡萄糖输注方案。</td></tr><tr><td>Hill函数</td><td>Hill function</td><td>描述饱和、S形剂量–反应关系的函数，本文用于营养依赖参数与免疫激活。</td></tr><tr><td>前置负荷给药</td><td>front-loaded dosing</td><td>先给较高剂量、随后逐渐递减的输注曲线，本文也叫递减策略。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>如果营养递送的时间结构真的重要，你会如何设计动物实验，把“先高后低”的剂量分配与总剂量、输注次数分开检验？</li><li>模型只追踪葡萄糖且假设空间均匀。若加入谷氨酰胺竞争或空间梯度，哪些结论最可能改变，哪些可能仍保持稳健？</li><li>论文用“\(λ_{R}\)大于\(α_{R}=η_{R}\)”的假设来获得免疫清除优势。若在另一种肿瘤中这些营养敏感性参数反过来，分岔图可能如何变化？又该如何用实验估计它们？</li></ol>
 <h4 class="doc-h">English Key Points</h4><p>The authors build a calibrated ordinary-differential-equation model of tumor cells, cytotoxic T lymphocytes and glucose-dependent nutrient availability. Tumor proliferation, CTL proliferation and CTL killing are Hill-type functions of local glucose, with tumor cells consuming glucose about ten times faster than T cells. Bifurcation analysis shows that nutritional regulation enlarges the tumor-free region: the critical tumor growth threshold rises about 15.6-fold, and bistable and multistable regimes emerge. In virtual cohorts of 1,000 mice, a front-loaded, linearly tapering glucose infusion is predicted to outperform constant infusion at the same cumulative dose, because it produces an early T cell peak that reduces tumor burden before nutrient supply declines. These are model-derived predictions, not clinical evidence; the model ignores spatial heterogeneity and substrates such as glutamine, includes only effector CTLs, and requires experimental validation.</p>
 </article>
 </section>
@@ -90,7 +90,7 @@
 <footer class="footer">
   <div class="wrap">
     <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
-    <p>生成于 2026-12-19 19:53 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+    <p>生成于 2026-12-19 20:21 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
   </div>
 </footer>
 <div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
@@ -116,7 +116,15 @@
     <p class="small muted" id="wish-msg"></p>
   </div>
 </div>
-<script src="../assets/app.js?v=1797681192"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
 
 </body>
 </html>

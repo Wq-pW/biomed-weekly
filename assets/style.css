@@ -360,3 +360,11 @@ mark { background: #ffe9a8; color: inherit; border-radius: 3px; padding: 0 2px; 
 .pval-row:first-of-type { border-top: none; }
 .pval-tag { flex: 0 0 54px; font-weight: 700; color: var(--brand-2); font-size: 13.5px; padding-top: 2px; }
 .pval-body { font-size: 14px; line-height: 1.8; color: var(--ink-2); }
+
+
+/* ---------- 数学公式（MathJax SVG）---------- */
+mjx-container { font-size: 1.02em; }
+mjx-container[display="true"] { display: block; margin: 8px 0; overflow-x: auto; overflow-y: hidden; }
+mjx-container svg { max-width: 100%; height: auto; vertical-align: middle; }
+.reader-trans mjx-container, .doc mjx-container, .quiz-box mjx-container, .result-snip mjx-container { color: inherit; }
+.reader-trans p, .doc p, .doc li { overflow-wrap: anywhere; }

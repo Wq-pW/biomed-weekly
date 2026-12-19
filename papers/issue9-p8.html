@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>论文 8 · 毛细组装让酵母孢子成对杂交 · 每周论文导读</title>
 <meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
-<link rel="stylesheet" href="../assets/style.css?v=1797681192">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
 
 </head>
 <body>
@@ -37,7 +37,7 @@
 <p><strong>【English】</strong>By forcing heterologous yeast spores into physical pairs via sequential capillarity-assisted particle assembly, the platform achieves 96% hybridization success among viable, mating-type-compatible pairs and isolates non-GMO outbred hybrids using covalent surface staining and FACS.</p>
 <h4 class="doc-h">背景导读</h4><ul><li>酿酒酵母（Saccharomyces cerevisiae）是食品、饮料和生物燃料产业的重要宿主。经典育种借助有性生殖带来的大规模遗传重组，可以在不引入外源基因的情况下组合亲本性状。</li><li>CRISPR/Cas9 等定点改造效率高，却会被归为转基因生物（GMO），在食品饮料等领域受到严格监管；随机诱变和适应性实验室进化（ALE）又往往难以一次完成多基因座的大尺度代谢重排。</li><li>许多野生和工业酵母具有同宗配合（homothallic）能力：孢子通过交配型转换转为相反交配型，并迅速与自身后代自交，导致常规的群体交配方案效率很低。</li><li>经典替代方案是孢子对孢子交配，即把两个孢子放在琼脂表面相邻位置，但人工显微操作通量仅约 10–50 对/小时；已有的封闭通道微流控装置则容易堵塞，且不利于下游回收。</li></ul>
 <h4 class="doc-h">方法解读</h4><ul><li><strong>sCAPA 两步配对</strong>：将两种孢子配成含表面活性剂的高 pH 缓冲液并冰浴超声分散；PDMS 微陷阱先捕获菌株 #1 的单孢（CAPA #1），再让菌株 #2 的孢子填入剩余空间（CAPA #2），每次约 30 分钟、两步约 1 小时。</li><li><strong>原位萌发与延时成像</strong>：在孢子对阵列上直接倒 YPD 琼脂，每 20 分钟采集明场与荧光图。先用不能转换交配型的 LI296/LI297 报告菌株，通过绿色和红色荧光蛋白的细胞质共定位判断融合并评估可育性。</li><li><strong>非转基因配对识别与回收</strong>：以 Atto 488/565 的 NHS 酯与孢壁蛋白伯胺共价结合，用双色区分异源配对；结冰后挑离的冰滴把孢簇回收到水中，再由 FACS 的散射门、光损失门和双阳性门每孔一对分入 96 孔板。</li><li><strong>选择培养与 PCR 验证</strong>：以 HO+、URA3+ 的 LI384 与 ho−、ura3− 的 LI277 配对；在缺尿嘧啶的 SC-ura 中培养 6 天，对长出菌落做靶向 LI277 特异 HisG 序列的菌落 PCR（产物约 0.5 kb）。</li></ul>
-<h4 class="doc-h">主要结果与意义</h4><ul><li>高密度阵列的 sCAPA 正确配对产率为 30.4±1.6%（n=3 个生物学重复）；把密度从 5,000 降到 100 traps/mm² 虽可把产率提至约 45%，但正确配对密度从 1,500 降至 45 对/mm²，因此保留高密度。</li><li>在 20 mm²、2,058 个陷阱的两块独立阵列中，943 对（约 46%）为正确异源配对，其中 199 对的两个孢子均可育（约 21%），对应单个孢子活力约 46%。</li><li>199 对可育配对中观察到 95 次细胞质混合（47.7%）；按其中约 50% 交配型相容计算，可育且相容配对成功率约 96%，净获 4.8 个杂合子/mm²，且交配多发生在萌发后 3 小时内、未经有丝分裂。</li><li>FACS 分选的 96 个正确配对中 19 孔长出菌落，PCR 确认 9 株为异交杂合子，与约 50% 交配型相容的预期相符；这证明剪切流分选后孢子对仍保持接触，流程可用于同宗配合的 HO+ 菌株。</li><li>作者指出当前主要限制是孢子活力而非 sCAPA 产率；未来可用活/死染料门控、提高沉积产率或增加模板并行，若亲本孢子充足并达到约 1×10⁷ CFU/mL，方法有望推广到其他酵母类群。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>高密度阵列的 sCAPA 正确配对产率为 \(30.4\pm 1.6\%\)（\(n=3\) 个生物学重复）；把密度从 5,000 降到 \(100 traps/mm^{2}\) 虽可把产率提至约 45%，但正确配对密度从 1,500 降至 45 对\(/mm^{2}\)，因此保留高密度。</li><li>在 \(20 mm^{2}\)、2,058 个陷阱的两块独立阵列中，943 对（约 46%）为正确异源配对，其中 199 对的两个孢子均可育（约 21%），对应单个孢子活力约 46%。</li><li>199 对可育配对中观察到 95 次细胞质混合（47.7%）；按其中约 50% 交配型相容计算，可育且相容配对成功率约 96%，净获 4.8 个杂合子\(/mm^{2}\)，且交配多发生在萌发后 3 小时内、未经有丝分裂。</li><li>FACS 分选的 96 个正确配对中 19 孔长出菌落，PCR 确认 9 株为异交杂合子，与约 50% 交配型相容的预期相符；这证明剪切流分选后孢子对仍保持接触，流程可用于同宗配合的 HO+ 菌株。</li><li>作者指出当前主要限制是孢子活力而非 sCAPA 产率；未来可用活/死染料门控、提高沉积产率或增加模板并行，若亲本孢子充足并达到约 1×10⁷ CFU/mL，方法有望推广到其他酵母类群。</li></ul>
 <h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>酿酒酵母</td><td>Saccharomyces cerevisiae</td><td>本研究使用的二倍体模式酵母，也是食品饮料与生物燃料工业的重要宿主。</td></tr><tr><td>同宗配合</td><td>homothallism</td><td>单个孢子可通过交配型转换与自身后代交配，无需另一亲本孢子即可自交。</td></tr><tr><td>交配型转换</td><td>mating-type switching</td><td>孢子经基因转换等机制改变交配型，使其能与自身来源的细胞融合。</td></tr><tr><td>顺序毛细辅助颗粒组装</td><td>sequential capillarity-assisted particle assembly (sCAPA)</td><td>利用后退弯液面的毛细力分两步把两种微对象依次装入同一陷阱阵列。</td></tr><tr><td>孢子对</td><td>spore pair</td><td>同一微陷阱内并排捕获的两个异源孢子，是本平台促使直接交配的基本单元。</td></tr><tr><td>PDMS</td><td>polydimethylsiloxane</td><td>聚二甲基硅氧烷，用于复制微米陷阱阵列的透明弹性基底材料。</td></tr><tr><td>荧光激活细胞分选</td><td>fluorescence-activated cell sorting (FACS)</td><td>按绿色和红色荧光信号从悬液中逐颗检出双阳性孢子对，并分选入 96 孔板。</td></tr><tr><td>非转基因</td><td>non-GMO</td><td>不引入外源基因的育种路线；本文用共价孢壁染色替代转基因荧光蛋白来识别配对。</td></tr><tr><td>单倍体自交二倍体</td><td>haplo-selfed diploid</td><td>同宗配合孢子自身交配形成的二倍体，可能混在异交杂合子的筛选产物中。</td></tr><tr><td>杂种优势</td><td>heterosis</td><td>遗传背景不同的亲本杂交后，子代在生长或适应性上优于亲本的现象。</td></tr></table></div>
 <h4 class="doc-h">思考题</h4><ol><li>论文报告的“96% 杂交成功率”分母是什么？为什么评估整体产出时不能把 96% 直接乘以总陷阱数？</li><li>同宗配合的 HO+ 菌株在群体交配中为何倾向于自交？sCAPA 的时空约束如何改变这一竞争，现有证据能支持到什么程度？</li><li>若要把该平台用于工业酿酒酵母的非转基因育种，你会先改进沉积产率、孢子活力还是下游分选？请用文中数字为你的排序辩护。</li></ol>
 <h4 class="doc-h">English Key Points</h4><p>Classical yeast breeding is constrained by homothallic strains, whose spores switch mating type and self-fertilize before outcrossing. This preprint introduces a sequential capillarity-assisted particle assembly (sCAPA) platform that patterns spore pairs on PDMS traps in two deposition steps taking about one hour. Across two independent arrays, 46% of traps contained correct pairs; 21% of these pairs were viable, and 95 of 199 viable pairs mated within three hours. Assuming half of viable pairs are mating-type compatible, this corresponds to 96% hybridization success among compatible pairs and a net output of 4.8 hybrids per square millimetre. For non-GMO breeding, covalent Atto dye staining labels spore surfaces and FACS isolates bicolour pairs into 96-well plates; 19 wells grew, and nine were PCR-confirmed outbred hybrids. The main remaining limitation is spore viability.</p>
@@ -90,7 +90,7 @@
 <footer class="footer">
   <div class="wrap">
     <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
-    <p>生成于 2026-12-19 19:53 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+    <p>生成于 2026-12-19 20:21 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
   </div>
 </footer>
 <div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
@@ -116,7 +116,15 @@
     <p class="small muted" id="wish-msg"></p>
   </div>
 </div>
-<script src="../assets/app.js?v=1797681192"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
 
 </body>
 </html>

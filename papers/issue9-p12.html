@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>论文 12 · 单分子对的量子相干能量转移 · 每周论文导读</title>
 <meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
-<link rel="stylesheet" href="../assets/style.css?v=1797681192">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
 
 </head>
 <body>
@@ -37,8 +37,8 @@
 <p><strong>【English】</strong>Using ultrafast STM wave-packet interferometry, the authors directly observe long-lived, wavelike exciton-mediated energy transfer between a single PtPc donor and a single ZnPc acceptor, with an oscillation period and coherence time tuned by intermolecular separation.</p>
 <h4 class="doc-h">背景导读</h4><ul><li>光合作用的光捕获复合体可将激发能汇聚到反应中心；关于这种传递能否依靠电子态之间的量子相干以波状方式进行，长期存在争论。</li><li>二维电子光谱报道的长寿命振荡曾被视为电子相干证据，但环境涨落、振动电子耦合与系综平均使解释复杂化，需要单分子时空测量来区分。</li><li>STM 已能在实空间研究酞菁异质二聚体的非相干与相干能量转移，但此前多为稳态研究，缺少明确的飞秒时间信息。</li><li>金属酞菁 PtPc 与 ZnPc 具有不同光学带隙和相似尺寸，适合在 NaCl/Ag(111) 上由针尖精确排布并选择性激发。</li></ul>
 <h4 class="doc-h">方法解读</h4><ul><li>超高真空、液氦温度的 STM：Ag 纳米针尖与 Ag(111)/三层 NaCl 基底，热蒸发单分子，依靠 STM 形貌选择分子对、间距和针尖位置。</li><li>光学链路：超宽带 Ti:Sa 振荡器经光子晶体光纤展宽和啁啾镜压缩，滤波至约610–675 nm，得到约10 fs的双脉冲并聚焦到 STM 结。</li><li>探测：针尖按预设位置靠近后采用开环反馈，记录激光诱导隧穿电流随 pulse-1 与 pulse-2 延迟的变化，用 FFT 提取快、慢相干峰。</li><li>理论：TDDFT 给出激发态能量和跃迁偶极矩；TDSE 求解双脉冲下的含时响应，用两个点偶极模拟针尖局域场，并以局部积分近似针尖收集电流。</li></ul>
-<h4 class="doc-h">主要结果与意义</h4><ul><li>单分子对照：PtPc 的快速量子拍周期约2.12 fs、T2约790 fs；ZnPc 约2.17 fs、T2约350 fs。两者都远快于分子间慢拍，且裸 NaCl 上的信号约20 fs内消失。</li><li>给体激发、受体响应：d≈2.2 nm 时只像孤立 PtPc；d≈1.69 和1.56 nm 时光电流与 FFT 同时出现 PtPc、ZnPc 特征，并多出周期约70–80 fs、持续超过600 fs的慢拍，对应约50 meV能差。</li><li>间距调控：d从约2.08 nm减至约1.42 nm，慢拍周期从约100 fs缩短为约70 fs；ZnPc 峰增强并红移，PtPc 峰减弱并蓝移；d&gt;2.1 nm时没有转移信号。</li><li>强耦合与重构：约1.42 nm时出现 Edimer/E&#x27;dimer 离域态，T2约830 fs，ZnPc 上方也能测到长寿命慢拍；由 φ(τ) 与谱振幅重构的快照显示波包在260与300 fs处相消，每半周期反向。</li></ul>
-<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>给体</td><td>donor</td><td>本文中光学带隙较高的 PtPc（约1951 meV），先被局域光激发，再把激发能转移给 ZnPc。</td></tr><tr><td>受体</td><td>acceptor</td><td>光学带隙较低的 ZnPc（约1905 meV），接收来自 PtPc 的激发能。</td></tr><tr><td>扫描隧道显微镜</td><td>scanning tunneling microscope (STM)</td><td>利用金属针尖与导电基底之间的隧穿电流成像和局域探测；本文把它与超快激光结合做时间分辨测量。</td></tr><tr><td>量子拍</td><td>quantum beat</td><td>两个能级相干叠加时，干涉强度随时间出现的周期调制；周期由能级差决定。</td></tr><tr><td>激子波包</td><td>excitonic wavepacket</td><td>多个激子态的相干叠加；本文重构其在 PtPc 与 ZnPc 之间的往返运动。</td></tr><tr><td>波包干涉术</td><td>wavepacket interferometry</td><td>用一对时间延迟、相位相干的超短脉冲先后激发，借光电流对延迟的干涉响应测量能级差和相干时间。</td></tr><tr><td>退相干时间</td><td>decoherence time (T2)</td><td>相位关系衰减到 e⁻¹ 所对应的特征时间；本文由振荡包络拟合得到。</td></tr><tr><td>离域态</td><td>delocalized state</td><td>电子激发跨越两个分子的状态；约1.42 nm强耦合时出现，使给体与受体的区分变弱。</td></tr><tr><td>时间依赖密度泛函理论</td><td>time-dependent density functional theory (TD-DFT/TDDFT)</td><td>计算激发态能量、跃迁偶极矩和跃迁密度的第一性原理方法；本文用于输入 TDSE 模拟。</td></tr><tr><td>时间依赖薛定谔方程</td><td>time-dependent Schrödinger equation (TDSE)</td><td>对给定能级和光场求解波函数随时间的演化；本文用于模拟局域光电流和波包运动。</td></tr></table></div>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>单分子对照：PtPc 的快速量子拍周期约2.12 fs、T2约790 fs；ZnPc 约2.17 fs、T2约350 fs。两者都远快于分子间慢拍，且裸 NaCl 上的信号约20 fs内消失。</li><li>给体激发、受体响应：\(d\approx 2.2 nm\) 时只像孤立 PtPc；\(d\approx 1.69\) 和1.56 nm 时光电流与 FFT 同时出现 PtPc、ZnPc 特征，并多出周期约70–80 fs、持续超过600 fs的慢拍，对应约50 meV能差。</li><li>间距调控：d从约2.08 nm减至约1.42 nm，慢拍周期从约100 fs缩短为约70 fs；ZnPc 峰增强并红移，PtPc 峰减弱并蓝移；\(d&gt;2.1 nm\)时没有转移信号。</li><li>强耦合与重构：约1.42 nm时出现 Edimer/E&#x27;dimer 离域态，T2约830 fs，ZnPc 上方也能测到长寿命慢拍；由 φ(τ) 与谱振幅重构的快照显示波包在260与300 fs处相消，每半周期反向。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>给体</td><td>donor</td><td>本文中光学带隙较高的 PtPc（约1951 meV），先被局域光激发，再把激发能转移给 ZnPc。</td></tr><tr><td>受体</td><td>acceptor</td><td>光学带隙较低的 ZnPc（约1905 meV），接收来自 PtPc 的激发能。</td></tr><tr><td>扫描隧道显微镜</td><td>scanning tunneling microscope (STM)</td><td>利用金属针尖与导电基底之间的隧穿电流成像和局域探测；本文把它与超快激光结合做时间分辨测量。</td></tr><tr><td>量子拍</td><td>quantum beat</td><td>两个能级相干叠加时，干涉强度随时间出现的周期调制；周期由能级差决定。</td></tr><tr><td>激子波包</td><td>excitonic wavepacket</td><td>多个激子态的相干叠加；本文重构其在 PtPc 与 ZnPc 之间的往返运动。</td></tr><tr><td>波包干涉术</td><td>wavepacket interferometry</td><td>用一对时间延迟、相位相干的超短脉冲先后激发，借光电流对延迟的干涉响应测量能级差和相干时间。</td></tr><tr><td>退相干时间</td><td>decoherence time (T2)</td><td>相位关系衰减到 \(e^{-1}\) 所对应的特征时间；本文由振荡包络拟合得到。</td></tr><tr><td>离域态</td><td>delocalized state</td><td>电子激发跨越两个分子的状态；约1.42 nm强耦合时出现，使给体与受体的区分变弱。</td></tr><tr><td>时间依赖密度泛函理论</td><td>time-dependent density functional theory (TD-DFT/TDDFT)</td><td>计算激发态能量、跃迁偶极矩和跃迁密度的第一性原理方法；本文用于输入 TDSE 模拟。</td></tr><tr><td>时间依赖薛定谔方程</td><td>time-dependent Schrödinger equation (TDSE)</td><td>对给定能级和光场求解波函数随时间的演化；本文用于模拟局域光电流和波包运动。</td></tr></table></div>
 <h4 class="doc-h">思考题</h4><ol><li>如果把分子间距进一步压小，如何区分离域激子态与真正的分子间电荷转移态？</li><li>怎样用二维光谱或同位素取代分离电子相干与振动电子耦合对长寿命慢拍的贡献？</li><li>这种由间距调控的相干传输能否在有限温度、实际器件接触和更复杂分子聚集体中保持？</li></ol>
 <h4 class="doc-h">English Key Points</h4><p>Using an ultrafast scanning tunneling microscope, the authors follow energy transfer between one PtPc donor and one ZnPc acceptor on three-monolayer NaCl/Ag(111). A pair of ~10 fs laser pulses locally excites PtPc, and the photon-induced tunneling current is recorded versus pulse delay. Besides intramolecular excitonic quantum beats with ~2 fs periods, the photocurrent reveals a longer intermolecular coherent oscillation with a typical period near 70 fs that persists for up to ~800 fs. Reducing the spacing from ~2.1 nm to ~1.4 nm shortens the oscillation period from ~100 fs to ~70 fs. At ~1.42 nm, stronger coupling creates delocalized excitonic states and extends the decoherence time to ~830 fs. Phase-resolved wavepacket interferometry combined with TDSE/TDDFT modeling reconstructs the excitonic wavepacket oscillating between the molecules, supporting wavelike, exciton-mediated energy transfer. This work is an arXiv preprint and has not been peer reviewed.</p>
 </article>
@@ -90,7 +90,7 @@
 <footer class="footer">
   <div class="wrap">
     <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
-    <p>生成于 2026-12-19 19:53 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+    <p>生成于 2026-12-19 20:21 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
   </div>
 </footer>
 <div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
@@ -116,7 +116,15 @@
     <p class="small muted" id="wish-msg"></p>
   </div>
 </div>
-<script src="../assets/app.js?v=1797681192"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
 
 </body>
 </html>
