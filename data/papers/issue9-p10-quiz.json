@@ -22,7 +22,7 @@
     "\\(r(4,t)=O(t^{2}/log t)\\)"
    ],
    "answer": 2,
-   "explain": "定理 1.1 给出 \\(r(4,t)\\ge c t^{3}/(log t)^{2}\\)，达到了 Mattheus 与 Verstraëte 猜测的阶。A 是他们早前的下界，B 是 Bohman 的 \\(K_{4}-free process\\) 下界，D 属于 \\(s=3\\) 情形，均不是本文的主结论。"
+   "explain": "定理 1.1 给出 \\(r(4,t)\\ge c t^{3}/(log t)^{2}\\)，达到了 Mattheus 与 Verstraëte 猜测的阶。A 是他们早前的下界，B 是 Bohman 的 \\(K_{4}\\)-free process 下界，D 属于 \\(s=3\\) 情形，均不是本文的主结论。"
   },
   {
    "q": "结合 Ajtai–Komlós–Szemerédi 的经典上界，定理 1.1 直接推出什么？",
