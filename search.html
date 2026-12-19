@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>搜索 · 每周论文导读</title>
 <meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
-<link rel="stylesheet" href="assets/style.css?v=1797488514">
+<link rel="stylesheet" href="assets/style.css?v=1797680752">
 
 </head>
 <body>
@@ -17,7 +17,7 @@
 <div class="crumbs"><a href="index.html">首页</a> / 搜索</div>
 <section class="card search-hero">
   <h1 style="margin:0 0 6px;color:var(--brand)">🔎 全站搜索</h1>
-  <p class="small muted" style="margin:0 0 10px">可按内容关键词、主题、期号（如「第 8 期」）、年份（如「2025」）、作者（如「Kerr」）查找：论文、原文逐页翻译、整期导读都会出现在结果里。</p>
+  <p class="small muted" style="margin:0 0 10px">输入关键词后，可在下方用<strong>期号 / 年份 / 学科分区 / 内容类型 / 排序</strong>组合筛选；也可以不输关键词，直接按筛选条件浏览。论文、原文逐页翻译、整期导读和术语都会出现在结果里。</p>
   <form class="search-form dark-font" id="search-form" role="search">
     <input type="search" id="search-input" name="q" placeholder="输入关键词，例如：凋亡 / PDIA6 / CRISPR / 第 8 期 / 2025 / Kerr" aria-label="搜索">
     <button class="btn" type="submit">搜索</button>
@@ -40,6 +40,12 @@
       </select>
     </label>
   </div>
+  <div class="search-filters" id="search-filters">
+    <label>期号 <select id="search-issue"><option value="all">全部期数</option><option value="9">第 9 期（2026-12-13）</option><option value="8">第 8 期（2026-12-06）</option><option value="7">第 7 期（2026-11-29）</option><option value="6">第 6 期（2026-11-22）</option><option value="5">第 5 期（2026-11-15）</option><option value="4">第 4 期（2026-11-08）</option><option value="3">第 3 期（2026-11-01）</option><option value="2">第 2 期（2026-10-25）</option><option value="1">第 1 期（2026-10-21）</option></select></label>
+    <label>年份 <select id="search-year"><option value="all">全部年份</option></select></label>
+    <label>学科分区 <select id="search-area"><option value="all">全部分区</option><option value="life">生命科学与医学</option><option value="cs">计算机科学</option><option value="math">数学</option><option value="physics">物理学</option><option value="chemistry">化学</option><option value="stats">统计学</option><option value="astro">天文学</option><option value="earth">地球与环境科学</option><option value="econ">经济学与金融</option><option value="eess">电气工程与系统科学</option></select></label>
+    <button type="button" class="chip" id="search-reset" title="清空关键词与所有筛选">重置全部</button>
+  </div>
 </section>
 <div id="search-status" class="small muted" style="margin:14px 2px"></div>
 <div id="search-results"></div>
@@ -47,7 +53,7 @@
 <footer class="footer">
   <div class="wrap">
     <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
-    <p>生成于 2026-12-18 12:28 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+    <p>生成于 2026-12-19 19:46 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
   </div>
 </footer>
 <div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
@@ -73,7 +79,7 @@
     <p class="small muted" id="wish-msg"></p>
   </div>
 </div>
-<script src="assets/app.js?v=1797488514"></script>
+<script src="assets/app.js?v=1797680752"></script>
 
 </body>
 </html>

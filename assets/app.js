@@ -199,7 +199,12 @@
     var statusEl = document.getElementById("search-status");
     var chips = $all("#search-chips .chip");
     var sortSel = document.getElementById("search-sort");
+    var yearSel = document.getElementById("search-year");
+    var issueSel = document.getElementById("search-issue");
+    var areaSel = document.getElementById("search-area");
+    var resetBtn = document.getElementById("search-reset");
     var entries = [], typeFilter = "all", sortMode = "relevance";
+    var yearFilter = "all", issueFilter = "all", areaFilter = "all";
 
     function norm(s) { return String(s == null ? "" : s).toLowerCase(); }
     function termsOf(q) {
@@ -259,18 +264,34 @@
       return (start > 0 ? "…" : "") + hl(snip, terms) + (end < raw.length ? "…" : "");
     }
     var TYPE_LABEL = { paper: "论文", page: "原文页", issue: "期刊", term: "术语" };
+    function activeFilterCount() {
+      var n = 0;
+      if (typeFilter !== "all") n++;
+      if (yearFilter !== "all") n++;
+      if (issueFilter !== "all") n++;
+      if (areaFilter !== "all") n++;
+      return n;
+    }
+    function passFilters(e) {
+      if (typeFilter !== "all" && e.type !== typeFilter) return false;
+      if (yearFilter !== "all" && String(e.year) !== yearFilter) return false;
+      if (issueFilter !== "all" && String(e.issue) !== issueFilter) return false;
+      if (areaFilter !== "all" && (e.areas || []).indexOf(areaFilter) < 0) return false;
+      return true;
+    }
     function run() {
       var q = input.value.trim();
       var terms = termsOf(q);
-      if (!terms.length) {
-        statusEl.textContent = "输入关键词开始搜索（支持中文、英文、期号、年份、作者）。";
+      var hasFilter = activeFilterCount() > 0;
+      if (!terms.length && !hasFilter) {
+        statusEl.textContent = "输入关键词开始搜索，或直接用下方筛选（期号 / 年份 / 学科分区 / 内容类型）。";
         resultsEl.innerHTML = "";
         return;
       }
       var hits = [];
       entries.forEach(function (e) {
-        if (typeFilter !== "all" && e.type !== typeFilter) return;
-        var sc = scoreEntry(e, terms);
+        if (!passFilters(e)) return;
+        var sc = terms.length ? scoreEntry(e, terms) : 1;
         if (sc > 0) hits.push({ e: e, score: sc });
       });
       if (sortMode === "relevance") hits.sort(function (a, b) { return b.score - a.score; });
@@ -278,7 +299,8 @@
       else if (sortMode === "oldest") hits.sort(function (a, b) { return (a.e.date || "").localeCompare(b.e.date || ""); });
       else if (sortMode === "issue_desc") hits.sort(function (a, b) { return (b.e.issue || 0) - (a.e.issue || 0); });
       else if (sortMode === "issue_asc") hits.sort(function (a, b) { return (a.e.issue || 0) - (b.e.issue || 0); });
-      statusEl.textContent = "「" + q + "」：找到 " + hits.length + " 条结果";
+      var head = q ? ("「" + q + "」") : "筛选";
+      statusEl.textContent = head + "：找到 " + hits.length + " 条结果" + (hasFilter ? "（已启用 " + activeFilterCount() + " 个筛选）" : "");
       if (!hits.length) {
         resultsEl.innerHTML = '<div class="card"><p>没有找到匹配内容。建议：换更短的关键词（如「凋亡」而不是整句）、英文缩写（PDIA6 / WGS）、或用「第 9 期」「2025」按期/年份找。</p></div>';
         return;
@@ -293,7 +315,7 @@
       }).join("");
       resultsEl.innerHTML = (hits.length > 80 ? '<p class="small muted">只显示前 80 条，请缩小关键词范围。</p>' : "") + html;
       try {
-        var qs = "?q=" + encodeURIComponent(q) + (typeFilter !== "all" ? "&type=" + typeFilter : "") + (sortMode !== "relevance" ? "&sort=" + sortMode : "");
+        var qs = "?q=" + encodeURIComponent(q) + (typeFilter !== "all" ? "&type=" + typeFilter : "") + (sortMode !== "relevance" ? "&sort=" + sortMode : "") + (yearFilter !== "all" ? "&year=" + yearFilter : "") + (issueFilter !== "all" ? "&issue=" + issueFilter : "") + (areaFilter !== "all" ? "&area=" + areaFilter : "");
         history.replaceState(null, "", qs);
       } catch (err) {}
     }
@@ -306,6 +328,16 @@
       });
     });
     if (sortSel) sortSel.addEventListener("change", function () { sortMode = sortSel.value; run(); });
+    if (yearSel) yearSel.addEventListener("change", function () { yearFilter = yearSel.value; run(); });
+    if (issueSel) issueSel.addEventListener("change", function () { issueFilter = issueSel.value; run(); });
+    if (areaSel) areaSel.addEventListener("change", function () { areaFilter = areaSel.value; run(); });
+    if (resetBtn) resetBtn.addEventListener("click", function () {
+      input.value = ""; typeFilter = "all"; yearFilter = "all"; issueFilter = "all"; areaFilter = "all"; sortMode = "relevance";
+      chips.forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-type") === "all"); });
+      if (sortSel) sortSel.value = "relevance";
+      if (yearSel) yearSel.value = "all"; if (issueSel) issueSel.value = "all"; if (areaSel) areaSel.value = "all";
+      run();
+    });
     form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
     var params = new URLSearchParams(location.search);
     if (params.get("q")) input.value = params.get("q");
@@ -314,8 +346,21 @@
       chips.forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-type") === typeFilter); });
     }
     if (params.get("sort") && sortSel) { sortMode = params.get("sort"); sortSel.value = sortMode; }
+    if (params.get("year")) yearFilter = params.get("year");
+    if (params.get("issue")) issueFilter = params.get("issue");
+    if (params.get("area")) areaFilter = params.get("area");
     fetch("data/search-index.json").then(function (r) { return r.json(); }).then(function (d) {
       entries = d.entries || [];
+      if (yearSel) {
+        var ys = {};
+        entries.forEach(function (e) { if (e.year) ys[String(e.year)] = 1; });
+        Object.keys(ys).sort(function (a, b) { return b.localeCompare(a); }).forEach(function (y) {
+          var o = document.createElement("option"); o.value = y; o.textContent = y + " 年"; yearSel.appendChild(o);
+        });
+        if (yearFilter !== "all") yearSel.value = yearFilter;
+      }
+      if (issueSel && issueFilter !== "all") issueSel.value = issueFilter;
+      if (areaSel && areaFilter !== "all") areaSel.value = areaFilter;
       run();
     }).catch(function () { statusEl.textContent = "搜索索引加载失败，请刷新重试。"; });
   }
