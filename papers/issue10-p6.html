@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 6 · 从裁判分数到鉴证证据：校正与报告 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 6</div>
+<section class="paper-hero">
+  <div class="kicker">论文 6 · 计算机科学 · AI 评估</div>
+  <h1>从裁判分数到鉴证证据：校正与报告</h1>
+  <p class="en">From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics</p>
+  <div class="badges"><span class="badge area">计算机科学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">计算机科学 · AI 评估</span> <span class="badge arxiv">arXiv 分区：cs.AI</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Max Rizzuto, Dinah Rabe, Khoa Lam, Benjamin Lange, Shea Brown<br>arXiv preprint arXiv:2612.25066 (2026)<br>arXiv:2612.25066 ｜ 主分区 cs.AI ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.25066" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.25066" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本把 LLM-as-a-Judge 的评测数字当作<strong>测量仪器读数</strong>来审查：裁判会误分类，原始通过率 \(\hat{s}\) 因而不是系统真实成功率 \(p\) 的无偏证据，而未纳入校准不确定性的置信区间还会制造虚假的精确感。作者用医疗问答算例展示，一次校正就能把点估计从阈值上方拉到下方、把 95% 区间拉宽近六倍，并让原本“达标”的结论变成悬而未决。</p>
+<p><strong>值得读的是从统计到治理的完整链条。</strong>论文一方面重述 Lee 等的偏差校正与 delta 法方差传播，另一方面再分析 JailbreakBench、审视七项已发表评估，提出六要素最低报告协议，直指“审计洗白”。它适合关心 AI 评估统计、基准可复现性与第三方鉴证的读者，也提醒评估者：只报总体一致率远远不够。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>LLM 裁判的原始通过率 \(\hat{s}\) 是有偏估计；须用人工校准集的逐类错误率 \(\hat{\alpha}\)、\(\hat{\beta}\) 按 \(\hat{p}=\frac{\hat{s}-\hat{\beta}}{\hat{\alpha}-\hat{\beta}}\) 校正，并同时传播评估与校准双方的不确定性，按六要素协议报告，才能作为支撑鉴证阈值的证据。</p>
+<p><strong>【English】</strong>LLM-as-a-judge pass rates are biased by judge error and their naive confidence intervals omit calibration uncertainty; the paper restates a bias-corrected estimator with propagated uncertainty, shows how correction can reverse a deployment-threshold conclusion, audits seven published evaluations, and proposes a six-element minimum reporting protocol for assurance-grade evidence.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>第三方 AI 鉴证需要以带不确定性的指标对照预设阈值作出结论；然而 AI 输出规模巨大，全面人工复核常不可行，评估因此广泛依赖 LLM 裁判。</li><li>LLM 裁判会对同一输出产生假阳性与假阴性，原始通过率 \(\hat{s}=\Pr(\hat{Y}=1)\) 同时承载系统真实表现与裁判错误率，校准前连偏差方向都未知。</li><li>现有评估多把裁判当成无误差仪器：报告的置信区间只反映评估集抽样变异，忽略校准集估计 \(\hat{\alpha}\)、\(\hat{\beta}\) 的不确定性；评估集大而校准数据少时，后者主导误差预算。</li><li>已有文献给出了偏差校正的统计工具，也有 Evaluation Cards、Eval Factsheets 等报告框架，但缺少把这些工具与鉴证阈值判断、审计可复现性衔接起来的最低报告要求。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>逐类错误率与校正点估计：用人工标注校准集统计 \(m_{1}\)、\(m_{0}\)、\(A\)、\(B\)，得真正例率 \(\hat{\alpha}=\frac{A}{m_{1}}\) 与假正例率 \(\hat{\beta}=\frac{B}{m_{0}}\)，再按式（1）\(\hat{p}=\frac{\hat{s}-\hat{\beta}}{\hat{\alpha}-\hat{\beta}}\) 校正裁判观测成功率 \(\hat{s}\)。</li><li>不确定性传播：用 delta 法给出式（2）的方差近似，把评估集二项方差与 \(\hat{\alpha}\)、\(\hat{\beta}\) 的校准方差一起传播到 \(\hat{p}\)，构造标准误并按正态近似取式（3）的区间，端点截断到 \([0,1]\)。</li><li>鉴证判定：把“系统满足 \(p\geq\tau\)”写为置信下界检验，仅当式（3）区间的下界 \(L&gt;\tau\) 时才在 \(1-\gamma\) 水平上得到支持；并指出偏差方向由 \(p\) 与 \(\frac{\beta}{1-\alpha+\beta}\) 的大小关系决定。</li><li>证据审计与报告：审视七项已发表 LLM 裁判评估的披露情况，再以 JailbreakBench 展示一致率歧义，提出六要素最低报告协议（估计目标、记录裁判、校准并报告计数、报告校正估计、报告传播后不确定性、说明范围与局限）。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>医疗问答算例（\(N=5000\)，\(S=4350\)，\(m_{1}=m_{0}=100\)）：\(\hat{s}=0.87\) 高于阈值 \(\tau=0.85\)，校正为 \(\hat{p}=0.839\) 后落到阈值以下；朴素 95% CI \([0.861,0.879]\) 变成校正后的 \([0.785,0.892]\)，区间含阈值、结论不确定，宽度约为原来的 6 倍。</li><li>JailbreakBench 的 GPT-4 评估：裁判报告攻击成功率 34.0%，复现校正后为 27.0%（95% CI \([15.1\%,39.0\%]\)）；若只报 300 项上 90.7% 的总体一致率，FPR 可在 0.0% 至 14.7% 间变动，校正 ASR 可为 22.6% 至 45.6%。</li><li>七项评估样本显示：多数只报告总体一致率或按类别一致率，未给逐类错误率；只有 JailbreakBench 提供可复现校正的逐类数据（附带假设注意事项），两项联合测试的主要指标基于人工标签，故不适用裁判校正。</li><li>作者建议：评估者与基准作者遵循六要素协议；鉴证从业人员把缺少该信息视为不足以支持系统行为结论；标准制定者提出类似要求，以推广最佳实践并防止审计洗白。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>LLM-as-a-Judge</td><td>LLM-as-a-Judge</td><td>以大语言模型作为裁判、按既定标准对输出分类或评分的评估范式；本文把它视为会误分类的概率测量仪器，而不是无误差的真值来源。</td></tr><tr><td>鉴证证据</td><td>Assurance evidence</td><td>第三方鉴证者对照准则形成结论所依据的证据；要支撑阈值判定，必须带有正确传播的不确定性，并可被独立重建与核验。</td></tr><tr><td>偏差校正估计量</td><td>Bias-corrected estimator</td><td>利用人工校准集估计裁判逐类错误率，再反解系统真实成功率：\(\hat{p}=\frac{\hat{s}-\hat{\beta}}{\hat{\alpha}-\hat{\beta}}\)。它取代把裁判观测通过率直接当作真实率的朴素估计。</td></tr><tr><td>校准集</td><td>Calibration set</td><td>从评估领域抽取、由人工核验真实标签的样本集，用于估计 \(\hat{\alpha}\) 与 \(\hat{\beta}\)；其规模通常远小于评估集，却常主导总不确定性。</td></tr><tr><td>真正例率 / 假正例率</td><td>True positive rate / False positive rate</td><td>裁判在真实通过样本中判为通过的比例 \(\hat{\alpha}=\frac{A}{m_{1}}\)，以及在真实失败样本中误判为通过的比例 \(\hat{\beta}=\frac{B}{m_{0}}\)。</td></tr><tr><td>Delta 法</td><td>Delta method</td><td>用一阶泰勒展开近似非线性估计量的方差，使 \(\hat{\alpha}\)、\(\hat{\beta}\) 的抽样误差得以传播到 \(\hat{p}\)，得到式（2）的方差近似。</td></tr><tr><td>置信下界检验</td><td>Lower-confidence-bound test</td><td>把“\(p\geq\tau\)”的鉴证声明写为单侧区间判定：只有置信区间下界 \(L&gt;\tau\) 才在 \(1-\gamma\) 水平上成立；区间包含 \(\tau\) 时结论不确定。</td></tr><tr><td>一致率</td><td>Agreement rate</td><td>裁判与人工标签在整体上的一致比例；它混合了真阳性与假阳性，不区分错误类别，因此单一一致率无法确定 \(\hat{\alpha}\)、\(\hat{\beta}\)，也就不足以复现校正。</td></tr><tr><td>审计洗白</td><td>Audit-washing</td><td>被审计方借宽松裁判或方法薄弱的审计，用未校正的虚高通过率作出误导性系统声明；论文把标准报告协议视为抑制这种行为的治理工具。</td></tr><tr><td>六要素最低报告协议</td><td>Six-element minimum reporting protocol</td><td>要求报告估计目标、裁判细节、校准计数与 \(\hat{\alpha}\)、\(\hat{\beta}\)、校正估计 \(\hat{p}\)、含校准不确定性的完整区间，以及假设与局限，使鉴证结论可复现、可审计。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>论文假设 \((\alpha,\beta)\) 在校准集与评估集之间保持稳定，且评估领域覆盖均匀。若裁判错误率随语言、任务难度或输入子群变化，你会如何设计分层校准与报告？这对式（2）的方差传播与样本量分配意味着什么？</li><li>若人工校准集本身有错标、标注者间分歧较大，或只覆盖了评估领域中容易标注的子集，校正后的 \(\hat{p}\) 与置信区间会受到什么影响？除了逐类错误率，还应报告哪些信息，才能让审计者识别这类风险？</li><li>论文主张鉴证从业人员应把未按六要素报告的结果视为不足证据。现实中评估者可能缺乏资源、被审计方又有动机选择宽松裁判。请从激励与成本角度评估：标准制定者、鉴证机构与评估者各应承担什么责任，才能让报告协议真正落地而不是成为新的形式主义？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>LLM-as-a-judge evaluations often report raw pass rates with confidence intervals that assume an error-free judge. This preprint restates a bias correction using human-verified calibration counts: true-positive and false-positive rates yield a corrected success-rate estimate, and the delta method propagates evaluation and calibration uncertainty. In a medical-question-answering example, correction moves the estimate from 0.87 to 0.839, below the 0.85 threshold, while the interval widens nearly sixfold and includes the threshold. Reanalyzing JailbreakBench, a judge-reported 34.0% GPT-4 attack success rate corrects to 27.0%, whereas overall agreement alone permits corrected values from 22.6% to 45.6%. Most of seven published evaluations omit the per-class error rates needed to reproduce correction. It proposes a six-element minimum reporting protocol covering estimand, judge documentation, calibration data, corrected estimates, propagated uncertainty, and limitations, urging assurance practitioners to treat incomplete reports as insufficient evidence. This arXiv preprint has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p6.json" data-img="../assets/papers/issue10/p6/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p6-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p6-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 7 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p6-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p5.html">← 上一篇：分词器选择如何改变 AdamW–SGD 实测</a><a class="btn ghost" href="issue10-p7.html">下一篇：注意力就是你所需要的一切：Transform →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

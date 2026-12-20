@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 9 · Jackson 条件的线性改进：有向图哈密顿圈 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 9</div>
+<section class="paper-hero">
+  <div class="kicker">论文 9 · 数学 · 图论（前沿）</div>
+  <h1>Jackson 条件的线性改进：有向图哈密顿圈</h1>
+  <p class="en">A linear refinement of Jackson&#x27;s Chvátal--Erdős condition for Hamilton cycles in digraphs</p>
+  <div class="badges"><span class="badge area">数学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">数学 · 图论（前沿）</span> <span class="badge arxiv">arXiv 分区：math.CO</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Jiangdong Ai, Yiming Hao, Yongtang Shi<br>arXiv preprint arXiv:2612.24900 (2026)<br>arXiv:2612.24900 ｜ 主分区 math.CO ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.24900" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.24900" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇 arXiv 预印本把 Chvátal–Erdős 的连通度—独立数条件搬到有向图，并把 Jackson 留下的上界一路推进到线性：存在绝对常数 \(C\)，使 \(\kappa(D)\ge C\alpha_{2}(D)\) 足以保证哈密顿圈。结合双向完全二部图给出的下界例子，\(f_{2}(a)=\Theta(a)\) 的阶被确定，Jackson–Ordaz 猜想只剩常数因子。</p>
+<p><strong>值得读的是“先搭骨架、再找覆盖”的证明组织。</strong>作者先用 Hall 定理和闭合引理处理任意起点—终点配对，再用加权游走、随机分层和二阶矩制造可统一链接的无圈子图；后者又靠随机四染色与词驱动的揭示过程，把高连通图分成四个仍然高连通的部分。技术很硬，但主线清楚：从概率引理到最终哈密顿圈，每一块都有明确接口，也顺带展示了常数为何被放得很大。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>论文证明存在绝对常数 \(C\)，使每个满足 \(\kappa(D)\ge C\alpha_{2}(D)\) 的有向图都有哈密顿圈，从而确定 \(f_{2}(a)=\Theta(a)\)，并把 Jackson–Ordaz 猜想证到常数因子。</p>
+<p><strong>【English】</strong>The authors prove that some absolute constant \(C\) suffices: every digraph \(D\) with \(\kappa(D)\ge C\alpha_{2}(D)\) has a Hamilton cycle. Hence \(f_{2}(a)=\Theta(a)\), improving prior quadratic and near-linear upper bounds and establishing the Jackson–Ordaz conjecture up to a constant factor.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>无向图的经典 Chvátal–Erdős 定理说，若至少三个顶点的图满足 \(\kappa(G)\ge\alpha(G)\)，则它是哈密顿图；这一条件把连通度与独立数直接比较。</li><li>有向图没有直接的独立数版本。作者用 \(G(D)\) 记录互为反向的弧：两个顶点在 \(G(D)\) 中相邻当且仅当它们构成有向 \(2\)-圈，并令 \(\alpha_{2}(D)=\alpha(G(D))\)。把无向图每条边换成 \(2\)-圈时，\(\kappa\) 与这一独立数都不变。</li><li>令 \(f_{2}(a)\) 为使所有满足 \(\alpha_{2}(D)\le a\) 的 \(k\)-连通有向图都哈密顿的最小 \(k\)。Jackson 给出阶乘上界，Jackson 与 Ordaz 推测 \(f_{2}(a)\le a+1\)，而双向完全二部图 \(K_{a-1,a}\) 给出 \(f_{2}(a)\ge a\)，故线性阶是自然目标。</li><li>此前 Ai–Shi 得到 \(f_{2}(a)\le12000a^{2}\)，Li–Ning 推到 \(O(a(\log a)^{4}/(\log\log a)^{2})\)；本文补上 \(O(a)\) 的最后一段，并强调常数 \(C\) 只是绝对常数、未作优化。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>定理 1.2 的总体路线：取最大独立集 \(M\subseteq S\) 及 \(G-S\) 的最大独立集 \(T\)，令 \(d=|S|-|T|\)，预留闭合骨架 \(B\)、分块 \(V_{1},\ldots,V_{4}\) 和三个链接 \(L_{1},L_{3},L_{4}\)，把问题转化为 Hall 型生成链接。</li><li>路径覆盖引理 3.1：在 \(H-T\) 中取满足边界与链接条件的无圈 \(J\)，构造按排序补入 \(2\)-圈邻接弧的 \(H^{<em>}\)；用最大独立集计数断言 \(|N_{H^{</em>}}^{+}(X)|\ge|X|\)，由 Hall 定理得完美匹配，从而得到生成链接 \(L_{2}\)。</li><li>闭合装置 \(B\)：引理 3.2 用 \(\alpha_{2}(F)\le a\) 贪心造出 \(3r-2\) 个顶点的 \(B\)。对每个 \(i\) 在 \(M_{i}^{0}\) 与 \(M_{i}^{1}\) 之间二选一，取圈数最少的方案；若同一对的两条弧分处两圈，一次 \(2\)-switch 就把两圈并成一圈。</li><li>四色划分引理 3.3：对 \(H=D-R\) 独立均匀四染色，用 Chernoff 界和 Caro–Wei 界控制每色的出入度；再以“词 \(w\) 的揭示”编码坏三元组，用辅助随机变量与并集界证明存在一个染色同时使四类都 \(k\)-连通并保有 \(k\) 个出入邻点。</li><li>核心概率引理 1.3：把最小出度裁成恰为 \(k\)，赋长度 \(j\) 的游走权 \(k^{-j}\)，递归定义可容许游走及其权界 \(b_{j}\)；经首次矩估计选出 \(4a\) 个大权终点，再用带权随机分层与二阶矩证明多数重对子未被小集合阻断，最后用 Menger 定理得到 \(P,Q\) 的统一链接性。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>主定理：存在绝对常数 \(C\)，使 \(\kappa(D)\ge C\alpha_{2}(D)\) 推出 \(D\) 为哈密顿；等价地 \(f_{2}(a)\le Ca\)。结合 \(f_{2}(a)\ge a\)（\(a\ge2\)），有 \(f_{2}(a)=\Theta(a)\)，回答了 Jackson 的问题并把 Jackson–Ordaz 猜想证到常数因子。</li><li>技术定理 1.3：若 \(F\) 至多 \(k^{2}\) 个顶点、最小出度至少 \(k\) 且 \(k\ge Ka\)，则存在无圈 \(L\) 与不交的 \(P,Q\subseteq V(L)\)，各有 \(3a\) 个点，无弧头入 \(P\)、无弧尾出 \(Q\)，且任意等大且至少 \(2a\) 的 \(P&#x27;\subseteq P,Q&#x27;\subseteq Q\) 均在 \(L\) 中有链接。</li><li>引理 5.7 给出无圈 \(L\) 与至多 \(a^{2}\) 个坏对子；由此删去少量坏点并抽到 \(P,Q\) 各 \(3a\) 个点，Menger 定理即验证定理 1.3（ii）。常数链包括 \(C_{0}=2\cdot10^{13}\)、\(K\ge10^{4}C_{0}\) 及 \(C=2049K\)，作者明确不优化 \(C\)。</li><li>论文还给出 AI 使用声明：第一版 [1] 的 \(f_{2}(a)\le2a^{3}+2\) 未用 AI，第二版改用 AI 并在彼处说明；本文线性界由第二作者使用 OpenAI 的 GPT-6.3 Astra 发展、检查论证并检索文献，随后作者重写手稿并核查，承担全部责任。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>有向 \(2\)-圈</td><td>Directed \(2\)-cycle</td><td>在 \(D\) 中同时存在弧 \(xy\) 与 \(yx\) 的两个顶点 \(x,y\)；辅助图 \(G(D)\) 正是把这样的顶点对连边。</td></tr><tr><td>\(\alpha_{2}(D)\)</td><td>\(2\)-cycle independence number</td><td>\(G(D)\) 的独立数，即 \(D\) 中两两不构成有向 \(2\)-圈的最大顶点集大小。</td></tr><tr><td>\(f_{2}(a)\)</td><td>Connectivity threshold for Hamiltonicity</td><td>使每个满足 \(\alpha_{2}(D)\le a\) 的 \(k\)-连通有向图都含哈密顿圈的最小正整数 \(k\)。</td></tr><tr><td>\(k\)-连通</td><td>\(k\)-connected</td><td>\(|V(D)|\ge k+1\)，且删去任意少于 \(k\) 个顶点后仍强连通；论文中 \(\kappa(D)\) 是使 \(D\) 为 \(k\)-连通的最大 \(k\)。</td></tr><tr><td>链接</td><td>Linkage</td><td>对不交且等大的 \(A,B\)，从 \(A\) 到 \(B\) 的 \(|A|\) 条两两顶点不交路径；每个起点与每个终点都恰好使用一次。</td></tr><tr><td>生成链接</td><td>Spanning linkage</td><td>覆盖有向图全部顶点的链接，即各路径的顶点并等于 \(V(D)\)。</td></tr><tr><td>可容许游走</td><td>Admissible walk</td><td>按长度递归筛出的加权游走：全部真子游走可容许者是候选；同端点的长度 \(j\) 候选，仅当起点不同且总权 \(g_{j}(x,y)\le b_{j}\) 时全部可容许。</td></tr><tr><td>重对子</td><td>Heavy pair</td><td>固定 \(X,Y\) 后，满足 \(f_{\ell}(u,v)\ge b_{\ell}/2\) 的有序对 \((u,v)\in X\times Y\)；轻对子至多 \(a^{2}/2\) 个。</td></tr><tr><td>坏三元组</td><td>Bad triple</td><td>\(V_{i}\) 的两两不交划分 \(A,X,B\)，其中 \(A,B\) 非空，\(|X|\le k-1\)，且 \(D\) 没有从 \(A\) 到 \(B\) 的弧；它是 \(k\)-连通性失败的见证。</td></tr><tr><td>随机分层</td><td>Random layering</td><td>给 \(V^{\circ}\) 中每个顶点独立赋层号 \(i\in[\ell-1]\)（概率 \(p_{i}\propto(1+\min\{i,\ell-i\})^{-2}\)），只保留层号增 \(1\) 的弧；所得 \(L_{\lambda}\) 自动无圈并固定 \(X,Y\) 为源、汇端。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>主定理只给出绝对常数 \(C\)，没有证到 \(\kappa(D)\ge\alpha_{2}(D)+1\)。你认为当前证明中哪些步骤把常数放大得如此之大，若要逼近 Jackson–Ordaz 的精确阈值，最值得改进的是哪一环？</li><li>为什么作者不直接用 Hall 定理找从 \(S\) 到 \(T\cup Z\) 的链接，而要先用引理 3.2 预留 \(B\)，再用引理 3.1 构造生成链接？请把“配对未知”和“覆盖所有剩余顶点”这两个障碍分开说明。</li><li>随机分层只保留层号严格增 \(1\) 的弧，而闭包引理要求 \(L\) 无圈；若取消无圈性要求，随机分层与二阶矩证明中的哪些估计会失效？这种“代价”又换来了什么？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This arXiv preprint proves a linear refinement of the Chvátal–Erdős condition for Hamilton cycles in digraphs: there is an absolute constant C such that every digraph whose connectivity is at least C times its two-cycle independence number is Hamiltonian. Bidirected complete bipartite examples give the matching lower bound, so the result determines the asymptotic order of the connectivity threshold and establishes the Jackson–Ordaz conjecture up to a constant factor. The proof reserves a small closing gadget and two linkages, then uses Hall&#x27;s theorem to build a spanning linkage between preselected endpoint sets. Its technical heart is a probabilistic lemma producing an acyclic subdigraph with robust linkage properties, proved through weighted admissible walks, random layerings and second-moment estimates. Constants are huge and unoptimized. This is an unreviewed preprint; its AI declaration states that the second author used GPT-6.3 Astra to develop and check arguments.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p9.json" data-img="../assets/papers/issue10/p9/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p9-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p9-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 22 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p9-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p8.html">← 上一篇：ResNet：用残差学习训练极深网络</a><a class="btn ghost" href="issue10-p10.html">下一篇：对称约化 min-plus 树中的欧拉锯齿数 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

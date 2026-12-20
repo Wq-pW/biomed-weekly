@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 20 · PINN 教程：无监督求解量子本征谱 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 20</div>
+<section class="paper-hero">
+  <div class="kicker">论文 20 · 化学 · 计算化学与 PINN</div>
+  <h1>PINN 教程：无监督求解量子本征谱</h1>
+  <p class="en">A Tutorial on the Use of Physics-Informed Neural Networks to Compute the Spectrum of Quantum Systems</p>
+  <div class="badges"><span class="badge area">化学</span> <span class="badge gold">适合新手 · 2024</span> <span class="badge">化学 · 计算化学与 PINN</span> <span class="badge arxiv">arXiv 分区：quant-ph · cs.AI</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Lorenzo Brevi, Antonio Mandarino, Enrico Prati<br>arXiv preprint arXiv:2407.20669 (2024)<br>arXiv:2407.20669 ｜ 主分区 quant-ph ｜ 交叉 cs.AI</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2407.20669" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2407.20669" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这不是一篇争夺 SOTA 的论文，而是一份可以照着搭起来的 PINN 入门教程：<strong>只给势能，不给标注的波函数</strong>，让一个无监督网络同时学出本征态与本征能量。它把自动微分、辅助输出、软边界条件、对称性归纳偏置、能量网络和逐级正交化串成一条完整流水线，并用无限深势阱与环上粒子这两个可解析验证的例子逐项拆解。</p>
+<p><strong>最值得读的是它对训练过程的诚实。</strong>作者细讲权重该怎样排序、损失停滞时如何读分项曲线、保真度与相对能量误差如何计算，也直说复值波函数、简并态、多损失景观，以及简单系统上不如数值求解器的局限。适合物理、化学背景，想动手搭建科学机器学习模型的读者。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>PINN 教程：以势能写损失、用自动微分求导，无需标注数据即可同时得到薛定谔方程的基态、激发态及本征能量；在无限深势阱与环上粒子上验证，并系统讨论损失权重、配点与训练诊断。</p>
+<p><strong>【English】</strong>This tutorial shows how to build an unsupervised physics-informed neural network (PINN) that solves the time-independent Schrödinger equation for a given potential and returns its eigenfunctions and eigenenergies via automatic differentiation, with inductive biases, sequential orthogonal deflation, and diagnostic recipes illustrated on the infinite well and the particle on a ring.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>量子多体系统的希尔伯特空间随粒子数指数增长，精确对角化与直接参数化波函数很快变得不可行；神经网络因此被用来表示波函数或求解控制方程，张量网络与神经量子态就是其中的代表路线。</li><li>PINN 把微分方程、边界条件等先验写进损失，用自动微分在配点上计算残差；相比依赖大量标注数据的监督学习，它能在少数据或无监督条件下训练，而且不受固定网格限制。</li><li>薛定谔方程的本征值问题还有额外约束：波函数必须归一化，基态可借能量最小化找到，激发态则需排除已知低能态并保持正交；复值波函数与简并态让损失设计和评估更复杂。</li><li>标准 PINN 通常只输出一个场，而薛定谔方程常是积分—微分方程：归一化积分若用有限差分会引入离散误差，因此本文采用带辅助输出的 A-PINN，把积分本身也交给网络输出。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>A-PINN 结构：输入位置 \(x\)（环上为角坐标 \(\theta\)），主输出是本征函数 \(\psi\)（环上拆成实部与虚部两个输出），辅助输出 \(\nu\) 满足 \(\nu&#x27;(x)=|\psi(x)|^{2}\)；积分损失约束这一导数关系，归一化损失约束 \(\nu\) 在区间端点取 0 与 1。</li><li>其余损失：薛定谔方程残差（如 \(-\frac{1}{2}\psi&#x27;&#x27;-E\psi=0\)）、软边界条件、正交性损失 \(\sum_{i}\langle\psi|\psi_{i}\rangle=0\)、对称性归纳偏置 \(\psi(x)-s\psi(-x)=0\)（\(s=\pm1\)），以及把网络推向低能态的能量最小化损失 \(e^{a(E_{\text{PINN}}-E_{\text{init}})}=0\)。</li><li>自洽求能量与逐级求激发态：先用一个以常数“1”为输入、无隐藏层的第二网络线性输出 \(E\)。先训练基态；之后每训练一个新网络，都把此前已收敛网络的波函数固定为它正交化的目标，并把 \(E_{\text{init}}\) 设为前一个态的能量。</li><li>训练配方：全部用 \(\tanh\) 激活的前馈网络（势阱 6 个隐藏层、每层 64 个神经元；环上 10 层、每层 256 个神经元），配点从覆盖整个区域的等距网格经高斯扰动逐批采样；权重排序与调度是关键，能量最小化权重逐渐衰减、微分方程权重可逐渐增大，分项损失分别选用 SAE、SSE 或 MSE。</li><li>评估：用能量相对误差 \(\mathrm{err}_{E}=(E_{\text{Ex}}-E_{\text{PINN}})/E_{\text{Ex}}\) 与保真度 \(F_{\psi}=|\langle\psi_{\text{Ex}}|\psi_{\text{PINN}}\rangle|^{2}\) 对照解析解；训练中则按分项损失诊断局部极小，例如 \(\psi=0\)、重复本征态、区域过小或能量惩罚过重。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>无限深势阱（\(L=3\)）：训练 6 个网络覆盖基态 \(n=1\) 与前 5 个激发态，收敛阈值取总损失小于 \(10^{-1}\) 且微分方程损失小于 \(5\times10^{-3}\)，所有网络均很快收敛。</li><li>势阱精度：表 2 中 6 个态的 \(|\mathrm{err}_{E}|\) 最大为 \(7.65\times10^{-4}\)，保真度均不低于 0.9999910（基态为 0.9999943）；但保真度曲线在中期明显出现平台，约两千轮后才再次下降，作者将其与前期过大的能量最小化损失联系起来。</li><li>环上粒子（\(L=0.95\)，\(n=0,\pm1\)）：基态因 \(E=0\) 无法定义相对误差，报告预测能量 \(2.54\times10^{-3}\) 与保真度 0.99992261；第一激发态 \(n=\pm1\) 的 \(\mathrm{err}_{E}\) 为 1.48% 与 1.22%，保真度分别为 0.9998474 与 0.9996434，精度低于势阱。</li><li>简并与局限：本应训练 \(n=+1\) 的网络可收敛到 \(n=-1\) 的简并态，二者能量相同，图中对实部、虚部作符号对齐后再比较。作者承认多损失景观容易“挫败”、权重靠试错、简并态只能给出任意线性组合；对这类简单体系，PINN 在精度（约 \(10^{-2}\) 对数值对角化的 \(10^{-11}\)）与计入训练时间的速度上均不如传统数值求解器。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>PINN</td><td>Physics-Informed Neural Network</td><td>物理信息神经网络：把微分方程、边界条件等物理知识编码进损失函数的神经网络；本文用它无监督求解薛定谔方程，输出本征函数与能量。</td></tr><tr><td>A-PINN</td><td>Physics-Informed Neural Network with Auxiliary Output</td><td>带辅助输出的 PINN：除波函数外，再为每个需要计算的积分增设输出（如 \(\nu(x)=\int_{-L/2}^{x}|\psi(k)|^{2}\,\mathrm{d}k\)），以无网格方式施加归一化。</td></tr><tr><td>自动微分</td><td>Automatic differentiation</td><td>通过反向传播的链式法则精确计算网络输出对输入或参数的导数；本文用它求波函数的一阶、二阶导数以及 \(\nu&#x27;(x)=|\psi(x)|^{2}\)，是不依赖网格的关键。</td></tr><tr><td>配点</td><td>Collocation points</td><td>在计算区域内选取、用于评估微分方程残差与各分项损失的点。本文每个批次从覆盖全区域的网格点出发作高斯扰动采样，使批次略有不同且始终覆盖整个区域。</td></tr><tr><td>归纳偏置</td><td>Inductive bias</td><td>并非求解必需、但能缩小搜索空间的额外损失或约束。例如势阱关于原点对称时，迫使 \(\psi(x)=s\psi(-x)\)，其中 \(s=\pm1\) 随目标宇称切换，可加快收敛。</td></tr><tr><td>软边界条件</td><td>Soft boundary conditions</td><td>不通过修改输出结构来精确满足边界，而是把边界偏差（如 \(|\psi(-L/2)|+|\psi(L/2)|\)）加入损失让网络自行学习；与之相对的硬边界条件则用变量替换或修改输出来强制满足。</td></tr><tr><td>能量最小化损失</td><td>Energy minimization loss</td><td>形如 \(e^{a(E_{\text{PINN}}-E_{\text{init}})}=0\) 的损失，用于把解推向低能态；训练中要逐步衰减其权重，否则即使已到正确本征态，仍会被继续压向更低能量。</td></tr><tr><td>正交性损失</td><td>Orthogonality loss</td><td>迫使当前网络输出与所有已求得本征函数正交的损失 \(\sum_{i}\langle\psi|\psi_{i}\rangle=0\)；配合逐个保存的已收敛网络，使序列按能量递增依次给出激发态。</td></tr><tr><td>简并态</td><td>Degenerate states</td><td>不同本征函数具有相同能量的态。环上粒子的 \(n\) 与 \(-n\) 态简并，PINN 可能收敛到它们的任意线性组合，因而保真度与特定态的比较需要额外处理，也可加入约束来选态。</td></tr><tr><td>保真度</td><td>Fidelity</td><td>衡量预测波函数与精确波函数重合程度的指标 \(F_{\psi}=|\langle\psi_{\text{Ex}}|\psi_{\text{PINN}}\rangle|^{2}\)；计算前两向量都要归一化，相同态（或只差整体相位）时等于 1。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>损失中已有归一化和微分方程残差，为什么仍要单独加入能量最小化与正交性损失？请从 \(\psi=0\) 平凡解、能谱中任意本征态、能量最小化权重衰减三个方面说明基态与激发态是如何逐级被选出来的。</li><li>作者说无监督 PINN 不需要划分训练/验证/测试集，损失本身可作为训练指标；这与第 3.1 节的分项损失诊断矛盾吗？如果正交性损失停在较高值、归一化损失不降而其他损失接近 0，或边界处的波函数不归零，你会如何判断并调整？</li><li>环上粒子的复值波函数与简并态为何比实数势阱更难训练和评估？若要求一个网络明确输出 \(e^{in\theta}\) 而非任意简并线性组合，你会怎样设计输出表示、损失或规范固定，并结合 PINN 与数值求解器的对比讨论其实际价值与局限？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This tutorial explains how to solve the time-independent Schrödinger equation for a given potential with an unsupervised physics-informed neural network (PINN). The network needs no labeled eigenfunctions: automatic differentiation evaluates the equation residual, while an auxiliary output and inductive-bias losses enforce normalization, boundary conditions, and symmetry. A second, linear network learns the energy self-consistently, and a sequence of networks with orthogonality losses produces excited states in increasing energy order. Practical guidance covers loss weights, collocation points, domain choice, and diagnosing plateaus. On a one-dimensional infinite well of length 3, six networks reach relative energy errors below 7.7e-4 and fidelities above 0.99999. For a particle on a ring of radius 0.95, complex eigenfunctions and degeneracy make training harder; reported energy errors reach about 1.5e-2. PINNs are slower and less accurate than numerical solvers on these simple systems; this accessible preprint tutorial is not peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p20.json" data-img="../assets/papers/issue10/p20/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p20-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p20-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 18 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p20-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p19.html">← 上一篇：波函数周期量子化学：从 Ewald 到耦合簇</a><a class="btn ghost" href="issue10-p21.html">下一篇：极值分位数处理效应：一般尾部下的统一估计 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

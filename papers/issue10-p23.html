@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 23 · 归纳保形预测：带 Python 示例的入门教程 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 23</div>
+<section class="paper-hero">
+  <div class="kicker">论文 23 · 统计学 · 保形预测</div>
+  <h1>归纳保形预测：带 Python 示例的入门教程</h1>
+  <p class="en">Inductive Conformal Prediction: A Straightforward Introduction with Examples in Python</p>
+  <div class="badges"><span class="badge area">统计学</span> <span class="badge gold">适合新手 · 2022</span> <span class="badge">统计学 · 保形预测</span> <span class="badge arxiv">arXiv 分区：stat.ML · cs.LG</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Martim Sousa<br>arXiv preprint arXiv:2206.11810 (2022)<br>arXiv:2206.11810 ｜ 主分区 stat.ML ｜ 交叉 cs.LG</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2206.11810" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2206.11810" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这是一篇 2022 年的 arXiv 预印本教程（v4，未经同行评审），目标不是刷新某个基准，而是把<strong>归纳保形预测（ICP）</strong>的有限样本覆盖保证讲成一套可以在 Jupyter Notebook 里复现的流程：训练、校准、设计分数、取分位数、生成预测集合。读它可以第一次把“覆盖率保证”与自己动手写的代码对应起来。</p>
+<p>它更值得读的地方，是把<strong>“保证”与“效率”的张力</strong>摆在明面上：边际覆盖对任何模型与分数都成立，但等宽区间可能毫无信息量；CRF、CQR、类别平衡与 APS 都在不改变覆盖保证的前提下改善自适应性。作者也坦率展示了未校准分位数会严重欠覆盖、类别间覆盖不均等现象。文中的示例较小，且个别公式写法与图注有笔误，适合当作进入保形预测文献的起点，而不是最终的方法定论。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>归纳保形预测（ICP）利用独立校准集上的非一致性分数分位数，为任意预测模型提供有限样本的边际覆盖保证；本文以房价回归与 CIFAR-10 分类为例，串起朴素方法、CRF、CQR、类别平衡与 APS。</p>
+<p><strong>【English】</strong>This hands-on tutorial explains inductive conformal prediction: a held-out calibration set yields non-conformity scores whose finite-sample quantile turns point predictions into regression intervals or classification sets with a marginal coverage guarantee, illustrated through naive, residual-fitting, quantile-regression, class-balanced, and adaptive variants on housing data and CIFAR-10.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>传统点预测只给出一个值或一个类别，不说明模型有多确定。高风险场景（如医学影像分诊）里，“最可能类别”之外的第二可能类别也可能意味着 15% 的脑肿瘤风险，值得进一步检查；这正是 ICP 希望用预测集合补充的信息。</li><li>保形预测用非一致性分数衡量候选标签或数值与模型预测的不一致程度，再用校准集上的有限样本分位数把分数变成预测区间或集合。全保形预测需要围绕每个候选标签反复重训模型，计算昂贵；ICP 只训练一次，把留出的校准集专用于分数统计。</li><li>ICP 的标准保证是边际覆盖：对训练、校准与测试数据的联合分布取平均，真实值落入预测集的概率至少为 \(1-\alpha\)。它不对每个具体输入作承诺，因此区间可能对某些样本过宽或过窄；条件覆盖保证式（4）是更强但 ICP 不保证的目标。</li><li>预测集要“有用”，除了覆盖还要小。若分数的尺度不随输入变化，区间便对所有样本等宽；于是出现按局部残差标准化的 CRF、先做分位数回归再校准的 CQR，以及分类中的类别平衡法与 APS 等自适应变体。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>ICP 五步：在训练集拟合模型 \(f\)；定义非一致性分数 \(s(x,y)\)；在校准集上算 \(n_{\text{cal}}\) 个分数；取 \(\hat{q}\) 为这些分数的 \(\frac{\lceil(n_{\text{cal}}+1)(1-\alpha)\rceil}{n_{\text{cal}}}\) 分位数；对样本外输入输出满足相应分数阈值的预测区间或集合。</li><li>朴素回归：分数 \(s(x,y)=|f(x)-y|\)，区间 \([f(x)-\hat{q},f(x)+\hat{q}]\)。文中用 5 近邻 KNN 和波士顿房价数据，训练、校准、验证按 50%/25%/25% 划分，\(\alpha=0.1\) 时 \(\hat{q}=7.34\)、验证覆盖率 92.9%，但所有区间等宽，均为 14.68。</li><li>CRF：把数据分为 \(D_{\text{train}}\)、\(D_{\text{cal1}}\)、\(D_{\text{cal2}}\)、\(D_{\text{val}}\)；用 \(D_{\text{cal1}}\) 上的绝对残差训练 \(r(x)\)，以 \(s(x,y)=\frac{|y-f(x)|}{r(x)}\) 为分数，在 \(D_{\text{cal2}}\) 上校准 \(\hat{q}\)，区间为 \([f(x_{\text{val}})-\hat{q}r(x_{\text{val}}),f(x_{\text{val}})+\hat{q}r(x_{\text{val}})]\)。</li><li>CQR：用 pinball 损失拟合条件分位 \(\hat{t}_{\alpha/2}\) 与 \(\hat{t}_{1-\alpha/2}\)，以两侧超出量 \((\hat{t}_{\alpha/2}(x)-y,\;y-\hat{t}_{1-\alpha/2}(x))\) 为非一致性分数并校准 \(\hat{q}\)，输出 \([\hat{t}_{\alpha/2}(x_{\text{val}})-\hat{q},\;\hat{t}_{1-\alpha/2}(x_{\text{val}})+\hat{q}]\)。</li><li>分类三法：朴素法取 \(s(x,y_{\text{true}})=1-f(x)_{y_{\text{true}}}\)，保留满足 \(f(x)_{y}\geq 1-\hat{q}\) 的类；类别平衡法为每个类各算 \(\hat{q}^{(y)}\)，保证给定真实类别时的覆盖；APS 把 softmax 输出降序排列，以到真实类别为止的累计概率为分数，按累计阈值超过 \(\hat{q}\) 构造集合。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>覆盖诊断：Vovk 的结果表明固定校准集后的覆盖率服从 \(\mathrm{Beta}(n_{\text{cal}}+1-l,l)\)，其中 \(l=\lfloor(n_{\text{cal}}+1)(1-\alpha)\rfloor\)。文中 \(T=10000\) 次重复试验下经验覆盖均值 90.62%、理论均值 90.55%，作者据此认为 ICP 实现正确，并提到可用 KS 双样本检验。</li><li>回归数值（\(\alpha=0.1\)）：朴素 KNN 的 \(\hat{q}=7.34\)、覆盖率 92.9%、区间恒宽 14.68；CRF 用 \(\hat{q}=2.97\) 得到 93.7%；CQR 用 \(\hat{q}=3.03\) 得到 92.1%；未校准 QR 名义 90% 却仅 69.29%。</li><li>分类数值（CIFAR-10，\(\alpha=0.1\)）：朴素法 \(\hat{q}=0.96\)、覆盖率 88.18%，但类别间覆盖不均；类别平衡法按类校准后各类覆盖更均衡；APS 的 \(\hat{q}=0.999995\)、覆盖率 90.44%，但集合往往更大。</li><li>证据边界：这是教学性预印本，没有提出新的理论结果，示例规模较小、房价数据较旧，也未提供大规模基准或系统的代码比较；结论更适合看作对 ICP 流程及若干变体的直观演示，而不是方法排名。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>归纳保形预测</td><td>Inductive Conformal Prediction (ICP)</td><td>只训练一次模型，把数据划分为训练、校准与验证集，在独立校准集上把非一致性分数阈值化为带有限样本覆盖保证的回归区间或分类集合。</td></tr><tr><td>非一致性分数</td><td>Non-conformity score</td><td>函数 \(s(x,y)\) 度量候选标签或数值与模型预测的不一致程度；数值越大表示越“不合”，其校准分位数 \(\hat{q}\) 决定预测区域。</td></tr><tr><td>校准集</td><td>Calibration set</td><td>与训练集独立的留出数据，其上的非一致性分数用于选取 \(\hat{q}\)；保留单独校准集正是“归纳式”保形预测与全保形预测的关键区别。</td></tr><tr><td>边际覆盖保证</td><td>Marginal coverage guarantee</td><td>式（1）：对抽样分布取平均，\(\mathbb{P}(y_{\text{val}}\in C(x_{\text{val}}))\geq 1-\alpha\)，不保证每个特定输入的条件覆盖。</td></tr><tr><td>条件覆盖保证</td><td>Conditional coverage guarantee</td><td>式（4）：给定 \(X=x_{\text{val}}\) 时仍至少以 \(1-\alpha\) 覆盖；它比边际覆盖更强，ICP 一般不能保证，只能用启发式方法近似。</td></tr><tr><td>有限样本分位数</td><td>Finite-sample quantile</td><td>\(\hat{q}\) 取分数的 \(\frac{\lceil(n_{\text{cal}}+1)(1-\alpha)\rceil}{n_{\text{cal}}}\) 分位数；这里的取整与加一修正是有限样本覆盖保证成立的关键。</td></tr><tr><td>保形化残差拟合</td><td>Conformalized residual fitting (CRF)</td><td>先用训练集拟合 \(f\)，再用绝对残差训练 \(r\)，以 \(|y-f(x)|/r(x)\) 为分数校准；区间宽度随输入而变化，需要两个独立校准集。</td></tr><tr><td>保形化分位数回归</td><td>Conformalized quantile regression (CQR)</td><td>用分位数回归给出上下分位预测，并以两侧超出量构成非一致性分数校准，使区间在保持有效覆盖的同时自适应。</td></tr><tr><td>自适应预测集</td><td>Adaptive prediction sets (APS)</td><td>按 softmax 概率从大到小累加各类概率，以到达真实类别时的累计概率为分数；比只看真实类的分数更自适应，但集合可能更大。</td></tr><tr><td>类别平衡方法</td><td>Class-balanced / class-conditional conformal</td><td>为每个类别单独计算阈值 \(\hat{q}^{(y)}\)，按 \(f(x)_{y}\geq 1-\hat{q}^{(y)}\) 构造集合，保证给定真实类别时的覆盖率。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>为什么条件覆盖保证（式4）比边际覆盖保证更强？如果业务要求对每位患者都至少有 90% 的覆盖，仅用 ICP 的边际保证会有什么风险？你会如何设计分层校准或类别平衡方案来逼近这一目标？</li><li>文中 CRF 与 CQR 都先拟合了未校准的区间，再校准阈值 \(\hat{q}\)。若把校准集与训练集合并重复使用，式（2）的覆盖率分布与 Beta 理论还成立吗？请说明数据划分为什么是 ICP 推断的前提。</li><li>APS 的预测集往往比朴素阈值法更大。结合图 5 至图 7 的集合大小与逐类覆盖率，讨论“自适应”“集合效率”和“类别公平”三者的关系；你会用哪些指标和图表比较这几种分类保形方法？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Inductive conformal prediction (ICP) is a distribution-free, model-agnostic framework that turns point predictions into intervals or sets with a user-specified marginal coverage guarantee. After training a model, a held-out calibration set supplies non-conformity scores, and a finite-sample corrected quantile of those scores defines the prediction region. Martim Sousa&#x27;s short tutorial derives this procedure, illustrates it on Boston housing regression with k-nearest neighbours, and then extends it to CIFAR-10 classification. It contrasts naive constant-width intervals with conformalized residual fitting, conformalized quantile regression, class-balanced calibration, and adaptive prediction sets. Small experiments show that uncalibrated quantile estimates can severely undercover, while class-conditional and cumulative-probability variants improve adaptiveness at the cost of larger sets. This arXiv preprint is an accessible teaching introduction rather than a peer-reviewed contribution; its examples are modest, and some presentation errors should be checked against the cited sources.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p23.json" data-img="../assets/papers/issue10/p23/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p23-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p23-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 6 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p23-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p22.html">← 上一篇：WISH-Net：个体化网络与结局的层次模型</a><a class="btn ghost" href="issue10-p24.html">下一篇：模型校准入门：从 ECE 到人类不确定性 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

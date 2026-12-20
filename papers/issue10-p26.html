@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 26 · 自相互作用波暗物质中的弛豫与孤子形成 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 26</div>
+<section class="paper-hero">
+  <div class="kicker">论文 26 · 天文学 · 宇宙学 / 暗物质</div>
+  <h1>自相互作用波暗物质中的弛豫与孤子形成</h1>
+  <p class="en">New insights into relaxation and soliton formation in self-interacting wave dark matter</p>
+  <div class="badges"><span class="badge area">天文学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">天文学 · 宇宙学 / 暗物质</span> <span class="badge arxiv">arXiv 分区：astro-ph.CO · hep-ph · nlin.PS</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Jiajun Chen, Hong-Yi Zhang<br>arXiv preprint arXiv:2612.23657 (2026)<br>arXiv:2612.23657 ｜ 主分区 astro-ph.CO ｜ 交叉 hep-ph、nlin.PS</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.23657" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.23657" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本关心一个很具体、却直接决定观测预言的问题：超轻暗物质晕里的波，要等多久才能聚成孤子？作者把局域与密度梯度两种自相互作用同时放进动能弛豫的计算，指出“弛豫时标 = 形成时标”只在种子能及时束缚时成立；强排斥会让德布罗意尺度的种子无论加多少质量都绑不住，凝聚只好在更宽的尺度上慢慢来。</p>
+<p><strong>值得读的是论证的闭环。</strong>解析部分从散射振幅、黏度截面推到种子能量判据与延迟标度；数值部分只用一个可调归一化，就让 64 次非最小耦合模拟的凝聚起点落在弛豫时间附近。同时作者也坦承，模拟的 \(\eta_{\mathrm{dB}}\le1/3\) 并未进入强排斥区，把强延迟结论限定在解析判据与文献比较上。适合想了解波暗物质孤子形成、玻色—爱因斯坦凝聚动能论与自相互作用暗物质约束的读者。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>作者推导了局域 \(g_{1}\) 与密度梯度 \(g_{2}\) 自相互作用下的动量弛豫时间，并给出判据：当德布罗意尺度种子的排斥能超过引力束缚能（\(\eta_{\mathrm{dB}}\ge1\)）时，凝聚会被推迟到长于 \(\tau_{\mathrm{relax}}\) 的时标；64 次非最小耦合模拟则在适中耦合下验证了凝聚起点落在弛豫时标附近（16%–84% 分位为 0.87–1.13）。</p>
+<p><strong>【English】</strong>The authors derive the momentum relaxation time of wave dark matter with local and density-gradient self-interactions, show that strong repulsion can delay soliton condensation beyond this relaxation time when a de Broglie-scale seed cannot bind, and find in 64 nonminimally coupled simulations that the measured condensation onset clusters around the predicted relaxation time for moderate couplings.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>超轻玻色暗物质在宇宙学尺度上像冷暗物质一样成团，但在晕内许多粒子可占据同一德布罗意体积，集体运动须用经典波（薛定谔—泊松方程）描述；波干涉产生的密度涨落会引力加热恒星，超暗弱矮星系的恒星运动学对粒子质量给出下限。</li><li>晕中心可形成自引力束缚的致密相干核——孤子。宇宙学模拟发现核质量与宿主晕质量相关，孤子还可通过旋转曲线内峰、微引力透镜、暗光子并合射电暴等被探测；这些预言都依赖有多少暗物质已进入孤子，因而依赖孤子的形成时间。</li><li>纯牛顿引力下，弱相遇逐渐填充低动量态，玻色增强使慢波在引力弛豫时标上凝聚成首个孤子。此前对自相互作用的研究发现，强排斥下峰值密度开始持续上升的时间远晚于估计的弛豫时间；但局域与密度梯度相互作用如何改变弛豫时间，尚未统一处理。</li><li>有限程散射或非最小引力耦合还会引入依赖密度梯度的相互作用，它可能在陡变种子中显著提高能量代价。已有工作只讨论了它对孤子结构、坍缩或中心振幅的影响，尚未系统回答它如何改变动量弛豫，以及孤子是否仍在同一时标上形成。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>场方程与耦合约定：在薛定谔—泊松方程中加入 \(g_{1}|\psi|^{2}\psi/M_{\mathrm{P}}^{2}\) 与 \(g_{2}(\nabla^{2}|\psi|^{2})\psi/(m^{2}M_{\mathrm{P}}^{2})\) 两项。正 \(g_{1}\) 抵抗压缩，负 \(g_{2}\) 提高陡密度梯度的能量代价；纯四次耦合贡献 \(g_{1}=\lambda M_{\mathrm{P}}^{2}/(8m^{2})+\xi\)，非最小耦合还给出 \(g_{1}=\xi\)、\(g_{2}=\xi^{2}/2\)。</li><li>动量弛豫的微观计算：第一玻恩近似给出 \(f(\chi)=\frac{Gm^{3}}{p^{2}}[\sin^{-2}\chi-4a]\)，其中 \(a=g_{1}p^{2}/m^{2}-2g_{2}p^{4}/m^{4}\) 合并了引力、局域与梯度三项；黏度截面 \(\sigma_{\eta}=\frac{1}{2}\int d\Omega\,\sin^{2}\chi|f(\chi)|^{2}\) 剔除前向/后向的平庸偏折，高占据浴的玻色增强在净速率中只多剩一个占据数因子。</li><li>对麦克斯韦分布与等速壳层分别平均，得到 \(\tau_{\mathrm{relax}}\simeq\frac{C_{D}}{4\pi^{2}}\frac{m^{3}v_{0}^{6}}{G^{2}\rho^{2}}[\Lambda_{D}+\mathcal{K}_{D}(x_{1},x_{2})]\)，其中 \(x_{1}=g_{1}v_{0}^{2}\)、\(x_{2}=g_{2}v_{0}^{4}\)，多项式 \(\mathcal{K}_{D}\) 包含与引力的干涉；取 \(C_{D}=\sqrt{2}b/(3\pi)\) 可回到牛顿极限的式 (2.2)。</li><li>种子束缚判据：取高斯密度种子，非相对论总能量 \(E=K+W+U_{1}+U_{2}\) 给出阈值 \(N_{B}(\ell)=\frac{3\sqrt{2\pi}}{4Gm^{3}\ell F(\ell)}\)、\(F(\ell)=1-\frac{2g_{1}}{(m\ell)^{2}}+\frac{6g_{2}}{(m\ell)^{4}}\)；在 \(\ell_{\mathrm{dB}}\) 处定义 \(\eta_{\mathrm{dB}}=2g_{1}\sigma_{v}^{2}-6g_{2}\sigma_{v}^{4}\)，当 \(\eta_{\mathrm{dB}}\ge1\) 时该宽度无法束缚，只能转而估计在更宽尺度上的凝聚延迟。</li><li>数值检验：把粒子占据在以 \(p=mv_{0}\) 为中心的球壳上，用 \(128^{3}\) 网格的伪谱薛定谔—泊松求解器演化。六组 \((L/L_{0},M_{\mathrm{box}}/M_{0})\) 各取 11 个 \(\xi v_{0}^{2}\in[-0.5,0.5]\) 共 66 次；用式 (3.2) 的壳层弛豫时间对 64 个持续的峰值密度起点 \(\tau_{\mathrm{pk}}\) 拟合单一归一化 \(C_{\mathrm{shell}}\)。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>仅牛顿引力时式 (2.7) 回到引力凝聚的领头对数结果 \(\tau_{\mathrm{gr}}=\frac{16\sqrt{2}b}{3\pi}\frac{M_{\mathrm{P}}^{4}mv_{0}^{6}}{n^{2}\Lambda}\)；在耦合的一阶，正的 \(g_{1}\) 通过与引力的干涉减慢弛豫，正的 \(g_{2}\) 在两个浴中都加快弛豫，修正系数收在 \(\mathcal{K}_{D}\) 中。</li><li>当 \(\eta_{\mathrm{dB}}\ge1\)（单一耦合时为 \(g_{1}\sigma_{v}^{2}\ge1/2\) 或 \(g_{2}\sigma_{v}^{4}\le-1/6\)）时，德布罗意宽度的高斯种子无论质量多大都无法束缚；更宽的种子可在 \(\ell_{\min}=\sqrt{2g_{1}}/m\)（局域）或 \((6|g_{2}|)^{1/4}/m\)（梯度）之外束缚，且 \(\tau_{\mathrm{cond}}/\tau_{\mathrm{relax}}\sim(\ell_{\min}/\ell_{\mathrm{dB}})^{2}\)，强排斥下按 \(g_{1}\sigma_{v}^{2}\) 或 \(\sqrt{|g_{2}|}\sigma_{v}^{2}\) 增长。</li><li>与文献比较：吸引局域耦合的 \(\tau_{\mathrm{relax}}\propto|g_{1}|^{-2}\) 与既有结果一致；排斥时，本文麦克斯韦浴的弛豫率最小值在 \(g_{1}\sigma_{v}^{2}=3/16\)，而文献 [39] 对峰值起点的拟合把最小值放在约 \(1/4\)。作者脚注指出文献式 (16) 的二次项系数似有两倍笔误，故改用其式 (8)；强排斥下两者的 \(g_{1}\sigma_{v}^{2}\) 线性增长一致。</li><li>数值上，\(\xi v_{0}^{2}=-0.1\) 的核在 \(1600t_{0}\) 前已可见、\(1800t_{0}\) 时坍缩；\(\xi v_{0}^{2}=+0.3\) 的浴到 \(2000t_{0}\) 仍弥散、\(4000t_{0}\) 前才出现致密核。峰内剖面匹配同一 \(\xi\) 的稳态孤子解，外围近似 \(n\propto r^{-1.5}\)；用 \(C_{\mathrm{shell}}=6.05\times10^{-2}\)（\(b=0.403\)）归一化后，64 次跑次的 \(\tau_{\mathrm{pk}}/\tau_{\mathrm{relax}}\) 第 16–84 百分位为 0.87–1.13，\(\ln\) 比值的均方根为 0.13。</li><li>但模拟只含纯非最小耦合，\(g_{1}=\xi\)、\(g_{2}=\xi^{2}/2\)，且 \(\sigma_{v}^{2}=v_{0}^{2}/3\)，故 \(\eta_{\mathrm{dB}}=(2x-x^{2})/3\le1/3&lt;1\)，并未进入强排斥区。若强排斥把形成时间显著推迟，用核心—晕关系或 \(\tau_{\mathrm{relax}}\) 推断孤子丰度会高估含孤子的晕与轴子小团比例，并影响旋转曲线内峰、微引力透镜、恒星加热及孤子并合射电暴的预言。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>波暗物质</td><td>Wave dark matter</td><td>由超轻玻色子构成的暗物质。同一德布罗意体积内可容纳大量粒子，集体运动由经典波（薛定谔—泊松方程）描述，干涉产生密度涨落。文中要求 \(mv_{0}R\gg1\) 的动能区间。</td></tr><tr><td>孤子</td><td>Soliton</td><td>晕中心由自引力束缚的致密、相干波核，论文亦称波暗物质晕的基态；稳态孤子的数值解用来与模拟中增长峰的内剖面对比。</td></tr><tr><td>动能弛豫时间</td><td>Kinetic relaxation time</td><td>反复弱散射把典型波动量改变约 \(mv_{0}\) 所需的时间 \(\tau_{\mathrm{relax}}\)。纯引力时它与孤子形成时标同量级；文中计算局域与梯度自相互作用对它的修正。</td></tr><tr><td>玻色增强</td><td>Bose enhancement</td><td>玻色子更易散射到已占据的末态。高占据浴中正反碰撞过程的四次项相消，净速率比经典估计多出一个占据数因子 \(f_{\mathrm{typ}}\sim n/(mv_{0})^{3}\)。</td></tr><tr><td>黏度截面</td><td>Viscosity cross section</td><td>按动量偏折加权的散射截面 \(\sigma_{\eta}=\frac{1}{2}\int d\Omega\,\sin^{2}\chi|f(\chi)|^{2}\)。全同粒子的前向散射与后向交换不改变动量分布，所以权重是 \(\sin^{2}\chi\)，由横向动量平方得到。</td></tr><tr><td>密度梯度自相互作用</td><td>Density-gradient self-interaction</td><td>正比于 \(\nabla^{2}|\psi|^{2}\)、耦合为 \(g_{2}\) 的接触修正，来自有限程散射或非最小引力耦合。负 \(g_{2}\) 提高陡密度梯度的能量代价；在德布罗意尺度种子里，梯度项相对引力按 \((m\ell)^{-4}\) 增强。</td></tr><tr><td>非最小引力耦合</td><td>Nonminimal gravitational coupling</td><td>标量场与时空曲率的直接耦合 \(-\xi R\phi^{2}/2\)，\(\xi\) 为无量纲耦合常数。在无裸四次耦合时它同时生成 \(g_{1}=\xi\) 与 \(g_{2}=\xi^{2}/2\)：\(\xi&lt;0\) 为局域吸引，但 \(g_{2}\ge0\) 恒成立。</td></tr><tr><td>束缚判据</td><td>Binding criterion</td><td>高斯种子总能量为负所需的最小粒子数 \(N_{B}(\ell)\)；当 \(F(\ell)=1-\frac{2g_{1}}{(m\ell)^{2}}+\frac{6g_{2}}{(m\ell)^{4}}\le0\) 时无解。在 \(\ell_{\mathrm{dB}}\) 处 \(F=1-\eta_{\mathrm{dB}}\)，\(\eta_{\mathrm{dB}}\ge1\) 即强排斥；更宽种子仍可能靠 \(\ell&gt;\ell_{\min}\) 束缚。</td></tr><tr><td>等速壳层</td><td>Equal-speed shell</td><td>初始傅里叶模式被置于 \(|\mathbf{p}|=mv_{0}\) 球壳上的各向同性波浴。所有波速率相等、方向随机，相对速率权重与麦克斯韦浴不同，分别给出 \(\mathcal{K}_{\mathrm{shell}}\) 与 \(\mathcal{K}_{\mathrm{Maxwell}}\)，归一化也须分别标定。</td></tr><tr><td>轴子小团与轴子星</td><td>Axion miniclusters and axion stars</td><td>原初轴子密度涨落增长成的束缚团块（小团），其内部可形成玻色凝聚的轴子星。若孤子或轴子星形成被推迟，宿主并合或瓦解前可供生长的时间更少，从而改变预言的质量分布。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>模拟只采用纯非最小耦合（\(\lambda=0\)），于是 \(g_{1}=\xi\)、\(g_{2}=\xi^{2}/2\)，且初始壳层的 \(\eta_{\mathrm{dB}}=(2\xi v_{0}^{2}-(\xi v_{0}^{2})^{2})/3\le1/3\)。为什么这组参数永远到不了强排斥延迟区？若要检验 \(\tau_{\mathrm{cond}}/\tau_{\mathrm{relax}}\propto g_{1}\sigma_{v}^{2}\) 或 \(\sqrt{|g_{2}|}\sigma_{v}^{2}\) 的强排斥标度，你会怎样改造势（例如加入四次自相互作用或改变初始分布）并设计对照？</li><li>\(\tau_{\mathrm{pk}}\) 被定义为 \(n_{\max}\) 超过基线三倍并保持 \(30t_{0}\) 的最早时刻，且用单一 \(C_{\mathrm{shell}}\) 拟合 64 次跑次。这个代理量可能在哪些方面偏离真正的孤子凝聚时间？有限盒子、网格分辨率、初始壳层宽度会怎样影响结论？你会用哪些额外诊断（如孤子质量、相位相干、外推 \(L\to\infty\)）来加强检验？</li><li>作者强调：若强排斥使形成时间显著长于 \(\tau_{\mathrm{relax}}\)，用核心—晕关系或 \(\tau_{\mathrm{relax}}\) 估计会高估含孤子的晕与轴子小团比例。请结合孤子的观测探针（旋转曲线内峰、微引力透镜、恒星加热、暗光子并合射电暴），说明这种延迟会如何改变相应观测预言，以及哪些物理量最能区分“弛豫主导”与“排斥延迟”两种情形。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Chen and Zhang study how local and density-gradient self-interactions change momentum relaxation and soliton formation in ultralight wave dark matter. They derive the relaxation time for a bath of scalar waves, including Bose enhancement and the viscosity cross section in the first Born approximation, and show that a repulsive interaction can make a de Broglie-scale seed unable to bind at any mass once the interaction energy reaches the gravitational binding energy. In that regime condensation should be delayed relative to relaxation. Simulations of a scalar field nonminimally coupled to gravity support this picture for moderate couplings: across 64 runs, the measured onset of sustained peak-density growth clusters around the predicted relaxation time, with 16th-84th percentiles of 0.87-1.13. Using the relaxation time as the formation time when repulsion is strong could overestimate the fraction of halos or axion miniclusters hosting solitons. This is an arXiv preprint (2612.23657v1) and has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p26.json" data-img="../assets/papers/issue10/p26/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p26-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p26-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 17 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p26-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p25.html">← 上一篇：模拟推断：给 CMB 功率谱一个神经似然</a><a class="btn ghost" href="issue10-p27.html">下一篇：宇宙学多重宇宙：从常数之谜到测量难题 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

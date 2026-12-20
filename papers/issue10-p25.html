@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 25 · 模拟推断：给 CMB 功率谱一个神经似然 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 25</div>
+<section class="paper-hero">
+  <div class="kicker">论文 25 · 天文学 · 宇宙学 / 模拟推断</div>
+  <h1>模拟推断：给 CMB 功率谱一个神经似然</h1>
+  <p class="en">CMB cosmology with simulation-based inference</p>
+  <div class="badges"><span class="badge area">天文学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">天文学 · 宇宙学 / 模拟推断</span> <span class="badge arxiv">arXiv 分区：astro-ph.CO</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Xing Li, Alan F. Heavens, Andrew H. Jaffe<br>arXiv preprint arXiv:2612.25086 (2026)<br>arXiv:2612.25086 ｜ 主分区 astro-ph.CO ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.25086" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.25086" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇拟投稿 JCAP 的 arXiv 预印本（arXiv:2612.25086v1，2026-12-15，46 页，未经同行评审）不提出新的宇宙学模型，而是搭起并逐段审计一条管线：图级前向模拟 \(\to\) 保信息压缩 \(\to\) 神经似然 \(\to\) MCMC 后验。它选择高斯似然本应很准的 Planck PR4 高 \(\ell\) TT、TE、EE 谱作“已知答案的试验台”，因此不是在未知似然场景里只凭一张后验图宣称成功，而是把<strong>压缩是否丢信息、网络是否学准、前向协方差是否准确</strong>分开检查。</p>
+<p><strong>最值得读的是“后验一致不等于似然相同”。</strong> 29,758 个谱测量被压成 32 个汇总，神经网络通过覆盖率与精确高斯对照；但前向模拟又显示某些方向方差被高斯低估近两倍，而单个温度对比 \(t_{\times}\) 使完整数据强烈偏好 NLE 学到的协方差。适合关心 CMB 分析、SBI 方法审计和科学推断可信度的读者。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>作者用图级前向模拟生成 Planck PR4 高 \(\ell\) TT、TE、EE 谱，以补全的 MOPED 得分把 29,758 个测量压成最多 32 维，再用条件掩膜自回归流学习神经似然；模拟覆盖率合格，Planck 联合宇宙学后验与 \(C_{\mathrm{fm}}\) 高斯参考一致到 \(0.15\sigma\)，而温度前景/校准异常指向有效协方差的重要性。</p>
+<p><strong>【English】</strong>The authors develop and validate a simulation-based inference pipeline for Planck PR4 high-multipole TT, TE, and EE spectra, compressing 29,758 measurements into 20–32 summaries and learning their likelihood with conditional masked autoregressive flows; the neural likelihood passes simulation coverage tests, agrees with a Gaussian reference using the forward-model covariance to within 0.15 standard deviations in joint cosmological means, and reveals a foreground- and calibration-sensitive covariance discrepancy.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>在高 \(\ell\)，一条 CMB 角功率谱综合大量谐波模式，高斯似然在 Planck 数据上得到广泛检验；低 \(\ell\)、掩膜、相关像素噪声与非高斯前景则会让似然偏离简单形式。</li><li>SBI 从模拟学习似然，无需解析表达式，但压缩、有限模拟的密度估计和前向模型近似都可能引入偏差，且这些偏差可在最终后验中相互抵消。</li><li>Planck PR4 的 HiLLiPoP 为高 \(\ell\) TT、TE、EE 提供成熟基准；但它的 \(C_{\mathrm{HLP}}\) 来自数据图与半解析处方，与按前向模型构造的 \(C_{\mathrm{fm}}\) 并不相同，换协方差本身就会移动约束。</li><li>MOPED 得分在基准点局部最优；乘性校准使谱响应随宇宙学与前景参数变化，混合二阶导不为零，因此远离基准点时仅靠一阶得分子空间可能丢失校准信息。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>图级前向模型：CAMB 给透镜化 CMB 谱，前景是具规定多频协方差的高斯场；在 \(N_{\mathrm{side}}=2048\)、\(\ell_{\max}=2800\) 为六组探测器生成 T/Q/U 图，加入束、非均匀噪声、切趾掩膜与 Xpol 伪 \(C_{\ell}\) 处理，得到 10,646、9,816、9,296 个 TT、TE、EE 元素（联合 29,758）。</li><li>压缩：对白化、先验标准化的响应 \(D_{<em>}=WJ_{</em>}L_{\theta}\) 作 SVD，基准得分在 TT、TE、EE、TTTEEE 的秩为 21、15、14、23；再按先验平均的 \(\tfrac12\ln\det\Lambda_{k}\) 增益补方向，使最差组合精度第一百分位满足 \(Q_{0.01}(\rho_{\min})\ge0.961\)，最终维数为 29、25、20、32。</li><li>神经似然：用含 8 个自回归变换、每变换 2 个掩码块的条件 MAF 学汇总密度，每组训练 10 个网络并按验证损失集成；共 100,000 次拉丁超立方前向模拟（90,000 训练、10,000 验证），MCMC 用四链 NUTS。</li><li>验证：从精确高斯参考直接抽汇总训练对照以测网络误差；用 200 张天图的四组分析做 pull、模拟校准边缘覆盖与 TARP 联合覆盖；再用 1,000 张基准图测方差超额、用 PPC 查异常，并以 \(t_{\times}\) 和四种似然的证据比拆解其影响。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>压缩：联合汇总把 29,758 个数据点压成 32 个数，只比 23 个参数多 9；基线得分使 TT 校准后验均值最多移 \(0.50\sigma\)，补全后最大仅 \(0.070\sigma\)，边缘宽度变化不超过 1.13%，TT 的对称 KL 从 0.28 降到 0.0045 nat。</li><li>模拟：精确高斯对照的网络误差使均值最多移 \(0.16\sigma\)、宽度变化至多 6.4%；pull、SBC 与 TARP 覆盖率与名义一致。1,000 张前向图显示方差比高斯参考高 5%–9%，TT、TE 主方向约 1.9、1.6 倍，NLE 复现而高斯对照近 0.94–0.98；但参数 Fisher 误差仅变不超过 1.1%。</li><li>Planck：NLE 与 \(C_{\mathrm{fm}}\) 高斯的十个宇宙学参数均值差不超过 \(0.15\sigma\)、标准差差不超过 4%；对比 \(C_{\mathrm{HLP}}\) 高斯，\(n_{s}\) 均值差达 \(0.7\sigma\)、\(\theta_{\mathrm{MC}}\) 标准差差 8%。三类影响中协方差选择最大（TTTEEE 均值移 \(0.54\sigma\)），压缩仅 0.02\(\sigma\)、同汇总高斯换神经 0.15\(\sigma\)；完整数据 NLE 对 \(C_{\mathrm{HLP}}\) 的证据高 +12.3/+12.7 nat（TT/TTTEEE），边缘化 \(t_{\times}\) 后仅 +1.8/+1.7 nat。</li><li>异常：一个近似为 \((100-143)\times(217-143)\) 类型温度差分组合的汇总分量 \(t_{\times}\) 偏离预测均值 \(6.5\sigma\)，共同 CMB 抵消，主要对前景和相对校准敏感；边缘化后联合宇宙学均值最多移 \(0.16\sigma\)，但相对校准宽度增约 40%–50%，且尘埃频率标度、CO 掩膜等检验不能确定唯一来源。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>模拟推断</td><td>Simulation-based inference (SBI)</td><td>用前向模型产生模拟数据、从模拟学习似然或后验等目标量的推断框架；无需可处理的解析似然。</td></tr><tr><td>神经似然估计</td><td>Neural likelihood estimation (NLE)</td><td>以条件密度网络学习给定参数时数据或汇总 \(t\) 的密度 \(\hat{\mathcal L}(t\mid\theta)\)，再乘先验得后验并用 MCMC 采样；本文用条件 MAF。</td></tr><tr><td>MOPED 得分压缩</td><td>MOPED score compression</td><td>在基准参数点用模型对参数的响应和逆协方差形成线性得分；在局部高斯近似下保留该点的 Fisher 信息。</td></tr><tr><td>补全汇总</td><td>Completed summary</td><td>在 MOPED 基准得分后追加专门选择的数据方向，以找回远离基准点的校准等参数信息；联合分析为 32 维。</td></tr><tr><td>条件掩码自回归流</td><td>Conditional masked autoregressive flow (MAF)</td><td>以参数为条件、用堆叠自回归变换输出归一化密度的神经密度估计器；本文每网络 8 个变换、每变换 2 个掩码块。</td></tr><tr><td>HiLLiPoP 似然</td><td>HiLLiPoP likelihood</td><td>Planck PR4 高 \(\ell\) 温度与偏振谱的传统高斯似然，含显式多频前景模型与数据驱动协方差 \(C_{\mathrm{HLP}}\)；是本文主要对照之一。</td></tr><tr><td>后验覆盖率</td><td>Posterior coverage</td><td>在重复的先验—前向模拟中，名义可信区域实际包含真实参数的概率；本文用 pull、SBC 与 TARP 检验边缘及联合覆盖。</td></tr><tr><td>温度对比</td><td>Temperature contrast</td><td>本文用 \(t_{\times}\) 表示的温度交叉谱差分组合，近似 \((100-143)\times(217-143)\) 的加权交叉谱；共同 CMB 大幅抵消，对前景与相对校准敏感。</td></tr><tr><td>后验预测检验</td><td>Posterior predictive check (PPC)</td><td>从推断后验抽参数并用前向模型生成复制观测，再以马氏距离等统计量比较模型预测与真实压缩数据；本文由此识别 \(t_{\times}\)。</td></tr><tr><td>贝叶斯证据</td><td>Bayesian evidence</td><td>给定模型下观测数据的先验预测密度；似然之比在参数先验上积分后给出模型相对支持，本文以 nat 报告对数证据比并用桥抽样估计。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>为什么 MOPED 得分在基准点保留 Fisher 信息，却不能保证整个先验上信息不丢？校准参数如何使补方向成为必要？若换用 HiLLiPoP 协方差，你会重新检查哪些量？</li><li>本文同时发现：NLE 与高斯参考的宇宙学后验在 Planck 数据上很接近，但前向模拟有 5%–9% 的方差超额，且完整证据强烈偏好 NLE 的协方差。如何用精确高斯对照、前向模拟和证据分解区分“网络误差”“协方差失配”与“非高斯性”？</li><li>若把该流程用于下一代 CMB 实验的低多极矩原初 B 模，哪些前向假设和最弱检验最可能失效（考虑最低 \(\ell\)、前景非高斯、相关噪声与参数依赖协方差）？你会怎样扩展模拟、压缩和覆盖检验？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>The paper develops and validates a simulation-based inference pipeline for the high-multipole TT, TE, and EE spectra of Planck PR4. A map-level forward model includes lensed CMB, Gaussian foregrounds, detector-specific beams, noise, masks, and calibration. A locally Fisher-optimal score is supplemented by directions that recover information lost away from the fiducial point, compressing 29,758 measurements into 32 summaries. Ensembles of conditional masked autoregressive flows learn the likelihood of these summaries. On simulations, the neural likelihood passes marginal and joint coverage tests, and a Gaussian-control experiment bounds posterior-mean shifts near 0.16 standard deviations. On Planck data, joint cosmological posteriors agree within 0.15 standard deviations with a Gaussian likelihood using the forward-model covariance, whereas published HiLLiPoP differences mainly reflect covariance choice. Posterior predictive checks reveal a foreground- and calibration-sensitive temperature contrast; removing it changes relative calibration uncertainties substantially but leaves cosmological means stable. This preprint is a benchmark for likelihood-free CMB inference, not a claim that neural inference outperforms Gaussian methods.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p25.json" data-img="../assets/papers/issue10/p25/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p25-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p25-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 46 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p25-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p24.html">← 上一篇：模型校准入门：从 ECE 到人类不确定性</a><a class="btn ghost" href="issue10-p26.html">下一篇：自相互作用波暗物质中的弛豫与孤子形成 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

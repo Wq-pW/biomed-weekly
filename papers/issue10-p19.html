@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 19 · 波函数周期量子化学：从 Ewald 到耦合簇 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 19</div>
+<section class="paper-hero">
+  <div class="kicker">论文 19 · 化学 · 量子化学</div>
+  <h1>波函数周期量子化学：从 Ewald 到耦合簇</h1>
+  <p class="en">Wavefunction-based periodic quantum chemistry</p>
+  <div class="badges"><span class="badge area">化学</span> <span class="badge gold">适合新手 · 2026</span> <span class="badge">化学 · 量子化学</span> <span class="badge arxiv">arXiv 分区：physics.chem-ph · cond-mat.mtrl-sci</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Hong-Zhou Ye, Timothy C. Berkelbach<br>arXiv preprint arXiv:2607.28554 (2026)<br>arXiv:2607.28554 ｜ 主分区 physics.chem-ph ｜ 交叉 cond-mat.mtrl-sci</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2607.28554" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2607.28554" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇教程处理的不是一个新算法或一组基准数据，而是把分子量子化学的语言系统地翻译到周期固体：<strong>周期库仑势怎样定义、有限基组积分怎样算、\(k\) 点为什么省计算、关联方法为何昂贵、有限尺寸误差从哪里来</strong>。作者从第一量子化的 Ewald 求和一路讲到 HF、MP2、CCSD，再落到局域关联和量子嵌入，适合想进入周期波函数计算、或希望理解软件中各项设置的读者。</p>
+<p>它的价值在于把“能跑”与“知道自己在算什么约定”连起来。文中反复提醒：周期哈密顿量、势零点、Madelung 修正和探针电荷 Ewald 的选择会改变 Fock 矩阵与有限尺寸收敛，却不改变热力学极限下的能量。读完后，读者更容易看出一行输入参数背后的物理，以及不同代码结果为何可能只在热力学极限下一致。本文为 arXiv 预印本，未经同行评审，讨论以教程性和选择性为主。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>这是一篇面向入门者的周期波函数量子化学教程：从周期库仑哈密顿量与 Ewald 求和出发，系统连接平面波/周期原子轨道基组、\(k\) 点对称性、密度拟合、HF/MP2/CCSD 与有限尺寸误差，并介绍局域关联和量子嵌入。</p>
+<p><strong>【English】</strong>This pedagogical preprint provides a unified route from the periodic Coulomb Hamiltonian and Ewald summation through plane-wave and atomic-orbital bases, k-point symmetry, density fitting, and Hartree-Fock, MP2, and coupled-cluster working equations, with detailed discussion of finite-size errors, local correlation, and quantum embedding.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>把高精度分子波函数方法用于固体时，目标并不是显式求解 \(10^{23}\) 个电子，而是用带周期边界条件的有限晶胞逼近热力学极限；除基组与电子关联误差外，还必须处理有限尺寸误差。</li><li>周期库仑相互作用是长程的：核–核、电子–核、电子–电子三项各自发散，合并后仅条件收敛，其值取决于晶胞偶极、晶体形状与介电环境。Ewald 求和通过短程/长程拆分与均匀中和背景，把形状无关部分变成绝对收敛的级数。</li><li>平面波与周期原子轨道各有代价：前者正交、可系统提高截断收敛，但芯轨道常需赝势；后者更紧凑、适合芯轨道与非均匀密度，却非正交且需谨慎选择固体基组。以原子轨道为中心时，四指标电子排斥积分存储随 \(k\) 点与基函数数目迅速膨胀。</li><li>HF 与后 HF 方法的成本随晶胞大小和 \(k\) 点数急剧上升，且交换与关联能带有缓慢衰减的有限尺寸误差；电子关联的短程性、Wannier 局域轨道以及片段自洽相互作用，为局域关联和量子嵌入提供了降低成本的路径。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>周期哈密顿量与 Ewald 求和：在 Born–Oppenheimer 近似下把总库仑能拆成 \(V_{\mathrm{nn}}+V_{\mathrm{en}}+V_{\mathrm{ee}}+V_{\mathrm{surf}}\)，以 \(\operatorname{erfc}(\eta r)/r+\operatorname{erf}(\eta r)/r\) 分离短程实空间与长程倒空间贡献，并给出 Ewald 势、Madelung 常数及 \(v_{\mathrm E}(\mathbf G=0)=0\) 的规范约定；赝势只改变核–电子短程部分的处理，不改变长程 Ewald 框架。</li><li>两种周期基组与积分：平面波 \(\phi_{\mathbf G}(\mathbf r)=\Omega^{-1/2}e^{i\mathbf G\cdot\mathbf r}\) 给出对角重叠/动能积分与由单一动量转移决定的 ERI；周期原子轨道 \(\phi_{\mu\mathbf k}(\mathbf r)=\sum_{\mathbf T}e^{i\mathbf k\cdot\mathbf T}\tilde\phi_\mu(\mathbf r-\mathbf T)\) 通过晶格求和、Bloch 相位和 Ewald 长程项计算积分，并可在 GPW 中把轨道对密度数值变换到倒空间。</li><li>\(k\) 点对称性适配与 ERI 压缩：将均匀 \(k\) 点网格解释为含 \(N_k\) 个晶胞超胞的平移本征基，借晶体动量守恒把形式 ERI 大小降至 \(O(N_k^3N_{\mathrm{AO}}^4)\)；再用密度拟合把四中心积分因子化为双中心与三中心张量，并介绍局域 DF、同心原子 DF 与 ISDF 等更强压缩。</li><li>示例波函数方法与有限尺寸修正：给出周期 HF、MP2、CCSD 的工作方程及成本标度，说明 \(\mathbf k\) 守恒如何削减求和；随后用探针电荷 Ewald／平移 Ewald 势处理交换能的 \(\mathbf G=0\) 发散，解释 \(Nv_{\mathrm M}/2\) 项、占据轨道能位移以及 MP2 收敛改善。</li><li>局域关联与量子嵌入：用 Wannier 轨道把体系分为平移等价片段，介绍周期局域 MP2、RPA 与局域 CC；再把局域关联与密度嵌入、DMET、DMFT 对比，指出嵌入通常加入全局–局域自洽循环，其非线性对相变等集体行为尤其重要。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>概念上的主干结果是：周期体系的总库仑能须在明确边界约定下定义，Ewald 势并非普通 \(1/r\) 势——它周期、非球对称且取平均为零；改变势的常数零点不改变热力学极限能量，却会改变有限体系的轨道能、Fock 矩阵及微扰划分。</li><li>空间与计算成本方面：均匀 \(k\) 点网格严格等价于强制晶格平移对称性的超胞计算，晶体动量守恒使四中心 ERI 节省一个 \(N_k\) 因子；DF 将三中心存储降至 \(O(N_k^2N_{\mathrm{AO}}^2N_{\mathrm{aux}})\)，并把 HF 库仑矩阵构造降至 \(O(N_kN_{\mathrm{AO}}^3)\)，但交换矩阵通常仍为 \(O(N_k^2N_{\mathrm{AO}}^4)\)。</li><li>关联方法的成本层次：AO-MP2 的关联能求和为 \(O(N_k^3N_{\mathrm{occ}}^2N_{\mathrm{vir}}^2)\)，但 AO→晶体轨道积分变换常以 \(O(N_k^3N_{\mathrm{occ}}N_{\mathrm{AO}}^4)\) 主导；CCSD 粒子–粒子阶梯项为 \(O(N_k^4N_{\mathrm{occ}}^2N_{\mathrm{vir}}^4)\)，DF 通常只显著降低前因子而非晶胞标度。</li><li>有限尺寸误差的要点：不加修正的交换能与 MP2 关联能可以 \(O(N_k^{-1/3})\) 慢收敛，探针电荷 Ewald 或平移 Ewald 势在电中性条件下不改变总能，却使占据轨道能下移、带隙增大，并把交换能和 MP2 关联能的收敛改善到 \(O(N_k^{-1})\)；CCSD 等非微扰方法则因对角项抵消而对势平移不敏感。</li><li>应用边界：现有高精度周期波函数计算多用于弱关联绝缘体、半导体和表面，可充当廉价近似的基准；金属仍受 HF 起点差、需大量 \(k\) 点、轨道难局域、分数占据与低阶微扰红外发散等限制，机器学习势是扩展到大尺度模拟的互补方向，而非对波函数方法的取代。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>Ewald 求和</td><td>Ewald summation</td><td>把周期库仑势拆成 \(\operatorname{erfc}(\eta r)/r\) 的实空间短程项与 \(\operatorname{erf}(\eta r)/r\) 的倒空间长程项，并配合均匀中和背景和自能修正来计算周期静电能；\(\eta\) 可调节两面计算成本。</td></tr><tr><td>Ewald 势</td><td>Ewald potential</td><td>单位点电荷连同其周期镜像与均匀中和密度产生的周期势；形式非球对称、晶胞平均值为零，倒空间分量为 \(v_{\mathrm E}(\mathbf G)=4\pi/G^2\)（\(\mathbf G\neq0\)）且 \(v_{\mathrm E}(\mathbf0)=0\)。</td></tr><tr><td>Madelung 常数</td><td>Madelung constant</td><td>定义为 \(v_{\mathrm M}=\lim_{r\to0}[v_{\mathrm E}(\mathbf r)-1/r]\) 的晶格形状量；立方晶格给出负数 \(-2.837297479/a\)。它出现在周期单电子项、自能和有限尺寸修正中，选择势零点时会随超胞而变。</td></tr><tr><td>平面波基组</td><td>Plane-wave basis</td><td>\(\phi_{\mathbf G}(\mathbf r)=\Omega^{-1/2}e^{i\mathbf G\cdot\mathbf r}\)；正交归一，重叠为单位阵、动能对角，积分可压缩为一维动量转移。常以动能截断 \(G^2/2&lt;E_{\mathrm{cut}}\) 控制精度，芯轨道通常配赝势。</td></tr><tr><td>周期原子轨道</td><td>Periodic atomic orbitals</td><td>把非周期原子中心轨道按 \(\phi_\mu(\mathbf r)=\sum_{\mathbf T}\tilde\phi_\mu(\mathbf r-\mathbf T)\) 周期求和得到的基组；带 \(k\) 点时乘 Bloch 相位。基组更紧凑，但非正交，需注意线性相关、弥散函数和固体基组收敛。</td></tr><tr><td>晶体动量</td><td>Crystal momentum</td><td>晶格平移算符的本征值参数 \(\mathbf k\)，定义模倒格矢，取自第一布里渊区；完整晶格哈密顿量只守恒总 \(\mathbf k\)，而动能和裸库仑作用等连续平移不变项守恒的是平面波动量 \(\mathbf G\)。</td></tr><tr><td>密度拟合</td><td>Density fitting</td><td>用辅助基组 \(\chi_{P\mathbf k}\) 展开轨道对的乘积，把四中心 ERI 因子化为 \(L_{...}L_{...}\) 的酉/库仑度规近似；三中心存储随 \(N_k^2N_{\mathrm{AO}}^2N_{\mathrm{aux}}\) 标度，可显著降低四中心积分的存储与库仑项成本。</td></tr><tr><td>探针电荷 Ewald</td><td>Probe-charge Ewald method</td><td>处理周期精确交换中 \(\mathbf G=0\) 可积奇性的方法：用可解析积分的高斯函数加减抵消 \(1/q^2\) 发散；点电荷极限下等价于 Madelung 势平移，使占据轨道能位移 \(C_f\)、带隙增大，并改善交换能与 MP2 关联能的有限尺寸收敛。</td></tr><tr><td>Wannier 轨道</td><td>Wannier orbitals</td><td>对 Bloch 轨道做 \(\mathbf k\) 依赖的幺正变换得到的局域轨道；仍按超胞平移相互关联，但不再是单晶胞平移算符本征函数。用于局域关联分片、键与轨道分析，以及粗网格 Fock 矩阵的 Wannier 插值。</td></tr><tr><td>量子嵌入</td><td>Quantum embedding</td><td>把强关联局域碎片用高阶关联求解器处理，并与全局一电子描述自洽耦合的理论族，包括密度嵌入、密度矩阵嵌入理论和动力学平均场理论；自洽带来的非线性使其适合研究相变等扩展体系集体现象。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>若两个周期 HF 代码采用不同的势零点约定（未修正 Ewald 与平移 \(-v_{\mathrm M}\) 的 Ewald），为什么在热力学极限下给出相同总能量，却在有限 \(k\) 点下给出不同的轨道能、带隙和 MP2 关联能？若要复现文献数值，你会在输入、输出和比较准则中明确记录哪些约定？</li><li>均匀 \(k\) 点网格对应对称性适配超胞基组，而非均匀网格也可被解释为布里渊区求积。对绝缘体与金属，积分误差分别可能呈指数或幂律收敛；应如何设计 \(k\) 点收敛测试，区分基组误差、有限尺寸误差和有限阶微扰的红外问题，并判断外推是否已进入渐近区？</li><li>局域关联通常靠增大碎片逼近给定理论层次的精确值，量子嵌入还要迭代全局单粒子描述与局域求解器。对中等带隙半导体和关联金属各选一个例子，你会如何权衡碎片尺寸、\(k\) 点密度与局域 DF/ISDF 误差，并设置对照来判断自洽或机器学习势是否真正带来超出经典平均场的预测？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This pedagogical arXiv preprint reviews wavefunction-based periodic quantum chemistry for readers moving from molecules to solids. It builds the periodic Coulomb Hamiltonian through Ewald summation, explaining conditional convergence, surface terms, and the Madelung constant. It then introduces plane-wave and periodic atomic-orbital bases, Hamiltonian integrals, crystal-momentum conservation, k-point sampling as symmetry adaptation of supercells, and density fitting or ISDF compression. Example equations for Hartree-Fock, MP2, and CCSD show how Coulomb, exchange, integral-transformation, and particle-particle ladder costs scale. The authors analyze finite-size errors, showing how probe-charge Ewald or shifted potentials improve exchange and MP2 convergence while leaving total energies and nonperturbative coupled-cluster results unchanged. Local correlation, Wannier orbitals, quantum embedding, and machine-learning potentials frame future routes toward correlated condensed phases. The article is selective and pedagogical rather than a systematic review; it is not peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p19.json" data-img="../assets/papers/issue10/p19/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p19-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p19-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 22 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p19-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p18.html">← 上一篇：DeepH-RI：紧致表示学习 KS 势</a><a class="btn ghost" href="issue10-p20.html">下一篇：PINN 教程：无监督求解量子本征谱 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

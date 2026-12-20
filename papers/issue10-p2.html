@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 2 · 阶段结构模型：卵泡竞争减弱与 PMOS · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 2</div>
+<section class="paper-hero">
+  <div class="kicker">论文 2 · 生命科学 · 内分泌与代谢建模</div>
+  <h1>阶段结构模型：卵泡竞争减弱与 PMOS</h1>
+  <p class="en">A Stage-Structured Model for Studying the Polyendocrine Metabolic Ovarian Syndrome</p>
+  <div class="badges"><span class="badge area">生命科学与医学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">生命科学 · 内分泌与代谢建模</span> <span class="badge arxiv">arXiv 分区：q-bio.QM · physics.bio-ph · q-bio.CB · q-bio.PE · q-bio.TO</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Edilbert Christhuraj, Claudio Iuliano, Alexander Lange<br>arXiv preprint arXiv:2612.26651 (2026)<br>arXiv:2612.26651 ｜ 主分区 q-bio.QM ｜ 交叉 physics.bio-ph、q-bio.CB、q-bio.PE、q-bio.TO</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.26651" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.26651" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本要回答的是：为什么同一套卵泡竞争规则，有时能选出恰好一个优势卵泡，有时却让多个卵泡停在中间大小？作者的答案是给每个卵泡增加一个<strong>连续生理阶段</strong>变量，让成熟度通过生长响应、自影响和阶段依赖竞争反馈到大小动力学。这样，同一 ODE 系统就能同时产生单排卵、多排卵与 PMOS 样堆积。</p>
+<p><strong>值得读的是它的证据层次。</strong> 牛卵泡波和雌二醇拟合、\(3\xi/4\) 的最大堆积尺寸、以及 PDE 层面的细胞去同步都是可检验的预测；但作者反复说明证据是初步的：堆积与排卵的共存只在小 \(N\) 证明或数值支持，参数 \(\eta_0\) 的生理意义仍属假说，完整周期耦合也只通过大小进行。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>用生理结构种群模型把卵泡大小与成熟度耦合为二维 ODE；相对自影响而言降低卵泡间竞争（增大 \(\eta_0\)）会使系统从排卵转为多个卵泡停在中间大小的 PMOS 样堆积，并预测堆积卵泡最大尺寸为 \(3\xi/4\)。</p>
+<p><strong>【English】</strong>Coupling follicular size with a continuous physiological stage in a physiologically structured population model yields a two-variable ODE system in which weakened inter-follicular competition, relative to self-impact, produces PMOS-like follicular stockpiling and the bound \(3\xi/4\) on the maximal size of stockpiled follicles.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>卵泡发生经历原始、初级、前腔、有腔、优势和排卵等阶段；在每个周期中，只有少数卵泡最终排卵，其余发生闭锁。卵泡大小、激素敏感性与竞争能力随发育阶段共同变化。</li><li>多内分泌代谢性卵巢综合征（PMOS，旧称 PCOS）以多个生长卵泡不能选出一个优势卵泡、中小型有腔卵泡堆积及雄激素升高为特征；其动力学机制长期未明。</li><li>区室 ODE 模型能刻画激素反馈但不解析单个卵泡；基于个体的竞争模型能描述卵泡大小与竞争，却多把阶段隐去，且受“大小轨迹不能交叉”的限制。</li><li>生理结构种群模型（PSPM，如 SISYPHE）以成熟度分布描述细胞异质性，并经矩闭合约化为 ODE；但此前尚未对 PMOS 给出清晰的动力学解释。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>从 PSPM 出发：密度 \(\phi_i(t,m)\) 描述第 \(i\) 个卵泡在成熟度 \(m\in[0,1]\) 上的分布，定义大小 \(x_i=\int_0^1\phi_i\,dm\)、总成熟度 \(s_i=\int_0^1m\phi_i\,dm\) 和平均成熟度 \(\bar{s}_i=s_i/x_i\)，由矩闭合得到 \((x_i,s_i)\) 的 ODE。</li><li>六条建设性原则包括：大小有界于 \(\xi\)、细胞独立、平均成熟度在 \([0,1]\)、比率函数无极点、竞争项阶段依赖，以及允许中间平衡的堆积解 \(P_i(x,s)=0\)。</li><li>具体模型：\(\lambda(x_i)=\xi(1-x_i/\xi)^{\nu}\)、阶段依赖生长因子 \(\gamma(s_i)=-\delta+\gamma_0s_i/(s_{\text{thr}}+s_i)\)、易损区竞争因子 \(\kappa(x_i)=\kappa_0(1-x_i/\xi)x_i/\xi\)、竞争 \(\Sigma_i=\xi^{-2}\sum_{j\ne i}x_js_j\) 与自影响 \(x_i\eta(s_i)=\eta_0\xi^{-2}x_is_i\) 共同决定大小与阶段方程 (21)。</li><li>激素映射为 \(\text{Foll}_2=\phi\sum_j x_js_j(1-\bar{s}_j)\)、\(\dot E_2=c_{\text{Foll}}\text{Foll}_2-c_{E_2}E_2\)、\(c_{\text{Foll}}=\sigma/\eta_0^{3/2}\)；数值上用有限体积法解 PDE，并把约化模型嵌入 GynCycle 做周期模拟。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>三卵泡模拟中保持 \(\eta_0\kappa_0=12\)：\(\eta_0=4,5,6\) 分别给出单排卵（1 个优势卵泡）与 2、3 个卵泡堆积的 PMOS 样状态；PMOS 下未转化雄激素升高、雌二醇降低并趋于常数。</li><li>Cow 419 的两个连续无排卵波可用同一套参数拟合（第一波 RMSD=0.528、R=0.988；第二波 RMSD=0.934、R=0.974），且第二波出现大小轨迹交叉；第三排卵波不能同参数拟合。</li><li>单卵泡分析给出稳定堆积卵泡的最大尺寸 \(x_{\text{stock,max}}^{\text{th}}=3\xi/4\)；取 \(\xi=19\pm2\) mm 得 \(14.25\pm1.5\) mm，与 Jarrett et al. (2020) 观察的约 14 mm 接近（但来自同一研究，非独立验证）。</li><li>PDE 层面，非零 \(\beta\) 使堆积卵泡的成熟度分布指数去同步，而优势/闭锁卵泡保持有界分布；嵌入 GynCycle 后约化模型保留排卵周期，并在 PMOS 样参数下产生卵泡堆积、低孕酮、平坦的 LH/FSH 与偶发排卵。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>生理结构种群模型（PSPM）</td><td>Physiologically structured population model</td><td>以成熟度等生理变量刻画个体内部结构的种群模型；本文用密度 \(\phi_i(t,m)\) 描述每个卵泡，并经矩闭合得到大小与成熟度的 ODE。</td></tr><tr><td>阶段结构</td><td>Stage structure</td><td>以连续成熟度 \(m\in[0,1]\) 表示的发育状态，与可超声测量的卵泡大小区分；本文用总成熟度 \(s_i\) 及其平均 \(\bar{s}_i=s_i/x_i\) 表示。</td></tr><tr><td>矩闭合与 PDE-to-ODE 约化</td><td>Moment closure / PDE-to-ODE reduction</td><td>利用零阶与一阶矩 \(x_i=\int_0^1\phi_i\,dm\)、\(s_i=\int_0^1m\phi_i\,dm\)，在假设 (h1)(h2) 下把成熟度分布的运输 PDE 约化为 \((x_i,s_i)\) 的 ODE。</td></tr><tr><td>卵泡堆积</td><td>Follicular stockpiling</td><td>无优势卵泡、多个卵泡停在 \(0&lt;x_i&lt;\xi\) 中间平衡的 PMOS 样状态；对应 \(v_i=u_i^2\)、\(\bar{s}_i&lt;1\)。</td></tr><tr><td>自我影响</td><td>Self-impact</td><td>参数 \(\eta_0\) 衡量卵泡受自身雄激素抑制相对于单个同大小同阶段竞争者的强度；\(\eta_0&gt;1\) 表示自影响主导。</td></tr><tr><td>易损区</td><td>Vulnerable zone</td><td>中等大小卵泡承受最强竞争的大小区间，由因子 \((1-x_i/\xi)x_i/\xi\) 刻画；小卵泡与接近 \(\xi\) 的排卵卵泡受竞争较弱。</td></tr><tr><td>阶段依赖竞争</td><td>Stage-dependent competition</td><td>竞争项 \(\Sigma_i(x,s)=\xi^{-2}\sum_{j\ne i}x_js_j\) 不仅依赖竞争者大小，也依赖其阶段 \(s_j\)；作者将其与雄激素介导的竞争联系起来。</td></tr><tr><td>有效雄激素</td><td>Effective androgens</td><td>\(\text{Foll}_2=\phi\sum_j x_js_j(1-\bar{s}_j)\)，表示与当前卵泡波相关、介导竞争的雄激素水平；它与 \(\eta_0\)、\(c_{\text{Foll}}=\sigma/\eta_0^{3/2}\) 共同影响雌二醇 \(E_2\)。</td></tr><tr><td>GynCycle 模型</td><td>GynCycle model</td><td>Fischer-Holzhausen 与 Röblitz (2022) 的月经周期激素模型；本文把约化模型 (42) 嵌入其中，通过加入 \(x_i(\xi-x_i)\) 因子测试健康与 PMOS 样周期。</td></tr><tr><td>特征方程与 \(\beta\)</td><td>Characteristic equation and \(\beta\)</td><td>沿卵泡成熟度特征线的方程 (19)(27)；\(\beta\) 不改变平均大小/阶段方程，却控制分布形状，并在堆积平衡附近产生指数率的细胞去同步。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>把“大小”与“生理阶段”同时作为宏观变量，相比只用大小的竞争模型多解释了什么？又会引入哪些新的不可观测参数或建模自由度？</li><li>作者认为 PMOS 来自“减弱的竞争”，而不是“过强的竞争”。请用重标度系统 (41a) 中 \(\eta_0\) 只通过 \(1/\eta_0\) 进入的方式评价这一主张，并说明它与“低 FSH 促进堆积”的关系。</li><li>如果要用临床超声数据检验 \(x_{\text{stock,max}}^{\text{th}}=3\xi/4\)，你会如何设计一个不依赖同一研究估计 \(\xi\) 的验证？还需哪些激素或组织学测量来检验 \(\beta\) 的去同步预测？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This preprint develops a physiologically structured population model of ovarian follicular development and reduces it to a two-variable ODE system for each follicle: size and total maturity. Stage-dependent growth, self-impact, and stage-dependent competition generate mono-ovulation, poly-ovulation, or PMOS-like follicular stockpiling from one model. Keeping the product of self-impact and competition fixed in three-follicle simulations yields one ovulatory follicle with weak self-impact and two or three stockpiled follicles with stronger self-impact, accompanied by elevated androgens and reduced estradiol. The model fits two consecutive bovine follicular waves with shared parameters and predicts a maximal stockpiled-follicle size of three quarters of the ovulatory size, about 14.25 mm when ovulatory size is 19 mm, close to published ultrasound observations. A PDE analysis links a distribution parameter to cellular desynchronization in stockpiled follicles. The authors emphasize that evidence is preliminary, parameter interpretations remain hypotheses, and the work is an arXiv preprint not yet peer-reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p2.json" data-img="../assets/papers/issue10/p2/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p2-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p2-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 45 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p2-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p1.html">← 上一篇：跨被试颅内记录，为 fMRI 读声提供几何先</a><a class="btn ghost" href="issue10-p3.html">下一篇：生长细胞中的基因表达：生物物理入门 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

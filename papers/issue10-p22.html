@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 22 · WISH-Net：个体化网络与结局的层次模型 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 22</div>
+<section class="paper-hero">
+  <div class="kicker">论文 22 · 统计学 · 生物统计与网络分析</div>
+  <h1>WISH-Net：个体化网络与结局的层次模型</h1>
+  <p class="en">WISH-Net: A Hierarchical Latent Variable Model for Individual-Specific Network Associations with Outcomes</p>
+  <div class="badges"><span class="badge area">统计学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">统计学 · 生物统计与网络分析</span> <span class="badge arxiv">arXiv 分区：stat.ME</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Yueming Liu, Nathan P. Gill, Raji Balasubramanian, Denise M. Scholtens<br>arXiv preprint arXiv:2612.23775 (2026)<br>arXiv:2612.23775 ｜ 主分区 stat.ME ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.23775" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.23775" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本关心的不是「某个代谢物是否与结局相关」，而是<strong>条件依赖结构本身能否随人变化，并携带结局信息</strong>。WISH-Net 把每个受试者的潜精度矩阵写成以群体基线为中心、由协变量驱动的 Wishart 分布，再把由此导出的个体偏相关与原始特征一起放入结局回归。它因此同时回答两个问题：网络为什么会异质，以及异质网络与结局有什么关联。</p>
+<p><strong>方法上值得读的是三层耦合。</strong>协变量只进入网络先验的中心，不直接进入结局回归；估计用蒙特卡洛 EM，把 HMC 后验抽样、闭式回归更新与块坐标优化串起来；不确定性则用 Louis 方法处理未观测的潜精度矩阵。应用部分提供了「网络得分」与常规模型的增量对照，但增量较小、研究为观察性，且模拟只覆盖低维设定——这些边界与贡献同样重要。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>WISH-Net 用协变量依赖的 Wishart 潜精度矩阵刻画个体特异性条件依赖，把导出的偏相关与原始特征一起纳入连续结局回归，并用蒙特卡洛 EM 与 Louis 方法完成估计和推断。HAPO 应用中，网络得分与新生儿结局的相关高于单用代谢物主效应得分，提示个体网络特征可能补足边际代谢物效应。</p>
+<p><strong>【English】</strong>WISH-Net is a hierarchical latent-variable model in which each subject&#x27;s precision matrix follows a covariate-dependent Wishart distribution centered on a population-level component; the resulting subject-specific partial correlations enter a continuous-outcome regression alongside the original features, with Monte Carlo EM estimation and Louis-method inference. In the HAPO metabolomics application, network scores correlate more strongly with newborn outcomes than metabolite main-effect scores alone.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>高斯图模型用精度矩阵 \(\Theta\) 的非对角元素表示给定其余变量后的条件依赖；这类关系可能随受试者协变量变化，而且网络变异本身可能与连续结局相关。</li><li>graphical lasso 等群体图方法共享单一网络；联合 graphical lasso 等多图方法只在预定义组别层面允许差异，不能解释连续协变量驱动的个体异质性。</li><li>LIONESS 通过留一样本反复估计汇总网络来间接构造样本网络，不是受试者层面基于似然的生成模型，也不显式把协变量作为网络驱动因子。</li><li>协变量依赖图模型已允许精度矩阵随协变量变化，但多聚焦边恢复或网络刻画；本文目标是把个体条件依赖特征直接与下游连续结局联系起来。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>概率模型：个体潜精度矩阵 \(\Theta_i\) 服从均值 \(\Theta+\operatorname{vech}^{-1}(WZ_i)\)、以 \(b\) 控制尺度的协变量依赖 Wishart 分布；\(\Theta\) 是群体基线，\(W\) 使协变量 \(Z_i\) 线性扰动网络中心，要求 \(b&gt;r-1\) 且扰动足够小以保正定。</li><li>特征与结局层：给定 \(\Theta_i\)，\(\mathbf{X}_i\sim\mathcal{N}(\mathbf{0},\Theta_i^{-1})\)；从 \(\Theta_i\) 计算单位对角的偏相关矩阵并取严格下三角向量 \(\boldsymbol{\rho}_i\)，结局回归均值为 \(\beta_0+\boldsymbol{\beta}^\top\mathbf{X}_i+\boldsymbol{\alpha}^\top\boldsymbol{\rho}_i\)，其中 \(\boldsymbol{\alpha}\) 是网络—结局关联系数。</li><li>估计：用蒙特卡洛 EM 处理无法解析积分的潜精度矩阵；E 步以 HMC 后验样本近似 \(Q\) 函数，M 步对回归系数与残差方差闭式更新，对 \(\Theta,W\) 作块坐标 mini-batch Adam 优化，并条件更新 \(b\)。</li><li>正定与抽样：对 \(\Theta_i=LL^\top\) 的 Cholesky 因子作 softplus 重参数化，将约束问题转为无约束 HMC 抽样，并在变换后验中保留雅可比项；HMC 梯度解析推导，E 步是主要计算瓶颈。</li><li>推断：用 Louis 恒等式把观测信息写成完全数据 Hessian 的后验期望之负与得分后验方差之和，以蒙特卡洛样本近似；有限样本下先对角缩放并作特征值正则化，再构造 Wald 置信区间。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>计算扩展性：图2报告 \(\mathbf{W}\) 与 \(\mathbf{\Theta}\) 的 Adam 单轮耗时及 HMC 分钟级耗时随网络维数 \(r\) 和样本量 \(n\) 增长；HMC 基准为每受试者 500 次预热后保留 1000 个样本，使用 10 个并行进程。</li><li>模拟：\(n=3000\) 与 \(5000\)，每种 200 次重复，\(r=5\)、一个标准正态协变量、\(b=500\)；样本量增大时偏差与 RMSE 下降，Louis 95% 置信区间的经验覆盖率有所改善并介于 86%–98%，并非每个设定都精确达到 95%。</li><li>HAPO：1580 对母婴、五种空腹代谢物；出生体重下主效应、网络、完整 WISH-Net 与协变量校正常规模型的拟合得分相关分别为 \(0.052\)、\(0.293\)、\(0.319\)、\(0.310\)；对数 SSF 为 \(0.108\)、\(0.338\)、\(0.363\)、\(0.353\)。</li><li>增量与边界：网络得分相关明显高于单用代谢物主效应，但完整 WISH-Net 相对协变量校正模型只略高（\(0.319\) 对 \(0.310\)；\(0.363\) 对 \(0.353\)）；网络得分不使用观测结局构造，避免结局信息泄漏。</li><li>局限：模拟仅限低维 \(r=5\) 且 \(\mathbf{W}\) 较小；当前计算成本高，更适合低维网络；结局只覆盖连续变量，HAPO 为观察性研究且数据受访问限制；稀疏性、系数正则化、二分类结局及网络社区均为未来方向。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>WISH-Net</td><td>Wishart Inference for Subject-specific Heterogeneous Networks</td><td>本文提出的层次潜变量框架：以协变量依赖的 Wishart 先验建模个体潜精度矩阵，再将个体偏相关纳入结局回归。</td></tr><tr><td>精度矩阵</td><td>Precision matrix</td><td>协方差矩阵的逆，记为 \(\Theta_i\)；其非对角元刻画给定其余变量后的条件依赖，是高斯图模型的核心对象。</td></tr><tr><td>偏相关矩阵</td><td>Partial correlation matrix</td><td>由精度矩阵标准化得到、对角元为 1 的矩阵，非对角元为 \(\mathbf{P}(\Theta_i)_{kl}=-(\Theta_i)_{kl}/\sqrt{(\Theta_i)_{kk}(\Theta_i)_{ll}}\)；其严格下三角向量 \(\boldsymbol{\rho}_i\) 用作个体网络特征。</td></tr><tr><td>条件依赖</td><td>Conditional dependence</td><td>给定其余变量后两变量之间仍存在的关联。与边际相关不同，它由图模型精度矩阵的非对角元素编码。</td></tr><tr><td>Wishart 分布</td><td>Wishart distribution</td><td>对称正定随机矩阵的分布，可视为多元高斯协方差矩阵的贝叶斯共轭先验；文中用均值 \(\Theta+\operatorname{vech}^{-1}(WZ_i)\)、尺度按 \(b^{-1}\) 缩放的形式生成个体精度矩阵。</td></tr><tr><td>蒙特卡洛 EM</td><td>Monte Carlo EM</td><td>当 E 步期望无法闭式求解时，用后验抽样近似完全数据对数似然的期望、再做 M 步最大化的估计框架；WISH-Net 用它联合更新回归与网络参数。</td></tr><tr><td>HMC</td><td>Hamiltonian Monte Carlo</td><td>哈密顿蒙特卡洛：在无约束 Cholesky 参数空间用解析梯度作蛙跳积分和 Metropolis 接受，以抽样潜精度矩阵的条件后验。</td></tr><tr><td>Louis 方法</td><td>Louis&#x27; method</td><td>通过完全数据得分与 Hessian 把观测信息分解为期望 Hessian 之负与得分后验方差之和；本文用它和蒙特卡洛后验样本构造 Wald 置信区间。</td></tr><tr><td>半向量化算子</td><td>Half-vectorization (vech, vecl)</td><td>\(\operatorname{vech}\) 将对称矩阵的下三角含对角元素堆成向量，适用于正定矩阵参数化；\(\operatorname{vecl}\) 只取严格下三角元素，用于压缩表示偏相关。</td></tr><tr><td>HAPO 研究</td><td>Hyperglycemia and Adverse Pregnancy Outcome study</td><td>一项多国观察性母婴研究；WISH-Net 分析其中 1,580 对母婴的母亲空腹代谢物网络，结局为出生体重与皮褶厚度之和，协变量为母亲 BMI 与空腹血糖。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>WISH-Net 让协变量只驱动精度矩阵先验的中心，而结局回归中没有额外放入 \(Z_i\)。若研究者同时关心协变量对结局的直接效应与潜在混杂，你会如何改写结局模型，并区分哪些量仍可解释为网络—结局关联？</li><li>模拟中 \(r=5\)、\(b=500\) 且 \(\mathbf{W}\) 幅度较小。若把网络维数提高到数十维或让个体扰动更强，HMC 后验、块坐标优化和 Louis 正则化分别可能遇到什么困难？你会优先加入稀疏性、正则化还是近似推断？</li><li>HAPO 的完整 WISH-Net 得分相关只比协变量校正常规模型高约 \(0.009\)（出生体重）和 \(0.010\)（对数 SSF）。这样的增量对于「网络特征有临床价值」能支持到什么程度？请设计一个验证性的比较分析。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>WISH-Net is a preprint hierarchical latent-variable model that links individual-specific conditional dependence to a continuous outcome. Each subject&#x27;s latent precision matrix follows a covariate-dependent Wishart distribution centered on a population-level component, so maternal characteristics such as BMI and fasting glucose can explain systematic network heterogeneity. Partial correlations derived from each precision matrix enter an outcome regression alongside the original features. Estimation uses a Monte Carlo EM algorithm combining Hamiltonian Monte Carlo posterior sampling with closed-form regression updates and numerical network optimization; Louis&#x27; method provides confidence intervals. In low-dimensional simulations, bias and root mean squared error decrease with sample size and empirical coverage ranges from 86% to 98%. In the HAPO metabolomics application, network scores correlate more strongly with newborn birthweight and adiposity than metabolite main-effect scores, although the increment over a covariate-adjusted conventional model is modest. The paper is an arXiv preprint and has not been peer reviewed; evidence is observational and limited to low-dimensional settings.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p22.json" data-img="../assets/papers/issue10/p22/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p22-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p22-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 32 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p22-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p21.html">← 上一篇：极值分位数处理效应：一般尾部下的统一估计</a><a class="btn ghost" href="issue10-p23.html">下一篇：归纳保形预测：带 Python 示例的入门教 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

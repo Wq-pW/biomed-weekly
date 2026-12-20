@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 8 · ResNet：用残差学习训练极深网络 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 8</div>
+<section class="paper-hero">
+  <div class="kicker">论文 8 · 计算机科学 · 计算机视觉</div>
+  <h1>ResNet：用残差学习训练极深网络</h1>
+  <p class="en">Deep Residual Learning for Image Recognition</p>
+  <div class="badges"><span class="badge area">计算机科学</span> <span class="badge gold">适合新手 · 2015</span> <span class="badge">计算机科学 · 计算机视觉</span> <span class="badge arxiv">arXiv 分区：cs.CV</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun<br>arXiv preprint arXiv:1512.03385 (2015)<br>arXiv:1512.03385 ｜ 主分区 cs.CV ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/1512.03385" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇 2015 年的 arXiv 预印本（未经同行评审）处理的并非“网络不够大”，而是一个更尖锐的优化悖论：更深的普通网络训练误差反而更高。作者把目标映射改写为 \(F(x)+x\)，让恒等捷径只传递输入、让非线性层学习残差，在没有增加参数和计算量的前提下，使 152 层网络比 VGG 更深却更省算力，并把 ImageNet 集成 top-5 误差降到 3.57%。</p>
+<p>它适合作为计算机视觉入门必读，因为问题、对照和证据链非常清楚：从 34 层普通网络与残差网络的对照，到 A/B/C 捷径消融、瓶颈块、CIFAR-10 的 110/1202 层分析，再到 Faster R-CNN 检测迁移。尤其要看作者如何区分优化困难与过拟合，以及很深模型仍可能泛化变差的边界。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>ResNet 以 \(F(x)+x\) 的残差块和无参数恒等捷径缓解深层网络的退化问题，使 ImageNet 上 152 层网络更易优化；其单模型验证 top-5 达 4.49%，集成测试 top-5 达 3.57%。</p>
+<p><strong>【English】</strong>ResNet reformulates layers to learn residual functions \(F(x)=H(x)-x\) with parameter-free identity shortcuts, easing optimization of very deep networks; a 152-layer model reaches 4.49% top-5 validation error and an ensemble achieves 3.57% on the ImageNet test set.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>在 ResNet 之前，VGG 与 GoogLeNet 等工作已把 ImageNet 分类推向 16–30 层；深度被视为关键，但网络能否从更多堆叠层中获益仍受优化限制。</li><li>梯度消失/爆炸曾阻碍收敛，归一化初始化和 BN 等使数十层网络得以开始训练；然而收敛一旦可行，“退化”就显现出来：深度增加时训练误差先饱和后升高，且并非过拟合。</li><li>用恒等映射构造更深模型本应不劣于较浅模型，因此退化指向求解器难以找到已有好解；作者用 BN 下信号方差和梯度范数证据，将嫌疑指向极慢收敛而非梯度消失。</li><li>残差表示、多重网格与分层基预条件早已提示“学修正量”可能更易优化；Highway 网络用带参数的门控捷径，但当时未展示超过 100 层的精度收益。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>基本块：输入 \(x\) 经堆叠非线性层学得 \(F(x,\{W_{i}\})\)，输出 \(y=F(x,\{W_{i}\})+x\)；同维用恒等捷径，升维用零填充（选项 A）或 \(1\times1\) 投影 \(W_{s}\)（选项 B），式(2)为 \(y=F(x,\{W_{i}\})+W_{s}x\)。两层块为 \(F=W_{2}\sigma(W_{1}x)\)，ReLU 在相加之后。</li><li>ImageNet 骨干：普通基线受 VGG 启发，以 \(7\times7\) 卷积加池化开头，随后分阶段堆叠 \(3\times3\) 卷积，末端为全局平均池化与 1000 路全连接；ResNet 在对应位置插入捷径。50/101/152 层改用 \(1\times1\) 降维、\(3\times3\) 卷积、\(1\times1\) 升维的瓶颈块，FLOPs 分别为 38 亿、76 亿、113 亿。</li><li>训练：SGD 小批量 256、初始学习率 0.1、误差平台时除以 10、最多 \(60\times10^{4}\) 次迭代、权重衰减 0.0001、动量 0.9；BN 放在每个卷积后、激活前；使用随机裁剪、翻转和颜色增强，不用 dropout。比较研究用 10-crop 测试，最佳结果用全卷积多尺度测试。</li><li>CIFAR-10：采用 \(6n+2\) 层、三阶段分别配 16/32/64 个滤波器，全部用恒等捷径；110 层先用 0.01 学习率预热约 400 次迭代，待训练误差低于 80% 再升至 0.1；1202 层取 \(n=200\)。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>ImageNet 验证集上，34 层普通网络的 10-crop top-1 为 28.54%，反而不如 18 层的 27.94%；无额外参数的 ResNet-34 A 降至 25.03%，训练误差全程更低，直接证明退化被缓解。</li><li>50/101/152 层 ResNet 的 top-1 进一步降至 22.85%/21.75%/21.43%；152 层单模型 top-5 为 4.49%，优于此前集成。6 模型集成在 ImageNet 测试集取得 3.57% top-5，获 ILSVRC 2015 分类第一。</li><li>CIFAR-10 上 ResNet-110 为 6.43%（5 次最佳，均值 6.61%）；ResNet-1202 训练误差低于 0.1% 却只有 7.93% 测试误差，作者归因于过拟合。层响应标准差随 ResNet 变深而减小，支持残差函数更接近零。</li><li>检测迁移：相同 Faster R-CNN 实现下，ResNet-101 替换 VGG-16 使 COCO 验证集 mAP@[0.5, 0.95] 从 21.2% 升至 27.2%，绝对提高 6.0 个百分点、相对提高 28%；PASCAL VOC 2007/2012 基线 mAP 也从 73.2%/70.4% 升至 76.4%/73.8%。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>残差学习</td><td>Residual learning</td><td>不直接拟合目标映射 \(H(x)\)，而让堆叠层学习 \(F(x)=H(x)-x\)，再通过捷径把输入 \(x\) 加回，得到 \(F(x)+x\)；若恒等映射最优，只需把残差推向零。</td></tr><tr><td>退化问题</td><td>Degradation problem</td><td>网络加深时训练误差反而升高的现象；它发生在训练集而非仅测试集，因此不是过拟合。ResNet 的核心目标就是缓解它。</td></tr><tr><td>恒等捷径</td><td>Identity shortcut</td><td>无参数、无门控的跨层连接，直接把输入 \(x\) 加到残差分支输出 \(F(x)\)；恒等捷径始终传递原始信息，既不增加参数也不增加计算量。</td></tr><tr><td>投影捷径</td><td>Projection shortcut</td><td>当输入输出维度不同时，用 \(1\times1\) 卷积 \(W_{s}\) 对捷径做线性投影以匹配维度，即式(2)的 \(W_{s}x\)；相比零填充会增加参数。</td></tr><tr><td>普通网络</td><td>Plain network</td><td>只简单堆叠卷积层、不含残差捷径的对照网络；18/34 层版本与对应 ResNet 具有相同深度、宽度、参数量和计算量（选项 A）。</td></tr><tr><td>瓶颈块</td><td>Bottleneck block</td><td>ResNet-50/101/152 使用的三层基本块：\(1\times1\) 降维、\(3\times3\) 卷积、\(1\times1\) 升维，使 \(3\times3\) 层在低维瓶颈上运算以节省计算。</td></tr><tr><td>批量归一化</td><td>Batch normalization (BN)</td><td>在每个卷积之后、激活之前归一化中间响应，以稳定和加速训练。本文的普通网络也用 BN，因此退化不能简单归咎于前向信号消失。</td></tr><tr><td>残差函数</td><td>Residual function</td><td>待学习的 \(F(x,\{W_{i}\})\)，表示目标映射与输入之差 \(H(x)-x\)；层响应分析显示 ResNet 的残差函数响应总体小于普通网络激活。</td></tr><tr><td>层响应</td><td>Layer response</td><td>每个 \(3\times3\) 层在 BN 之后、ReLU/相加之前的输出；图7比较其标准差，发现 ResNet 响应更小且随深度增加而减弱。</td></tr><tr><td>Top-5 误差</td><td>Top-5 error rate</td><td>模型给出的概率最高的 5 个类别都不包含正确类别的测试样本比例；本文 ImageNet 分类主要报告 top-1 与 top-5 误差，越低越好。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>论文说更深的普通网络存在一个“按构造的解”，为什么 SGD 仍可能找不到它？请从解空间、优化难度与 BN 下梯度健康这一证据，解释作者为何把退化与梯度消失区分开。</li><li>如果移除所有恒等捷径、只保留投影捷径，会发生什么？请结合 ResNet-34 的 A/B/C 消融和 50 层以上的瓶颈块，比较精度、参数量与计算复杂度，并说明作者为何选 B。</li><li>1202 层网络训练误差低于 0.1%、测试误差却差于 110 层；这如何限定“更深更好”的结论？若要继续提升极深模型，你会从正则化、数据规模和架构宽度哪方面设计对照实验？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Deep Residual Learning for Image Recognition is a 2015 arXiv preprint (not peer reviewed) by Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun. It identifies a degradation problem: deeper plain networks can have higher training error, which is not explained by overfitting. ResNet instead learns residual functions with parameter-free identity shortcuts. A basic block outputs \(F(x)+x\), so an identity mapping is easy to approach by driving the residual branch toward zero. The authors build 34, 50, 101 and 152-layer models; a 152-layer network has lower complexity than VGG-19 and reaches 4.49% top-5 validation error as a single model. A six-model ensemble obtains 3.57% top-5 error on the ImageNet test set and won first place in ILSVRC 2015 classification. On CIFAR-10, a 1202-layer ResNet trains to below 0.1% training error but has worse test error than a 110-layer model, separating optimization from generalization. ResNet-101 also improves Faster R-CNN detection and localization, showing broad transfer of residual representations.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p8.json" data-img="../assets/papers/issue10/p8/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p8-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p8-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 12 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p8-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p7.html">← 上一篇：注意力就是你所需要的一切：Transform</a><a class="btn ghost" href="issue10-p9.html">下一篇：Jackson 条件的线性改进：有向图哈密顿 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

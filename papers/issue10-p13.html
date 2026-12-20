@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 13 · 用未探测光子的量子成像克服热噪声 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 13</div>
+<section class="paper-hero">
+  <div class="kicker">论文 13 · 物理学 · 量子光学/量子成像</div>
+  <h1>用未探测光子的量子成像克服热噪声</h1>
+  <p class="en">Overcoming Thermal Noise with Quantum Imaging with Undetected Photons</p>
+  <div class="badges"><span class="badge area">物理学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">物理学 · 量子光学/量子成像</span> <span class="badge arxiv">arXiv 分区：quant-ph</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Yijia Asteria Chen (1), Anne Bai (1), Xun Yu (1), Nathan Gemmell (1), Caiyi Liu (1), Jixuan Chen (1 and 2) et al.<br>arXiv preprint arXiv:2612.24931 (2026)<br>arXiv:2612.24931 ｜ 主分区 quant-ph ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.24931" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.24931" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇 2026-12-15 的 arXiv 预印本（arXiv:2612.24931v1，主分区 quant-ph，13 页，未经同行评审）把一个看似矛盾的任务摆到读者面前：对自身强烈发射红外热辐射的物体做红外波段成像，却不去探测那束红外光。作者让加热灯丝与烛焰只改变非线性干涉仪中可见信号光的干涉可见度，再用硅 CMOS 相机读出，避开窄带隙红外探测器的暗电流、冷却与饱和难题。</p>
+<p><strong>值得读的是对照的干净与结论的边界。</strong>灯丝电压升高时，InGaAs 相机的强度图被热背景淹没，而 QIUP 可见度图仍保留结构；SLD 注入又以约 3000 倍差距说明灯丝热发射不足以产生可测参量注入。但烛焰部分仍受顺序相位扫描和动态相位噪声限制，图像是定性的，不能把摘要里的“稳健”读成对湍流或快速运动完全免疫。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>QIUP 将加热灯丝和烛焰的红外信息经非线性干涉仪的诱导相干转入可见信号光的可见度，仅用硅 CMOS 相机成像；即使热背景令直接红外相机饱和，仍能保留物体结构。</p>
+<p><strong>【English】</strong>Quantum imaging with undetected photons transfers infrared information from a heated filament and a candle flame into the visible interference visibility of a nonlinear interferometer, enabling silicon-camera imaging that preserves object structure under thermal backgrounds which saturate conventional infrared cameras.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>红外成像在 2.5–12 微米分子指纹区具有化学特异性，但窄带隙红外探测器的暗电流、过剩噪声与热背景使性能常受背景限红外光电探测（BLIP）制约；强发射体还会让相机饱和。</li><li>鬼成像虽用桶探测器与关联重建间接成像，却仍需探测探针红外光子；计算鬼成像受照明与物体热发射的亮度比限制；CARS 与上转换成像需要高强脉冲，且会把热背景一并上转换。</li><li>QIUP 以无诱导发射的诱导相干为基础：泵浦在非线性晶体中产生信号–闲频光子对，物体置于闲频臂，只测信号光的干涉可见度；已有理论指出热红外背景对可见度的影响可在特定条件下很小。</li><li>本文进一步把 QIUP 用于自发光热源：以钨丝作可控热发射体，与 1550 nm LED 照明的 InGaAs 直接成像逐级对照，并以烛焰检验动态、强热发射、折射率涨落并存的场景。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>折叠干涉仪：532 nm 连续激光（晶体处束腰约 3 mm）泵浦 3 mm I 类 BBO 晶体，经 SPDC 产生 800 nm 信号光与 1550 nm 闲频光；闲频光走物臂，信号光与泵浦走参考臂，三束反射后再次通过晶体。</li><li>相位读取：滤波后仅用硅 CMOS 相机探测 800 nm 信号光；闲频臂两块 QWP 在往返中抵消偏振变化，旋转第二块 QWP 只引入受控相移；对每个像素沿相位扫描做 FFT 提取可见度，吸收体表现为可见度降低。</li><li>热源与基准：灯丝取自 50 W、12 V 钨泡，因不在真空中而把加压限制在约 1 V 防止氧化；另设与闲频光成 \(90^{\circ}\) 的 1550 nm LED + InGaAs 相机光路作经典对照，并以从物体位置注入的 1.5 微米 SLD 评估参量注入强度。</li><li>理论工具：式(1)给出平均探测光子数，式(2)用玻色–爱因斯坦分布描述每次通过的热光子数 \(n_{\text{th},j}\)，式(3)给出可见度与相对透射率误差，式(4)估算直接红外探测器收到的黑体辐射总功率。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>理论：\(n_{\text{th},2}=0.01\)（1550 nm 约 2000 K）时，透射率相对误差全范围低于 1%；\(n_{\text{th},2}=0.1\)（约 3900 K）时低透射率处接近 10%；\(n_{\text{th},2}\) 达 1 量级还需计算可见度方差。</li><li>灯丝对照：随电压升高，InGaAs 直接红外图像对比度迅速退化至灯丝不可分辨，饱和导致线剖面虚假的 \(T=1\) 与边缘亮斑；用衰减器补救时，保持信噪比所需的 LED 功率或曝光时间比在 1 V 时达 \(\gtrsim 100\)。</li><li>QIUP 表现：在所有测试条件下，硅相机得到的可见度图保留灯丝几何与空间范围，线剖面重建透射率基本恒定，且无需相应延长曝光；与式(3)预测一致，1550 nm 处热光子占据数仍极小。</li><li>SLD 基准：从物体位置注入 1.5 微米 SLD 时，灯丝引起的 SPDC 强度增加仅约为 SLD 的 1/3000，表明灯丝热发射太弱，无法产生可测量的参量注入效应。</li><li>烛焰：强热发射之外还有温度梯度与对流引起的时变折射率、以及烛芯运动；顺序相位扫描有限时间内物体不再静止，导致阴影状特征与残余条纹，但结构仍可辨识，提示需更快相位采集。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>未探测光子的量子成像</td><td>Quantum imaging with undetected photons (QIUP)</td><td>利用诱导相干把闲频光路上的物体红外信息编码到信号光干涉可见度中，只探测信号光而不探测红外闲频光的成像方法。</td></tr><tr><td>诱导相干</td><td>Induced coherence without induced emission</td><td>在无诱导发射条件下，两条不可区分光子路径的量子几率幅发生干涉；物体放在闲频臂改变互相干性，从而改变信号光条纹可见度。</td></tr><tr><td>自发参量下转换</td><td>Spontaneous parametric down-conversion (SPDC)</td><td>强泵浦光子在非线性晶体中自发分裂为信号光子与闲频光子，满足能量守恒 \(\omega_{p}=\omega_{s}+\omega_{i}\)；本文由 532 nm 泵浦产生 800 nm 与 1550 nm 光子对。</td></tr><tr><td>闲频光</td><td>Idler photon</td><td>本文中波长为 1550 nm 的红外光子，走含物体的物臂，最终不被探测；其透射率信息通过两条信号路径的干涉可见度读出。</td></tr><tr><td>可见度</td><td>Interference visibility</td><td>条纹最大与最小强度之差除以二者之和，\(V=(N_{v,\max}-N_{v,\min})/(N_{v,\max}+N_{v,\min})\)；本文对每个像素沿相位扫描做 FFT 得到，吸收体对应可见度降低。</td></tr><tr><td>热光子占据数</td><td>Thermal photon occupation number</td><td>每个辐射模式中的平均热光子数，服从玻色–爱因斯坦分布 \(n_{\text{th},j}(\omega)=[\exp(\hbar\omega/(k_{B}T_{j}))-1]^{-1}\)；\(n_{\text{th},2}\) 表示泵浦第二次通过时来自物体的热噪声。</td></tr><tr><td>背景限红外光电探测</td><td>Background-limited infrared photodetection (BLIP)</td><td>环境热辐射涨落主导噪声底、限制灵敏度的探测机制；直接红外探测器在强热背景下还会饱和，缩小可用动态范围。</td></tr><tr><td>折叠干涉仪</td><td>Folded interferometer</td><td>三束光两次通过同一非线性晶体的干涉几何：闲频光走物臂，信号光与泵浦走参考臂并反射返回，使两次通过的路径发生干涉。</td></tr><tr><td>四分之一波片</td><td>Quarter-wave plate (QWP)</td><td>闲频臂中用于调相的双波片组合：固定第一块把线偏振变圆偏振，第二块转回线偏振，返回时光路抵消偏振变化，旋转第二块只引入受控相移。</td></tr><tr><td>超辐射发光二极管</td><td>Superluminescent diode (SLD)</td><td>本文中从物体位置注入非线性干涉仪的 1.5 微米宽带光源，用作已知参量注入基准；灯丝热发射引起的 SPDC 强度增加仅约比它弱 3000 倍。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>文章标题说“未探测光子”，但实验仍要监测 800 nm 信号光。请从光子能量守恒、物体所在光路与硅相机记录量三方面，说明究竟什么没有被探测，以及物体红外透射率信息是如何“出现”在可见光信号中的。</li><li>式(3)把热光子数 \(n_{\text{th},2}\) 与透射率 \(T\) 耦合在同一可见度中。若观测者既不知道物体温度也不知道 \(n_{\text{th},2}\)，为什么低透射率处透射率误差最大？你会如何设计额外测量（例如参考样品、另一相位读出或已知温度标定）来打破这种简并？</li><li>烛焰实验用顺序 QWP 相位扫描加逐像素 FFT，作者承认薄薄火焰在扫描中发生变化会破坏“物体静止”假设。若改用倾斜条纹单帧干涉，时间分辨率与空间/相位信息之间有何取舍？要把 QIUP 真正用于燃烧诊断，还至少需要哪些定量对照？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Quantum imaging with undetected photons (QIUP) uses induced coherence in a nonlinear interferometer to image thermally emitting objects with a silicon camera while never detecting the infrared light. This preprint pumps a 3 mm type-I BBO crystal with a 532 nm continuous-wave laser, generating 800 nm signal and 1550 nm idler beams in a folded geometry. A heated tungsten filament or a candle flame sits in the idler arm, and its infrared information appears in the phase-dependent visibility of the visible signal. The authors derive how incident thermal photons affect visibility and compare QIUP directly with an InGaAs camera. As filament heating increases, direct infrared images saturate and lose contrast, whereas QIUP visibility maps retain the filament structure. An SLD injection test shows that the filament&#x27;s thermal emission is about 3000 times too weak to measurably seed the nonlinear process. Candle-flame imaging remains qualitative because dynamic phase fluctuations and sequential scanning produce residual artifacts.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p13.json" data-img="../assets/papers/issue10/p13/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p13-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p13-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 13 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p13-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p12.html">← 上一篇：奇异值分解：从椭圆到算法的几何重发现</a><a class="btn ghost" href="issue10-p14.html">下一篇：用约束规划实现深度最优量子比特路由 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

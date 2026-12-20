@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 28 · 高对比度成像：从星光中分离行星与星周盘 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 28</div>
+<section class="paper-hero">
+  <div class="kicker">论文 28 · 天文学 · 系外行星与星周盘成像</div>
+  <h1>高对比度成像：从星光中分离行星与星周盘</h1>
+  <p class="en">An Introduction to High Contrast Differential Imaging of Exoplanets and Disks</p>
+  <div class="badges"><span class="badge area">天文学</span> <span class="badge gold">适合新手 · 2023</span> <span class="badge">天文学 · 系外行星与星周盘成像</span> <span class="badge arxiv">arXiv 分区：astro-ph.IM · astro-ph.EP</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Katherine B Follette<br>arXiv preprint arXiv:2308.01354 (2023)<br>arXiv:2308.01354 ｜ 主分区 astro-ph.IM ｜ 交叉 astro-ph.EP</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2308.01354" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2308.01354" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇教程不讲某一台仪器或某一次发现，而是把高对比度成像（HCI）的整套逻辑串起来：为什么系外行星与星周盘会被宿主星光淹没、自适应光学与日冕仪能做什么、PDI/RDI/ADI/SDI 如何利用偏振、参考星、天球旋转和波长多样性分离星光，以及 KLIP/LOCI 等后处理算法如何把残余散斑与真实信号区分开。</p>
+<p><strong>它的价值在于给出可操作的判断标准。</strong>作者没有停留在术语介绍，而是专设第7节讨论对比度曲线、吞吐率、t 分布小样本修正与信噪比，再在第8节系统梳理背景红巨星、盘特征与算法参数造成的假阳性。对刚进入直接成像领域、需要读仪器手册与观测论文的读者，这是一份从物理直觉到数据审查的入门地图；需注意它是一篇 2023 年的 arXiv 预印本教程，未经同行评审，引用时应以文中标注的原始文献为准。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>高对比度成像以自适应光学、日冕仪和差分成像（偏振、参考星、天球旋转、光谱多样性）压制宿主星光，再用 KLIP、LOCI 等后处理分离行星与星周盘，并从对比度曲线、光谱与共性自行等维度核验信号。</p>
+<p><strong>【English】</strong>This tutorial explains how high-contrast imaging combines adaptive optics, coronagraphy, differential imaging (polarization, reference stars, sky rotation, and spectral diversity), and post-processing such as KLIP or LOCI to isolate faint exoplanets and circumstellar disks, quantify contrast limits, and reject false positives.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>行星与星周盘比宿主星暗许多：年轻巨行星在近红外对比度约 \(10^{-5}\)–\(10^{-6}\)，3–5 微米约 \(10^{-3}\)–\(10^{-4}\)，成熟木星在可见光反射光下约 \(10^{-9}\)。这决定了 HCI 必须同时追求高对比度与高角分辨率。</li><li>地球大气视宁度把点源摊成许多散斑；没有 AO 时，8 米望远镜在 50 pc、0.55 微米处的视宁度极限约 12.5 au，而衍射极限可达约 0.9 au（表1）。AO 以变形镜、波前传感器与日冕仪做硬件预抑制。</li><li>即使理想硬件也只能把星光压低 3–4 个数量级，距年轻类木行星所需仍差 2–3 个数量级；因此必须用差分成像（PDI、RDI、ADI、SDI）在数据中制造额外的“多样性”。</li><li>后处理本身不守恒流量，并会产生自减除、过减等偏差；紧邻恒星的“噪声”又是散斑主导、独立样本少，因此探测极限需用吞吐率修正与 t 统计来定义。假阳性来源包括背景红巨星、盘特征、准静态散斑与算法模型不匹配等。</li><li>HCI 的直接科学回报是行星与盘的位置、亮度、光谱、轨道与大气性质；它也是未来对类地行星成像与光谱观测的技术路线。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>硬件链：自适应光学（WFS 测波前、变形镜校正；SHWFS 用光瞳面微透镜阵列，金字塔 WFS 给出四幅光瞳像；增益影响闭环稳定性）、日冕仪（像平面掩膜或涡旋日冕仪，配合 Lyot 光阑等光瞳光学）、卫星斑与仪器通量预算。</li><li>观测策略：PDI 用 Wollaston 棱镜、旋转半波片与 Stokes I/Q/U（\(PI=\sqrt{Q^{2}+U^{2}}\)、\(\theta_{P}=0.5\arctan(U/Q)\)）；RDI 用同模式参考星构建 PSF 库；ADI 在仪器旋转器关闭时利用天球旋转；SDI 用 IFS 或双通道窄带滤光片，按 \(\lambda/D\) 重标度 PSF，并结合甲烷或 H\(\alpha\) 在带/离带。</li><li>后处理：高通/低通滤波与非锐化掩膜；KLIP 把参考图展成列向量并作 PCA，以若干 KL 模式重构每幅目标图的 PSF 后相减；LOCI 用参考图加权线性组合做最小二乘拟合，进一步有 TLOCI（光谱模板与自减阈值）、ALOCI（径向轮廓、相关性筛选）与 SNAP 等。</li><li>分析：对比度曲线以 \(5\sigma\) 噪声除以注入—回收测得的吞吐率给出，需注意噪声倍数、方位非对称、紧星 t 分布修正与掩膜行星信号；用假行星注入、前向建模、负行星校正测光与天体测量；用多历元共性自行、光谱、多波段/多仪器稳健性排除假阳性。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>表1的 8 米望远镜数值：在 0.55 微米、50 pc 距离处视宁度极限为 12.5 au、衍射极限为 0.9 au；在 150 pc 处分别为 37.5 au 与 2.6 au；1.65 与 3.5 微米的数值也列于表中，说明 AO 与波段选择的取舍。</li><li>对比度量级：年轻巨行星近红外约 \(10^{-5}\)–\(10^{-6}\)、3–5 微米约 \(10^{-3}\)–\(10^{-4}\)；成熟木星在 0.5 微米约 \(10^{-9}\)，地球约 \(10^{-10}\)。现代 ExAO 近红外 Strehl 比 80%–95%，可见光仅 10%–30%。</li><li>巡天现状：年轻近邻星中 5–13 \(M_{Jup}\)、10–100 au 的行星探测约 \(9^{+5}_{-4}\) 颗（Nielsen et al. 2019）；盘偏振探测率约 30%–100%（Esposito et al. 2020）。当前直接成像样本仍难触及类地行星。</li><li>方法效果与陷阱：PDI 可在不做 PSF 相减时分离盘偏振光，但受仪器偏振与多次散射影响；ADI 与 SDI 分别产生方位、径向自减除；KLIP 中更多模式拟合更好但更激进，盘通常用 \(&lt;10\) 个模式而点源用几十到几百个；对比度曲线需吞吐率修正与 t 统计才可信。</li><li>假阳性核验的黄金标准：多历元、多波长、多仪器观测显示候选与宿主共性自行，并有非恒星光谱；背景红巨星的颜色可与伴星相似，单凭颜色不够。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>高对比度成像</td><td>High-Contrast Imaging (HCI)</td><td>通过硬件与特殊的观测/后处理压制宿主星光，以对宿主附近非常暗弱的行星或星周盘直接成像和刻画的统称。</td></tr><tr><td>对比度</td><td>Contrast</td><td>源亮度与宿主星亮度之比 \(F_{\text{source}}/F_{\text{star}}\)；“高对比度”指比值小（源很暗）。年轻巨行星在近红外约 \(10^{-5}\)–\(10^{-6}\)，成熟木星在可见光约 \(10^{-9}\)。</td></tr><tr><td>点扩散函数</td><td>Point Spread Function (PSF)</td><td>点源经望远镜、仪器与波长组合后的成像强度分布；理想圆孔为艾里图样，实际 PSF 受中心遮挡、支撑、像差与散斑影响。</td></tr><tr><td>自适应光学</td><td>Adaptive Optics (AO)</td><td>用波前传感器实时测量大气波前像差，并以变形镜在 kHz 级校正的光学技术；性能常用斯特列尔比衡量。</td></tr><tr><td>斯特列尔比</td><td>Strehl Ratio (SR)</td><td>实测 PSF 峰值强度与理论衍射极限峰值之比；ExAO 在近红外约 80%–95%，在可见光约 10%–30%。</td></tr><tr><td>日冕仪</td><td>Coronagraph</td><td>在像平面用不透明掩膜或相位调制（如涡旋日冕仪）阻挡或改道中央星光的装置，与光瞳面光学（如 Lyot 光阑）配合压制衍射环。</td></tr><tr><td>偏振差分成像</td><td>Polarized Differential Imaging (PDI)</td><td>利用未偏振星光与尘埃散射的线偏振光差异，通过 Wollaston 棱镜与旋转波片获得 Stokes Q、U 并计算 \(PI=\sqrt{Q^{2}+U^{2}}\) 的成像方法。</td></tr><tr><td>角差分成像</td><td>Angular Differential Imaging (ADI)</td><td>在仪器旋转器关闭时采集序列，使仪器 PSF 在仪器系稳定而天球源随天空旋转，再用参考图的中值或加权组合建模并减去 PSF；会产生方位自减除。</td></tr><tr><td>KLIP</td><td>Karhunen–Loeve Image Processing</td><td>对参考图像库作主成分分析（PCA），以若干 KL 模式线性重构每幅目标图的 PSF 并相减的后处理；模式数越大越激进，越易自减除或过减。</td></tr><tr><td>吞吐率</td><td>Throughput</td><td>算法在给定间距对源的恢复亮度与注入亮度之比；对比度曲线须以 \(5\sigma\) 噪声除以吞吐率来修正，紧邻恒星吞吐率低，需用注入—回收测量。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>作者说硬件只能压制星光 3–4 个数量级，距年轻类木行星所需仍差 2–3 个数量级。请围绕 PDI、RDI、ADI、SDI 各举一种“多样性”，说明它如何提供额外对比度，以及会产生什么系统偏差。</li><li>对比度曲线中的“5\(\sigma\)”并不等于真实灵敏度：请从吞吐率、噪声倍数、方位不对称与近星 t 统计四方面，设计一份审稿清单来核对一篇 HCI 巡天论文的探测极限。</li><li>本文是面向新手的教程，且声明未覆盖最新进展。若你要把 KLIP 后的行星候选推进到确认阶段，应补充哪些观测与建模（考虑自减除、盘特征、背景红巨星、多历元共性自行与多仪器稳健性）？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This tutorial introduces high-contrast imaging (HCI) of exoplanets and circumstellar disks for newcomers. It explains why planets are extremely faint relative to their host stars, reviews adaptive optics, wavefront sensing, coronagraphy, and the stellar speckle anatomy of raw images, and compares differential imaging techniques: polarized differential imaging (PDI), reference differential imaging (RDI), angular differential imaging (ADI), and spectral differential imaging (SDI). The article then surveys post-processing algorithms such as KLIP and LOCI, including self-subtraction and the trade-off between aggressive PSF fitting and planet-signal loss. It also explains contrast curves, throughput correction, small-sample noise statistics, forward modeling, and false-positive vetting through common proper motion, spectra, multi-epoch and multi-instrument observations. This arXiv preprint has not undergone peer review; it is a pedagogical overview rather than a systematic review or an instrument manual.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p28.json" data-img="../assets/papers/issue10/p28/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p28-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p28-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 33 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p28-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p27.html">← 上一篇：宇宙学多重宇宙：从常数之谜到测量难题</a><a class="btn ghost" href="issue10-p29.html">下一篇：FastNet 2.0：用单一小波损失做全球 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

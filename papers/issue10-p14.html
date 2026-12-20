@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 14 · 用约束规划实现深度最优量子比特路由 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 14</div>
+<section class="paper-hero">
+  <div class="kicker">论文 14 · 物理学 · 量子比特路由</div>
+  <h1>用约束规划实现深度最优量子比特路由</h1>
+  <p class="en">Depth-optimal qubit routing with constraint programming</p>
+  <div class="badges"><span class="badge area">物理学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">物理学 · 量子比特路由</span> <span class="badge arxiv">arXiv 分区：quant-ph</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Marvin Richter, Mats Granath, Anton Frisk Kockum<br>arXiv preprint arXiv:2612.24816 (2026)<br>arXiv:2612.24816 ｜ 主分区 quant-ph ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.24816" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.24816" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇论文抓住了一个容易被“最优”二字掩盖的漏洞：Booth 的匹配松弛 CP 模型把三个以上量子比特的循环置换也记作一层并行 SWAP，可一层 SWAP 只能实现耦合图上的匹配。作者把“单层可实现”的条件改写成对合或边激活对称，并给出只检查反馈顶点集的等价变体，为长期由启发式 SABRE 主导的路由基准测试补上一把精确标尺。</p>
+<p><strong>值得读的是它把模型、证明与实验扣得很紧。</strong>从 4-循环反例、\(\pi_{l}^{2}=\mathrm{id}\) 的判据，到与独立 BIP 在 1495 个实例上的逐项核对，再到 SABRE 的 1.48 倍中位深度比，读者能看清一个精确表述如何被定义、强化、验证和限定适用范围（固定门层调度、有限视界、300 s 预算）。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>本文指出分层 CP 路由模型允许非匹配的循环交换层，并给出对合、边激活与反馈顶点集三种匹配一致的表述。强化后的模型与独立 BIP 在双方证优的活跃交换层最优值上完全一致；在 500 个方形实例上所选配置在 73% 的实例上快于 BIP（配对时间比中位数 0.83），而在 1227 个证优随机实例上 SABRE 的实际深度中位数为 CP 的 1.48 倍。最优性只对固定门层调度与选定交换层视界成立。</p>
+<p><strong>【English】</strong>The paper shows that a published layered constraint-programming model for depth-optimal qubit routing can count a cyclic movement of three or more qubits as one parallel SWAP layer; it introduces matching-consistent involution, edge-activation, and feedback-vertex-set formulations, validates them against an independent binary integer program, and reports that the chosen CP configuration is faster than the BIP on 73% of 500 square-circuit instances (median paired time ratio 0.83) while SABRE&#x27;s certified-instance median depth is 1.48 times that of CP.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>在连通性受限的量子处理器上，双量子比特门只能作用于耦合图的相邻物理量子比特；路由通过插入 SWAP 改变逻辑比特的位置，额外的交换层会增加深度、门错误与退相干。</li><li>启发式路由器（如 Qiskit 默认的 SABRE）可扩展到大型电路，却不提供实例相关的最优性证书；精确方法（整数规划、SAT/SMT、CP 等）规模有限，但可用于基准测试和作为模块化求解器的组件。</li><li>Booth 的分层 CP 表述固定门层调度，在门层之间插入候选交换层，并以每个活跃交换层计一单位深度最小化其数量。该表述只约束 All-Diff、Gates、Moves、Merge、Swaps，并未要求交换层是耦合图上的匹配。</li><li>在含环的耦合图上，一层内每个逻辑量子比特都停留或移到相邻点，可以整体编码一个长度 \(k\ge 3\) 的循环置换；但一层并行 SWAP 只能交换互不相交的量子比特对（一个匹配），循环需多步才能实现，因此报告的深度会低估实际深度。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>匹配一致性判据：转移 \(\pi_{l}\) 可由一层并行 SWAP 实现，当且仅当 \(\pi_{l}\) 是对合（每个移动有反向移动），即被移动的量子比特对构成耦合图的匹配。</li><li>对合表述：增加逆变量 \(y_{v,l}\) 与目的地 \(\mathrm{next}_{v,l}=x_{y_{v,l},l+1}\)，施加 \(\mathrm{next}_{\mathrm{next}_{v,l},l}=v\)；只需在反馈顶点集 \(F\) 的顶点上检查，约束数降为 \(O(|L&#x27;||F|)\)，并与完整表述可行集等价。</li><li>边激活表述：为重化移动 \(m_{q,(u,v),l}\) 与弧活跃 \(a_{(u,v),l}=\bigvee_{q}m_{q,(u,v),l}\)，施加 \(a_{(u,v),l}=a_{(v,u),l}\)；双向等价保证每条活跃弧都有真实移动。</li><li>字典序目标：先最小化活跃交换层数 \(\sum_{l\in L_{\text{swap}}}z_{l}\)，再以 \(\Phi=\sum_{l,v}\mathrm{moved}_{v,l}-2\sum_{l,p,q}s_{l,p,q}\) 最小化未合并而实际发出的 SWAP 数；另加冗余的逐转移合并—移动界 \(\sum_{v}\mathrm{moved}_{v,l}\ge 2\sum_{(p,q)\in G_{l}}s_{l,p,q}\)。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>循环转移普遍且代价高：在请求深度为 15 及以上的网格随机电路中，含循环的匹配松弛最优解比例至少为三分之二、最深测点超过 80%；含循环时匹配松弛电路平均深约 3.6 个 \(\mathrm{SU}(4)\) 层，38% 的随机与 48% 的方形实例实际开销超过报告层数。</li><li>编码消融（439 个难实例，300 s）：带对称性破除的 FVS 变体在 47% 的网格实例与 48% 的重六边形实例上最快，中位墙时间 7.7 s；对称性破除使各编码证优率提高 16–18 个百分点；去掉合并—移动界后 FVS 证优率从 93.4% 降到 71.8%。</li><li>与独立 BIP 验证：双方证优的 1495 个实例上活跃交换层数完全一致；实际深度在 130 个（8.7%）实例上不同；匹配松弛在 5.7% 的实例上报更少层且全部含循环。在 500 个方形实例上，匹配一致模型比松弛慢 1.8 倍（中位），但比 BIP 在 73% 的实例上更快，时间比中位数 0.83。</li><li>对 SABRE：星形以外 1227 个证优随机实例上 SABRE 深度中位数为 CP 的 1.48 倍（中位多 6 个 \(\mathrm{SU}(4)\) 层）；但星形图上 69% 的证优实例 SABRE 更浅，作者归因于门调度自由度。MQT Bench 的 69 个 CP 返回电路中，CP 更浅 41 个、相等 20 个。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>耦合图</td><td>Coupling graph</td><td>顶点为物理量子比特、边为允许执行双量子比特门的比特对的图 \(G=(V,E)\)；路由中 SWAP 只能沿边移动占据者。</td></tr><tr><td>量子比特路由</td><td>Qubit routing</td><td>通过插入 SWAP 门改变逻辑量子比特到物理量子比特的映射，使每个双量子比特门都作用于相邻物理量子比特的编译步骤。</td></tr><tr><td>匹配</td><td>Matching</td><td>一组两两不共享端点的边；一层并行 SWAP 在耦合图上只能交换互不相交的量子比特对，因此必须对应一个匹配。</td></tr><tr><td>匹配松弛模型</td><td>Matching-relaxed model</td><td>Booth 的分层 CP 表述：只要求转移满足 All-Diff 与 Moves，不要求 \(\pi_{l}\) 是对合，因此允许循环置换被当作一层 SWAP 计深度。</td></tr><tr><td>对合</td><td>Involution</td><td>满足 \(\pi_{l}^{2}=\mathrm{id}\) 的置换，只含不动点与 2-循环；在 Moves 约束下，它确保转移由沿边的互不相交 SWAP 组成。</td></tr><tr><td>反馈顶点集（FVS）</td><td>Feedback vertex set</td><td>删除后使耦合图无环的顶点集合；每个长循环都经过其中某顶点，因此只需在 FVS 上检查对合，约束数降为 \(O(|L&#x27;||F|)\)。</td></tr><tr><td>边激活表述</td><td>Edge-activation formulation</td><td>为每条有向弧设移动指示 \(m\) 与活跃指示 \(a\)，并要求 \(a_{(u,v),l}=a_{(v,u),l}\) 的匹配一致编码；变量数为 \(O(|L&#x27;||Q||A|)\)。</td></tr><tr><td>交换层视界</td><td>Swap-layer horizon</td><td>相邻门层之间允许插入的候选交换层的最大数量 \(H\)；太小可能排除最优路由，太大增加变量与约束，文中用 meeting rule \(H_{m}=\lfloor\mathrm{diam}(G)/2\rfloor+1\) 选取。</td></tr><tr><td>实际深度</td><td>Realized depth</td><td>路由后电路的关键路径长度，按重新合并后的 \(\mathrm{SU}(4)\) 层或双量子比特层计数；它可小于模型认证的活跃层数（活跃层未必延长关键路径）。</td></tr><tr><td>合并—移动界</td><td>Merge–move bound</td><td>冗余约束 \(\sum_{v}\mathrm{moved}_{v,l}\ge 2\sum_{(p,q)\in G_{l}}s_{l,p,q}\)：一次合并至少移动两个量子比特，逐转移施加可让求解器更早排除不可能的 SWAP 分配。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>文中 \(W\sum_{l}z_{l}+\Phi\) 的字典序编码要求 \(W&gt;\max\Phi\)。若把 \(W\) 取小，可能出现什么问题？你会如何从模型或求解器层面验证这个选择确实保证了“深度严格优先”？</li><li>对合表述与边激活表述允许同一组路由，但变量规模与搜索表现不同。结合第 4.2 节的消融，解释“表述更小”为什么不一定“解得更快”，并说明 FVS 变体在证优速度与未证优解质量之间的取舍。</li><li>论文的最优性只针对固定门层调度和选定交换层视界。若要把 CP 路由器嵌入编译流程处理更大电路，你会如何设计滑动窗口的边界条件与前瞻约束？又如何公平地与允许重排门的 SABRE 比较？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This paper studies depth-optimal qubit routing on limited-connectivity quantum processors, where SWAP gates move logical qubits to adjacent physical qubits. The authors show that a published constraint-programming formulation, called matching-relaxed, can encode a cyclic movement of three or more qubits as one parallel SWAP layer, although such a layer realizes only a matching of disjoint pairs; so reported depth can be underestimated. They introduce matching-consistent involution and edge-activation encodings plus a feedback-vertex-set variant, a tiebreaker minimizing unmerged SWAPs, and a redundant merge–move bound. They compare encodings on random and structured circuits, validate optima against an independent binary integer program, and benchmark SABRE. On 500 square-circuit instances the selected CP configuration is faster than BIP on 73% of cases with median paired time ratio 0.83; on 1227 certified instances SABRE&#x27;s median realized depth is 48% greater. Its optimality guarantees cover only the fixed gate-layer schedule and finite swap-layer horizon; the preprint is not peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p14.json" data-img="../assets/papers/issue10/p14/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p14-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p14-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 28 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p14-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p13.html">← 上一篇：用未探测光子的量子成像克服热噪声</a><a class="btn ghost" href="issue10-p15.html">下一篇：Intro2QC：面向高中生的量子计算工作坊 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

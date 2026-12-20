@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 4 · 排队论教程：六类无限服务台队列求解基因表达 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 4</div>
+<section class="paper-hero">
+  <div class="kicker">论文 4 · 生命科学 · 生物物理与随机过程</div>
+  <h1>排队论教程：六类无限服务台队列求解基因表达</h1>
+  <p class="en">Solving stochastic gene expression models using queueing theory: a tutorial review</p>
+  <div class="badges"><span class="badge area">生命科学与医学</span> <span class="badge gold">适合新手 · 2023</span> <span class="badge">生命科学 · 生物物理与随机过程</span> <span class="badge arxiv">arXiv 分区：q-bio.SC</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Juraj Szavits-Nossan, Ramon Grima<br>arXiv preprint arXiv:2307.03253 (2023)<br>arXiv:2307.03253 ｜ 主分区 q-bio.SC ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2307.03253" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2307.03253" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇2023年首发、2024年修订的arXiv预印本是一篇适合新手的教程综述，其价值不在于提出某一种新的基因表达模型，而在于给出一张可复用的解析方法地图。作者把RNA生成视为到达、RNA降解视为服务、RNA数视为无限服务台系统中的顾客数，从而将转录与降解的多状态模型翻译成到达间隔分布和服务时间分布。对更新到达的几类队列，只需知道到达间隔的拉普拉斯变换，就有机会直接得到稳态或非稳态分布及其矩，甚至不写完整的化学主方程。</p>
+<p><strong>也要注意它的边界。</strong>全文大量使用有限状态马尔可夫假设和时间齐次速率；多活性态的 \(MMPP/M/\infty\) 一般只能给出阶乘矩，RNA—蛋白质耦合与串联队列联合分布仍是开放问题。它更适合作为入门教程和查公式的路线图，而不是所有非马尔可夫或反馈模型的万能解法。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>作者将随机基因表达映射为无限服务台队列 \(A/S/\infty\)，把转录视为到达过程、RNA降解视为服务过程，系统整理六类队列的稳态与非稳态分布、矩及Fano因子界，并给出可直接套用的解析与数值流程。</p>
+<p><strong>【English】</strong>This tutorial review maps stochastic gene expression onto infinite-server queues by treating transcription as arrivals and RNA degradation as service, then compiles analytical and numerical results for six queue classes, including stationary and transient distributions or moments and sharp Fano-factor bounds.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>基因表达产物在细胞间差异很大。传统上，随机基因表达用化学主方程描述；生成函数、泊松表示、线性噪声近似等方法虽然强大，但每遇到一个新模型往往仍要重新进行繁琐推导，而且化学主方程的一般解只适用于受到严格限制的一类系统。</li><li>一些模型还必须包含非马尔可夫等待，例如启动子关闭时间不是指数分布。固定状态马尔可夫模型中的多步转录与多步降解，正是本文用马氏到达过程 \(D_{0},D_{1}\) 和相位型服务分布来统一处理的对象。</li><li>排队论研究顾客到达、接受服务并离开的过程。本文把每个RNA分子当作顾客：转录产生RNA是到达，RNA降解是服务，观测到的RNA总数是系统内顾客数。因为每个RNA分子产生后立即独立进入降解机制，所以服务台有无限多个、不需要排队。</li><li>此前把基因表达与排队论相连的文献主要停留在 \(G^{X}/G/\infty\) 的一般矩结果，或在新生RNA延伸问题中使用 \(G/D/\infty\)。作者认为，若转向 \(G/M/\infty\)、\(M^{X}/G/\infty\) 与 \(G/D/\infty\) 等特例，反而能得到更有用的完整分布与解析边界。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>建模映射：由反应方案识别矩阵 \(D_{0},D_{1},D_{\mathrm{deg}}\)，再按图3判断到达过程是 \(M\)、\(G\)、MMPP 或 MAP（及是否批到达），服务过程是 \(M\)、PH 或 \(D\)，从而写出对应的 \(A/S/\infty\) 队列。</li><li>更新到达主线：当 \(D_{1}=(-D_{0}\mathbf{1}^{T})\kappa\) 时到达间隔独立同分布。对 \(G/M/\infty\)，由到达间隔的拉普拉斯变换 \(\phi(s)\) 得到稳态生成函数、分布、矩以及 \(G/D/\infty\) 的延迟窗口结果。</li><li>批到达与爆发模型：对 \(M^{X}/G/\infty\)，用批次分布的概率生成函数 \(A(z)\) 和服务时间分布 \(H(t)\) 写出非稳态生成函数；当基因大部分时间关闭时，转录可化为几何批到达的泊松过程，并在一阶段指数降解下给出负二项分布。</li><li>多活性态主线：对不满足更新条件的 \(MMPP/M/\infty\)，保留状态向量 \(\mathbf P(m,t)\)，在主方程中逐阶递推阶乘矩 \(\mathbf f_{s}\)，再借 \(\mathbf P(0)\) 的级数和式(22)的递推近似稳态分布。</li><li>证据与边界：全文以推导和已有文献的重新解释为主，用诱导启动、延迟延伸、漏泄电报、核输出等模型展示方法适用性；没有新实验数据，也没有把非马尔可夫全部情形或RNA—蛋白质耦合纳入封闭解。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>\(G/M/\infty\) 的Fano因子仅由 \(\phi(\lambda)\) 与平均到达间隔决定，并满足普适界 \(\frac{1}{2}\le FF\le1+CV_{a}^{2}\)。这解释了具有更新到达和指数降解的模型为何能呈现亚泊松噪声，但也不可能低于下界。</li><li>相位型到达的 \(G/M/\infty\) 模型可把稳态生成函数写成广义超几何函数；诱导早期无RNA时，平均RNA数呈 \(\langle m(t)\rangle\sim A t^{n}/n!\)，指数 \(n\) 是到首个mRNA合成所经过的最少基因状态数。</li><li>批到达 \(M^{X}/G/\infty\) 同时编码爆发产生与任意多步降解；当批次固定为1时，稳态RNA数退化为参数为 \(\rho\beta\) 的泊松分布，因此稳态计数无法区分降解机制。对几何批大小和一步降解，则得到负二项分布。</li><li>确定性延伸的 \(G/D/\infty\) 中，\(t&gt;T\) 时队长等于宽度 \(T\) 的滑动窗口内到达数；其Fano因子对有限 \(T\) 受上界约束，且 \(T\to\infty\) 时趋于到达间隔变异系数的平方。与之相对，多活性态 \(MMPP/M/\infty\) 通常只能得到矩，完整分布需要截断近似。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>化学主方程</td><td>Chemical master equation</td><td>描述反应系统概率随时间演化的主方程；本文把它与排队论方法对照，指出传统路线对每个新模型都可能需要从联合生成函数做起。</td></tr><tr><td>无限服务台队列</td><td>Infinite-server queue</td><td>每个顾客一到达就立刻占用一个服务台、互不等待的队列；文中把RNA数理解为忙服务台数，并用 \(A/S/\infty\) 记号表示。</td></tr><tr><td>马氏到达过程</td><td>Markovian arrival process, MAP</td><td>用矩阵 \(D_{0}\) 与 \(D_{1}\) 分别记录不产RNA和产RNA的基因状态转换的点过程；其到达间隔服从相位型分布，相邻间隔通常相关。</td></tr><tr><td>更新条件</td><td>Renewal condition</td><td>要求每次产生RNA之后按同一个概率向量 \(\kappa\) 重置，即 \(\kappa_{i}\equiv\kappa\) 与上一活性态无关，等价于 \(D_{1}=(-D_{0}\mathbf{1}^{T})\kappa\)；满足后MAP成为更新过程。</td></tr><tr><td>相位型分布</td><td>Phase-type distribution</td><td>有限个瞬态阶段加一个吸收态的马尔可夫链所产生的时间分布；RNA多步降解的完成时间即为此类，指数分布、Erlang分布都是特例。</td></tr><tr><td>马尔可夫调制泊松过程</td><td>Markov-modulated Poisson process, MMPP</td><td>到达速率受有限状态马尔可夫过程调制的泊松过程；在MAP中对应 \(D_{1}\) 为对角矩阵，若对角线上有多个非零元则通常不是更新到达，可描述多个活性基因状态。</td></tr><tr><td>更新函数</td><td>Renewal function</td><td>\(R(t)=\sum_{n=1}^{\infty}K_{n}(t)\)，表示时间区间内期望到达次数；它及其拉普拉斯变换用于计算固定服务时长队列的队长均值与方差。</td></tr><tr><td>Fano因子</td><td>Fano factor</td><td>分子数方差与均值之比 \(FF=\sigma^{2}/\mu\)；用于衡量相对泊松噪声的强弱。本文对更新到达的指数服务队列给出 \(\frac{1}{2}\le FF\le1+CV_{a}^{2}\) 的普适界。</td></tr><tr><td>批到达与爆发极限</td><td>Batch arrivals and bursty limit</td><td>顾客成批到达的建模方式。基因长时间处于关态、短暂开启时，一次开启可产生若干RNA，常用此解释单细胞中的爆发式表达；在 \(M^{X}/G/\infty\) 中由批次大小分布 \(A(z)\) 描述。</td></tr><tr><td>串联队列</td><td>Tandem queue</td><td>一个队列的输出成为下一个队列的输入的排队网络。文中以新生RNA经确定时长延伸成为成熟RNA、以及核RNA输出到胞质再降解为例，指出求联合分布仍是开放问题。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>若一个转录模型有3个都能产生RNA的活性态，你会怎样判断它是否满足更新条件？若不满足，你还能用哪些已知结果求稳态RNA分布或矩？请说明需要准备哪些矩阵、投入多少信息，以及截断近似的风险。</li><li>比较 \(G/M/\infty\) 与 \(MMPP/M/\infty\) 的求解对象：为什么前者只需一个到达间隔拉普拉斯变换，而后者需要状态向量与矩阵递推？这一差异对“多个活性态”与“多个非活性态”两类模型的解释力分别意味着什么？</li><li>设计一个诱导实验来检验“首个mRNA合成前要经过多个基因状态”还是“只有一个无活性态”。请写出要拟合的短时平均RNA数幂律、预测的指数差异，并讨论诱导同步性、转录爆发、降解与测量噪声可能造成的混淆及相应控制。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This tutorial review recasts stochastic gene expression as an infinite-server queueing problem in which transcription generates customers, RNA degradation provides service, and the observed RNA count is the number of customers in the system. It explains how multistep promoter dynamics define Markovian arrival processes and how multistep degradation yields phase-type service distributions. Six queue families are surveyed, with emphasis on when stationary or transient distributions and moments are available. Renewal-arrival models such as \(G/M/\infty\) and \(G/D/\infty\) reduce the analysis to properties of the interarrival time distribution, whereas models with several active promoter states generally require matrix recursions for factorial moments. The review also derives bounds on the Fano factor and illustrates batch-arrival, delay, and inhibited Poisson cases. Limitations include time-homogeneous finite-state Markov assumptions and few explicit results for coupled RNA-protein or tandem queues. This arXiv preprint has not been peer reviewed and is a tutorial synthesis rather than original experimental evidence.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p4.json" data-img="../assets/papers/issue10/p4/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p4-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p4-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 29 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p4-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p3.html">← 上一篇：生长细胞中的基因表达：生物物理入门</a><a class="btn ghost" href="issue10-p5.html">下一篇：分词器选择如何改变 AdamW–SGD 实测 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

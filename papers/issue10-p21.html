@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 21 · 极值分位数处理效应：一般尾部下的统一估计 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 21</div>
+<section class="paper-hero">
+  <div class="kicker">论文 21 · 统计学 · 极值统计与因果推断</div>
+  <h1>极值分位数处理效应：一般尾部下的统一估计</h1>
+  <p class="en">Estimation and Inference for Extremal Quantile Treatment Effects under General Tail Conditions</p>
+  <div class="badges"><span class="badge area">统计学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">统计学 · 极值统计与因果推断</span> <span class="badge arxiv">arXiv 分区：stat.ME</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Zi Miao, Liujun Chen, Linbo Wang, Deyuan Li<br>arXiv preprint arXiv:2612.24733 (2026)<br>arXiv:2612.24733 ｜ 主分区 stat.ME ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.24733" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.24733" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本处理的是极值分位数处理效应（QTE）的估计：已有 EVT 外推方法几乎都假设潜在结果重尾，而工资、寿命、比例等实际结果的尾部可能是轻尾甚至短尾。作者把<strong>逆概率加权</strong>与<strong>极值矩估计</strong>结合，构造实值极值指数（EVI）的因果估计量，再用 EVT 外推得到极端分位处的 QTE；当两个尾部指数都为负时，同一套方法给出有限右端点的处理效应 EndTE。</p>
+<p><strong>值得读的是统一性与边界。</strong>文章不仅给出联合渐近正态性和可计算的方差、置信区间，还用六个覆盖重尾、轻尾、短尾与混合尾部的模型做模拟，并在 NSW 数据上展示实证。结论并非无条件的“95% 覆盖”：作者明确报告中等 \(p\)、较小 \(k\) 的欠覆盖与模型 (5) 的过覆盖，且渐近理论是逐点的，不处理 \(\gamma_1,\gamma_0\to0\) 的一致覆盖。适合想了解极值因果推断、半参数 IPW 与尾部外推的读者。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>将 IPW 与 EVT 矩估计结合，构造重尾、轻尾、短尾潜在结果通用的因果 EVI 与极值 QTE 估计量；在两个 EVI 均负时给出 EndTE 估计，并建立联合渐近正态性、可行方差估计与置信区间。</p>
+<p><strong>【English】</strong>The paper combines inverse probability weighting with extreme-value moment estimation to estimate real-valued extreme value indices of potential outcomes under heavy, light, and short tails. It then uses extreme-value extrapolation to estimate extremal quantile treatment effects and, when both indices are negative, right-endpoint treatment effects, establishing joint asymptotic normality and feasible variance estimators.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>在二元处理下，\(\mathrm{QTE}(1-p)=Q_{Y(1)}(1-p)-Q_{Y(0)}(1-p)\) 描述两个潜在结果分布的分位数差异；当 \(p\to0\)（或 \(1-p\to0\)）时进入尾部分位，尾部观测稀少使直接估计不稳定。</li><li>现有极值 QTE 方法或依赖重尾假设（Deuber 等、Sasaki 与 Wang 的 EVT 外推），或处理固定分位水平（Li 与 Castro-Camilo）；Zhang 的加权分位数回归虽允许一般尾部，但在 \(p\) 迅速趋零时因数据稀疏而不稳定。</li><li>重尾（\(\gamma&gt;0\)）、轻尾（\(\gamma=0\)）与短尾（\(\gamma&lt;0\)，右端点有限）可由 EVI 的符号统一刻画；Hill、MLE、概率加权矩分别只适用于 \(\gamma&gt;0\)、\(\gamma&gt;-1/2\)、\(\gamma&lt;1\)，矩估计则对任意实 \(\gamma\) 可行。</li><li>无混淆性与共同支撑使 IPW 能识别 \(Y(1),Y(0)\) 的边际分布，但极值指数和极值分位数不能仅由样本分位数稳定估计，需要借助一阶与二阶正则变化条件作外推。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>因果矩估计：对处理组使用权重 \(D_i/\widehat\Pi(X_i)\)、对对照组使用 \((1-D_i)/(1-\widehat\Pi(X_i))\)，在各自加权高分位数 \(\widehat Q_{Y(j)}(1-k/n)\) 之上计算对数差的 1、2 阶矩 \(M_{nj}^{(1)},M_{nj}^{(2)}\)，代入矩估计公式得到 \(\widehat\gamma_{1M},\widehat\gamma_{0M}\)。</li><li>阈值与倾向得分：\(\widehat Q_{Y(j)}(1-k/n)\) 由加权检查损失最小化得到（式 (3)），\(\widehat\Pi\) 用筛逻辑回归估计；假设 (b)–(d) 控制二阶尾部偏差、von Mises 条件、筛估计速度 \(o_p(n^{-1/4})\) 与 \(k=O(n^{1/2})\)。</li><li>外推：估计 \(\widehat a_j(n/k)=\widehat Q_{Y(j)}(1-k/n)M_{nj}^{(1)}(1-\widehat\gamma_j^-)\)，取 \(d_n=k/(np)\)，用 \(\widehat Q_{Y(j)}(1-p)=\widehat Q_{Y(j)}(1-k/n)+\widehat a_j(n/k)(d_n^{\widehat\gamma_{jM}}-1)/\widehat\gamma_{jM}\)；相减得 QTE，若 \(\gamma_1,\gamma_0&lt;0\) 则以 \(\widehat Q(1)=\widehat Q(1-k/n)-\widehat a/\widehat\gamma\) 得 EndTE。</li><li>推断：定理 2–5 在比例假设 \(\kappa=\lim a_1q_{\gamma_1}(d_n)/[a_0q_{\gamma_0}(d_n)]\in[0,\infty]\) 下给出联合正态与 \(\min\{1,\kappa\},-\min\{1,1/\kappa\}\) 权重；定理 6–7 用 \(\widehat\Sigma_\Gamma,\widehat v_\kappa\) 的插入式估计构造 QTE 与 EndTE 的 \(z\)-置信区间。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>模拟：六个模型覆盖重尾/重尾、重尾程度不同、轻尾/轻尾、短尾/轻尾、双短尾与重尾/短尾；取 \(n=600,1000,2000\)、\(M=1000\)，\(p\in\{0.01,0.005,0.001\}\)，真值用 \(N=10^{8}\) 的 20 次独立样本中位数近似。</li><li>EVI：图 1 显示 \(n=2000\) 时矩估计的 MSE 在除模型 (4) 的 \(\gamma_1\) 外的模型、参数上低于因果 Pickands，且在较宽 \(k\) 范围内稳定；随 \(n\) 增大 MSE 下降，Pickands 曲线则常呈更窄的 U 形。</li><li>QTE 与 EndTE：正文称所提估计量在较宽 \(k\) 与众多设定下优于 Pickands 外推和直接加权分位数回归；EndTE 在模型 (5)（\(\gamma_1=-1/4,\gamma_0=-1/5\)）的较宽尤其较小 \(k\) 范围表现满意。</li><li>覆盖与实证：\(p=0.001\)、较大 \(k\) 时经验覆盖接近名义 95%，但中等 \(p\)、较小 \(k\) 时模型 (1)–(6) 欠覆盖，较小 \(p\) 的模型 (5) 过覆盖；NSW 数据（614 个观测：429 对照、185 处理）中 \(\widehat\gamma_1\) 多为正、\(\widehat\gamma_0\) 的 CI 常含 0，QTE 点估计在较宽 \(k\) 为正但 CI 很宽。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>极值分位数处理效应</td><td>Extremal quantile treatment effect</td><td>在极值分位水平 \(1-p\)（\(p\to0\)）处的处理效应，定义为 \(\mathrm{QTE}(1-p)=Q_{Y(1)}(1-p)-Q_{Y(0)}(1-p)\)，即两个潜在结果高分位之差。</td></tr><tr><td>极值指数</td><td>Extreme value index</td><td>尾部形状参数 \(\gamma\)：\(\gamma&gt;0\) 为重尾，\(\gamma=0\) 为轻尾，\(\gamma&lt;0\) 为短尾且右端点有限；本文的核心是允许 \(\gamma\in\mathbb R\)。</td></tr><tr><td>逆概率加权</td><td>Inverse probability weighting</td><td>用 \(D/\Pi(X)\) 与 \((1-D)/(1-\Pi(X))\) 作为权重，把观测结果的期望还原为潜在结果 \(Y(1)\)、\(Y(0)\) 的期望；识别依赖无混淆性与共同支撑。</td></tr><tr><td>矩估计量</td><td>Moment estimator</td><td>Dekkers–Einmahl–de Haan 型 EVI 估计：对高分位以上的对数差构造 \(M^{(1)},M^{(2)}\)，再组合成 \(\widehat\gamma_W=M_{n,W}^{(1)}+1-\frac12(1-(M_{n,W}^{(1)})^2/M_{n,W}^{(2)})^{-1}\)，对任意实 \(\gamma\) 可行。</td></tr><tr><td>Pickands 估计量</td><td>Pickands estimator</td><td>利用 \(1-k/n,1-2k/n,1-4k/n\) 三个尾分位数构造的 EVI 估计；本文用作对照，模拟中其 MSE 通常大于矩估计。</td></tr><tr><td>二阶正则变化</td><td>Second-order regular variation</td><td>用 \(A_j,B_j,\rho_j,\rho&#x27;_j\) 刻画一阶尾近似的收敛速度与二阶偏差；条件 \(\sqrt{k}(|A_j|+|B_j|)\to0\) 保证偏差在渐近正态展开中可忽略。</td></tr><tr><td>比例假设</td><td>Ratio assumption</td><td>假设 (e)：\(\kappa=\lim_{n\to\infty}a_1(n/k)q_{\gamma_1}(d_n)/[a_0(n/k)q_{\gamma_0}(d_n)]\in[0,\infty]\)，决定 QTE 误差归一化时两组误差的权重，允许 \(\kappa=0\) 或 \(\infty\)。</td></tr><tr><td>端点处理效应</td><td>Endpoint treatment effect</td><td>当两个潜在结果均短尾时有有限端点，\(\mathrm{EndTE}=Q_{Y(1)}(1)-Q_{Y(0)}(1)\)；本文用 \(\widehat Q_{Y(j)}(1)=\widehat Q_{Y(j)}(1-k/n)-\widehat a_j/\widehat\gamma_{jM}\) 估计并建立正态极限。</td></tr><tr><td>倾向得分</td><td>Propensity score</td><td>\(\Pi(x)=\Pr(D=1\mid X=x)\)；本文用筛逻辑回归通过基函数 \(H_{h_n}(x)\) 的非线性 logistic 模型估计，模拟取 \(h_n=\lfloor5n^{1/11}\rfloor\)，实证用线性逻辑回归。</td></tr><tr><td>经验覆盖概率</td><td>Empirical coverage probability</td><td>在重复模拟中，置信区间包含真实参数的比例；用来评价 CI，理想为名义 \(1-\alpha\)（如 95%），文中报告了不同 \(k,p,n\) 与模型下的欠覆盖与过覆盖。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>为什么说“允许实值 EVI”并不等于对 \(\gamma\to0\) 有一致推断？请解释逐点渐近结果与一致覆盖的差别，并说明这如何影响轻尾（\(\gamma=0\)）附近 CI 的可靠性。</li><li>假设 (e) 允许 \(\kappa=0\) 或 \(\infty\)。在这两种边界下，定理 3 和 EndTE 的置信区间分别退化为哪一组的单边误差？为什么估计 \(\kappa\) 时必须单独处理 0/0 或无界的情形？</li><li>如果把模拟中的直接加权分位数回归换成更复杂的尾部分位估计（如 tail-calibrated 方法），你认为比较应如何设计才能公平区分“EVI 估计质量”与“外推方式”的影响？请结合六个模型的尾部组合说明。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This preprint proposes a unified framework for estimating extremal quantile treatment effects when potential outcomes may be heavy-tailed, light-tailed, or short-tailed. It combines inverse probability weighting with moment-based estimation of real-valued extreme value indices, then applies extreme-value extrapolation to estimate treatment effects at extreme quantiles. When both indices are negative, the same approach yields a right-endpoint treatment effect estimator. The authors establish joint asymptotic normality and construct feasible variance estimators and confidence intervals. Simulations across six tail configurations show favorable mean squared error for the proposed estimators, though not uniformly best, and confidence interval coverage is imperfect. An application to the NSW training program illustrates the method. Results are pointwise in the data-generating distribution, not uniform as tail indices approach zero. This is an arXiv preprint and has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p21.json" data-img="../assets/papers/issue10/p21/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p21-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p21-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 55 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p21-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p20.html">← 上一篇：PINN 教程：无监督求解量子本征谱</a><a class="btn ghost" href="issue10-p22.html">下一篇：WISH-Net：个体化网络与结局的层次模型 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

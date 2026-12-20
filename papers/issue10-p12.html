@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 12 · 奇异值分解：从椭圆到算法的几何重发现 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 12</div>
+<section class="paper-hero">
+  <div class="kicker">论文 12 · 数学 · 线性代数与 SVD</div>
+  <h1>奇异值分解：从椭圆到算法的几何重发现</h1>
+  <p class="en">Singular Value Decomposition: A Geometric Rediscovery, Where Proofs Become Algorithms</p>
+  <div class="badges"><span class="badge area">数学</span> <span class="badge gold">适合新手 · 2026</span> <span class="badge">数学 · 线性代数与 SVD</span> <span class="badge arxiv">arXiv 分区：cs.LG · math.HO</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Paul Agron<br>arXiv preprint arXiv:2610.08565 (2026)<br>arXiv:2610.08565 ｜ 主分区 cs.LG ｜ 交叉 math.HO</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2610.08565" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2610.08565" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本不是又一本 SVD 操作手册，而是一篇把<strong>几何直观、存在性证明与算法来源</strong>串成一条线的教学性论文。它不满足于写下 \(A=U\Sigma V^{T}\) 再对 \(A^{T}A\) 套谱定理，而是从“单位圆映成椭圆，椭圆轴的原像是否也垂直”开始，先在平面用介值定理找到幸存标架，再以“最大化伸长并递归”把构造推广到 \(\mathbb{R}^{n}\)，最后才让 SVD 作为几何结果的名字出现。读到这里，谱定理已经顺手被证明，而不只是被引用。</p>
+<p><strong>第二部分是全文真正的论点所在。</strong>同一个变分证明在 PCA、核 PCA、幂法/梯度上升、PageRank 与低秩近似中反复出现；作者逐一说明 SVD 提供什么、在哪里让位于别的想法。适合想弄懂“为什么 SVD 能工作”以及“它不能包办什么”的线性代数、机器学习与数据科学读者。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>从单位圆到椭圆的几何出发，以“旋转标架—最大化伸长—递归”重新发现 SVD，并揭示其存在性证明如何变成 PCA、核方法、幂法与低秩近似中的算法；同时明确划出 SVD 贡献的边界。</p>
+<p><strong>【English】</strong>Starting from the image of the unit circle as an ellipse, the article rediscovers the SVD through a rotating frame, maximal stretch, and recursion, then shows how the proofs themselves become algorithms in PCA, kernel methods, the power method, and low-rank approximation—while marking where the SVD&#x27;s contribution stops.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>通常的 SVD 导论直接给出 \(A=U\Sigma V^{T}\) 并用 \(A^{T}A\) 的谱定理证明，正确却把几何压缩为代数恒等式，还预先假定强定理；本文反过来，先发现、再证明。</li><li>所需预备仅大学二年级：多元微积分（方向导数、约束极值/拉格朗日乘子）、基于证明的线性代数（内积、标准正交基、正交矩阵、谱定理）与单变量微积分（介值定理）。</li><li>平面问题：单位圆在 \(A\) 下变成椭圆；问椭圆轴的原像是否垂直。旋转标准正交标架时，\(f(\theta)=\langle Av_{1}(\theta),Av_{2}(\theta)\rangle\) 每四分之一圈反号，故必有零点。</li><li>平面证明不能直接推到高维：\(\mathbb{R}^{n}\) 中标准正交标架有 \(n(n-1)/2\) 个参数与同数正交方程，是耦合系统；需要把零点改写为“伸长的极值”并递归。</li><li>第二部分的问题意识：SVD 或对称矩阵的特征分解位于 PCA、核方法、降维与图算法背后；作者关注哪些论证（不只是结论）被复用，以及各方法的建模边界。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>旋转标架（§2）：定义 \(f(\theta)=\langle Av_{1}(\theta),Av_{2}(\theta)\rangle\)；四分之一圈反号加介值定理给存在性，闭式解给出两个相差 \(90^{\circ}\) 的零点与唯一性，退化条件为 \(A^{T}A=\sigma^{2}I\)。</li><li>变分构造（§2.4）：令 \(v_{1}\) 最大化 \(\|Av\|\)，沿球面可行弧的一阶条件给出铰链 \(\langle Av_{1},Aw\rangle=0\)（所有 \(w\perp v_{1}\)）；在 \(v_{1}^{\perp}\) 上递归，自动得到 \(\sigma_{1}\ge\sigma_{2}\ge\cdots\) 与 \(A^{T}A\) 的标准正交特征基 \(A^{T}A=V\Sigma^{2}V^{T}\)。</li><li>代数路线（§2.5–2.6）：对 \(A^{T}A\) 用谱定理（对称加半正定保证实非负特征值），像正交由 \(\langle Av_{i},Av_{j}\rangle=\lambda_{j}\langle v_{i},v_{j}\rangle=0\) 自动得出；从输出端对 \(AA^{T}\) 做镜像分析得到 \(u_{i}\)。</li><li>命名与几何（§3–4）：\(Av_{i}=\sigma_{i}u_{i}\)、\(A=U\Sigma V^{T}\)；读作 \(V^{T}\) 取输入坐标、\(\Sigma\) 缩放、\(U\) 旋转到输出轴；单位球面映成椭球面 \(\sum y_{i}^{2}/\sigma_{i}^{2}=1\)。</li><li>唯一性与极分解（§6–8）：符号需成对翻转，重奇异值子空间可同时正交旋转，零奇异值对应核与余核的任意正交基；\(A=QP\)，\(Q=UV^{T}\) 正交、\(P=V\Sigma V^{T}\) 对称半正定。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>任何实矩阵至少保留一对正交方向（平面由符号翻转证明）；非退化平面情形本质唯一；\(A^{T}A=\sigma^{2}I\) 时每个标架都可用，说明 SVD 的内容是各向异性。</li><li>\(n\) 维贪心构造给出 SVD 的存在性，并证明 \(A^{T}A\) 的谱定理；对称性给实特征值与正交特征基，半正定性使 \(\sigma_{i}=\sqrt{\lambda_{i}}\ge0\) 为实数；一般对称矩阵的负特征值需改用瑞利商。</li><li>数值算例：\(A=\begin{pmatrix}2 &amp; 1\\ -0.5 &amp; 1.5\end{pmatrix}\) 有 \(\sigma_{1}=2.2575\)、\(\sigma_{2}=1.5504\)，输入输出标架相差 \(23.20^{\circ}\)（即 \(UV^{T}\) 旋转）；剪切矩阵给出黄金比 \(1.6180\) 与 \(0.6180\)，标架角为 \(58.28^{\circ}\) 与 \(31.72^{\circ}\)，其坐标互换只是副对角线对称的假象。</li><li>特征值与奇异值：\(|\det A|=\prod\sigma_{i}=\prod|\lambda_{i}|\)，\(\sigma_{\min}\le|\lambda_{i}|\le\sigma_{\max}\)；\(U=V\) 刻画对称半正定；极分解 \(A=QP\) 把 \(U,V\) 的差距独立为旋转 \(Q\)。</li><li>应用与边界：PCA 中 \(v_{i}\) 是样本协方差 \(\frac{1}{n-1}A^{T}A\) 的主成分，沿 \(v_{i}\) 的方差为 \(\frac{\sigma_{i}^{2}}{n-1}\)；核 PCA 借对偶只用 \(n\times n\) 的 \(K=\Phi\Phi^{T}\)（核的廉价求值属 Mercer 定理）；幂法与 PageRank 是最大化–递归及特征向量停止条件的算法化；Eckart–Young 只在谱范数/Frobenius 范数下最优，不能自动处理缺失项、非负或稀疏约束。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>奇异值分解</td><td>Singular value decomposition (SVD)</td><td>把实 \(m\times n\) 矩阵写成 \(A=U\Sigma V^{T}\)，其中 \(U,V\) 正交、\(\Sigma\) 只有对角元 \(\sigma_{i}\ge0\)；几何上表示旋转、沿轴缩放、再旋转。</td></tr><tr><td>奇异值</td><td>Singular value</td><td>\(\sigma_{i}=\|Av_{i}\|\ge0\)，即像椭球的半轴长，降序时唯一确定；其平方 \(\sigma_{i}^{2}\) 是 \(A^{T}A\) 的特征值。</td></tr><tr><td>右/左奇异向量</td><td>Right/left singular vectors</td><td>\(v_{i}\in\mathbb{R}^{n}\) 是标准正交输入标架（\(A^{T}A\) 的特征向量），\(u_{i}\in\mathbb{R}^{m}\) 是输出标架，满足 \(Av_{i}=\sigma_{i}u_{i}\)；左、右只表示在乘积中的位置。</td></tr><tr><td>格拉姆矩阵</td><td>Gram matrix</td><td>\(A^{T}A\)：其 \((i,j)\) 元是 \(A\) 第 \(i\) 列与第 \(j\) 列的内积；它对称半正定，谱分解给出右奇异向量与 \(\sigma_{i}^{2}\)。</td></tr><tr><td>变分构造</td><td>Variational construction</td><td>在单位球面上最大化 \(\|Av\|\)，沿可行弧的一阶条件给出 \(\langle Av_{1},Aw\rangle=0\)（\(w\perp v_{1}\)），再在正交补上递归；同时构造出 SVD 并证明 \(A^{T}A\) 的谱定理。</td></tr><tr><td>谱定理</td><td>Spectral theorem</td><td>实对称矩阵有实特征值，并有由特征向量组成的标准正交基；本文先由变分构造推出 \(A^{T}A\) 的版本，再提升到一般对称矩阵。</td></tr><tr><td>瑞利商</td><td>Rayleigh quotient</td><td>\(\rho(x)=\frac{x^{T}Sx}{x^{T}x}\)；其驻点是 \(S\) 的特征向量、驻点值是特征值，用于把变分证明推广到有负特征值的一般对称矩阵。</td></tr><tr><td>极分解</td><td>Polar decomposition</td><td>\(A=QP\)，其中 \(Q=UV^{T}\) 正交（旋转）、\(P=V\Sigma V^{T}\) 对称半正定（沿右奇异方向的拉伸）；与复数 \(z=re^{i\theta}\) 的模与相位类比。</td></tr><tr><td>主成分分析</td><td>Principal component analysis (PCA)</td><td>对按列中心化的数据矩阵 \(A\)，样本协方差正比于 \(A^{T}A\)；右奇异向量 \(v_{i}\) 即主成分方向，沿 \(v_{i}\) 的方差为 \(\frac{\sigma_{i}^{2}}{n-1}\)。</td></tr><tr><td>核技巧</td><td>Kernel trick</td><td>把数据映到高维 \(\phi(x)\) 后，只通过核 \(k(x_{i},x_{j})=\langle\phi(x_{i}),\phi(x_{j})\rangle\) 计算；核 PCA 用 \(n\times n\) 的 \(K=\Phi\Phi^{T}\) 的对偶谱绕开 \(d\times d\) 的 \(\Phi^{T}\Phi\)。廉价求值需 Mercer 定理，不是 SVD 的贡献。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>平面证明靠的是“标架旋转 \(90^{\circ}\) 时 \(f\) 反号”，但作者说这一论证不能直接推广到 \(\mathbb{R}^{n}\)。为什么“固定一个方向、在其正交补上最大化并递归”能代替它？请从自由度计数与铰链引理两方面解释。</li><li>作者说“证明本身变成算法”。请分别指出幂法/梯度上升、PageRank 与核 PCA 各对应 Part I 的哪一步论证，并说明它们各自“证明的贡献在哪里停止”。</li><li>若把 SVD 用于含缺失项的推荐数据，为什么直接做截断 SVD（Eckart–Young）未必合适？请从最优性所依赖的范数、约束与概率模型出发，说明何时应改用矩阵补全、非负矩阵分解或概率 PCA，并各举一个判断标准。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This expository preprint rediscovers the singular value decomposition geometrically: a linear map sends the unit circle to an ellipse, and the preimages of the ellipse&#x27;s axes form an orthogonal frame. In the plane a rotating-frame argument proves that some orthogonal frame keeps orthogonal images; the closed form of the relevant inner product shows uniqueness, and maximizing squared stretch turns zeros into critical points. The hinge lemma extends the construction to higher dimensions and yields the spectral theorem for \(A^{T}A\). Part II traces how these proofs become algorithms: principal component analysis, kernel PCA, the power method and gradient ascent, PageRank, spectral clustering, and optimal low-rank truncation via Eckart–Young. The author also marks where the SVD&#x27;s contribution stops, for example with Mercer&#x27;s theorem, non-Euclidean constraints, and modeling choices. A worked two-dimensional example and a shear illustrate the geometry. This is a mathematics preprint, not a survey or benchmark; peer review is pending.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p12.json" data-img="../assets/papers/issue10/p12/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p12-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p12-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 31 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p12-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p11.html">← 上一篇：用阿贝尔群温和走进惯性</a><a class="btn ghost" href="issue10-p13.html">下一篇：用未探测光子的量子成像克服热噪声 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

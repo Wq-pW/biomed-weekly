@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 24 · 模型校准入门：从 ECE 到人类不确定性 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 24</div>
+<section class="paper-hero">
+  <div class="kicker">论文 24 · 统计学 · 模型校准</div>
+  <h1>模型校准入门：从 ECE 到人类不确定性</h1>
+  <p class="en">Understanding Model Calibration -- A gentle introduction and visual exploration of calibration and the expected calibration error (ECE)</p>
+  <div class="badges"><span class="badge area">统计学</span> <span class="badge gold">适合新手 · 2025</span> <span class="badge">统计学 · 模型校准</span> <span class="badge arxiv">arXiv 分区：stat.ME · cs.AI · cs.CV · cs.LG · stat.ML</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Maja Pavlovic<br>arXiv preprint arXiv:2501.19047 (2025)<br>arXiv:2501.19047 ｜ 主分区 stat.ME ｜ 交叉 cs.AI、cs.CV、cs.LG、stat.ML</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2501.19047" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2501.19047" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇 ICLR Blogposts 2025 教程（arXiv:2501.19047v5，预印本，未经同行评审）不提出新的校准方法，而是用图示把“模型校准”讲清楚：从置信度校准的定义、ECE 的分箱计算，一路讲到低 ECE 不等于高准确率、分箱敏感、只看最大概率三类缺点，再引出多类校准、类级校准和人类不确定性校准。</p>
+<p><strong>适合作为校准方向的入门地图。</strong>9 样本玩具算例把权重、箱内准确率、箱内置信度逐步拆开；对每个新概念，作者都说明它对应什么样的评估指标、又留下什么盲点。若你刚开始读校准文献，或想弄清 ECE 为何至今仍流行、何时会误导，这是一篇省力的图文综述。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>本文以可视化方式讲解置信度校准与期望校准误差（ECE）：从定义和分箱算例出发，梳理低 ECE 不等于高准确率、分箱敏感、只看最大概率三类缺点，并介绍多类校准、类级校准、人类不确定性校准及 EntCE、RankCS、DistCE 等评估指标。</p>
+<p><strong>【English】</strong>This illustrated tutorial introduces confidence calibration and the expected calibration error (ECE), reviews its main limitations, and explains multi-class, class-wise, and human-uncertainty calibration with the evaluation measures EntCE, RankCS, and DistCE.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>模型输出概率要可信，不仅需要分类正确，还需要“说 \(70\%\) 时大约有 \(70\%\) 真发生”。这种概率与经验频率的一致性就是校准；它使预测更可靠，在风险敏感的应用中尤其重要。</li><li>机器学习中最常见的定义是置信度校准：对每个最高置信度 \(c\)，条件正确率都应为 \(c\)。Guo 等（2017）将其形式化，Kull 等（2019）称其为 confidence calibration。</li><li>最常用的评估指标 ECE 先按最大置信度把样本分入 \(M\) 个等宽箱，再对平均准确率与平均置信度之差的绝对值作样本占比加权。它计算简单，却同时受病态情形、分箱选择和“只看最大概率”三方面批评。</li><li>已有替代方案（自适应分箱、MacroCE、KDE-ECE、假设检验）仍未形成统一答案；同时，标注者之间常有合理分歧，软标签和人类不确定性校准揭示出“金标准”假设本身的局限。本文是教程式综述，不提出新校准方法。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li><strong>记号与置信度校准。</strong>在 \(K\) 类分类中，模型 \(\hat{p}: \mathcal{X} \to \Delta_{K}\) 输出概率向量；置信度校准要求对任意 \(c \in [0,1]\)，\(P(Y = \arg\max(\hat{p}(X)) \mid \max(\hat{p}(X)) = c) = c\)。</li><li><strong>ECE 与分步算例。</strong>对 \(n\) 个样本按最大估计概率分入 \(M\) 个等宽箱，计算每箱平均准确率 \(\mathrm{acc}(B_{m})\) 与平均置信度 \(\mathrm{conf}(B_{m})\)，再以 \(|B_{m}|/n\) 加权求绝对差之和；用 9 样本、3 类、\(M = 5\) 的例子逐步演示。</li><li><strong>缺点与替代评估。</strong>三类批评是低 ECE 不等于高准确率、对分箱敏感、只考虑最大概率。相应讨论 ECEsweep、ACE/TACE、MacroCE、KDE-ECE，以及逐类 ECE 平均、\(L_{2}\)-ECE、KS 检验、TCal 与置信区间等。</li><li><strong>条件的逐步细化。</strong>把校准条件从标量 \(c\) 依次扩展为完整向量 \(q\)（多类校准）、单个分量 \(\hat{p}_{k}(X)\)（类级校准）和具体样本 \(x\) 的人类标注分布 \(P_{\mathrm{vote}}\)（人类不确定性校准），后者由 EntCE、RankCS、DistCE 评估。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>在 9 样本玩具算例中，\(M = 5\) 时得到 \(\mathrm{ECE} = 0.10445\)，完美校准模型为 0；但作者给出反例：10 个样本中 7 猫、2 狗、1 蟾蜍，恒预测猫且置信度 \(0.7\) 的模型 ECE 为 0，准确率却仅 \(0.7\)。</li><li>同一 9 样本算例把分箱数增至 10 后，第 8、9 箱各只有 1 个样本，一半分箱为空；高置信样本常落入末尾箱、空箱对 ECE 贡献为 0，说明分箱对 ECE 影响很大。</li><li>只读最大概率会丢失其余类别信息：两个模型可以有相同最大置信度但不同概率向量与不同风险。多类校准以完整向量 \(q\) 为条件，类级校准只对每个类别的分量分别提出要求，因而更弱。</li><li>人类不确定性校准要求逐样本满足 \(\hat{p}_{k}(x) = P_{\mathrm{vote}}(Y = k \mid X = x)\)，更严格但需要大量标注。EntCE（熵差）对概率置换不变，RankCS（排序）忽略概率大小，DistCE（总变差距离）衡量整体分布偏离；作者认为应视情境选择校准概念与指标。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>校准</td><td>Calibration</td><td>模型估计的概率与真实世界频率相一致的性质；本文将其作为评估预测可靠性的概念，并区分置信度、多类、类级与人类不确定性等定义。</td></tr><tr><td>期望校准误差</td><td>Expected Calibration Error (ECE)</td><td>最常用的置信度校准指标：按最大估计概率把样本分入 \(M\) 个等宽箱，计算各箱平均准确率与平均置信度之差的绝对值，按 \(|B_{m}|/n\) 加权求和。</td></tr><tr><td>置信度校准</td><td>Confidence calibration</td><td>对每个最高置信度 \(c\)，要求满足 \(\max(\hat{p}(X)) = c\) 的样本中预测正确的比例等于 \(c\)；只看最大置信度及其预测类别。</td></tr><tr><td>分箱</td><td>Binning</td><td>按最大置信度把样本划入区间以计算 ECE 的做法。等宽箱、等样本数箱或自适应分箱会改变结果；ECEsweep、ACE、TACE 等是对它的改进。</td></tr><tr><td>多类校准</td><td>Multi-class calibration</td><td>以完整预测向量 \(q\) 为条件：对任意 \(q \in \Delta_{K}\)，所有满足 \(\hat{p}(X) = q\) 的样本中真实类别 \(k\) 的占比应等于 \(q_{k}\)。</td></tr><tr><td>类级校准</td><td>Class-wise calibration</td><td>对每个类别 \(k\)，在不同样本的 \(\hat{p}_{k}(X)\) 相同的条件下要求 \(P(Y = k \mid \hat{p}_{k}(X) = q_{k}) = q_{k}\)；只约束单个类别分量，比多类校准弱。</td></tr><tr><td>人类不确定性校准</td><td>Human-uncertainty calibration</td><td>对每个具体样本 \(x\)，要求 \(\hat{p}_{k}(x)\) 等于人类标注者投票分布中类别 \(k\) 的频率 \(P_{\mathrm{vote}}(Y = k \mid X = x)\)；逐样本比较，比先前定义更严格。</td></tr><tr><td>人类熵校准误差</td><td>Human Entropy Calibration Error (EntCE)</td><td>定义为 \(\mathrm{EntCE}(x_{i}) = H(y_{i}) - H(\hat{p}_{i})\)，比较人类标注分布与模型预测的熵；只反映不确定性水平，对概率分量的置换不变。</td></tr><tr><td>人类排序校准分数</td><td>Human Ranking Calibration Score (RankCS)</td><td>对每个样本比较 \(\mathrm{argsort}(y_{i})\) 与 \(\mathrm{argsort}(\hat{p}_{i})\) 是否一致，计 1 或 0 后对 \(N\) 个样本取平均；只看排序，不看概率大小。</td></tr><tr><td>人类分布校准误差</td><td>Human Distribution Calibration Error (DistCE)</td><td>定义为 \(\mathrm{DistCE}(x_{i}) = \mathrm{TVD}(y_{i}, \hat{p}_{i})\)，用总变差距离衡量人类标签分布与模型预测分布之间的整体偏离；数值越小越接近。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>文中的多数类反例说明 ECE 可以为 0 而准确率并不高。若一个模型在 80% 样本上自信且正确、在 20% 样本上自信却错误，请估计它的准确率与校准表现会怎样；你会补充哪些指标来避免被 ECE 误导？</li><li>把 9 样本示例的箱数继续增加，直至每箱平均不足一个样本，ECE 会怎样变化？请用偏差—方差权衡比较等宽分箱、等样本数分箱与 ECEsweep，并说明 ACE/TACE 的阈值敏感性意味着什么。</li><li>在存在标注分歧的数据集中，什么情况下应使用类级校准或多类校准，什么情况下应改用人类不确定性校准？请从每样本标注数量、评估成本、应用风险和三项实例级指标的互补性展开讨论。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Understanding Model Calibration is an illustrated ICLR Blogposts 2025 tutorial, also available as arXiv:2501.19047, that explains calibration for classification models and the widely used expected calibration error (ECE). It defines confidence calibration, walks through ECE binning with a nine-sample example, and reviews three criticisms: low ECE does not imply high accuracy, results depend on binning, and only the maximum probability is used. The author then describes multi-class, class-wise, and human-uncertainty calibration, the last comparing predictions with annotator vote distributions rather than a single gold label. EntCE, RankCS, and DistCE are introduced with their limitations. The paper is a conceptual guide and literature overview, not a new method or benchmark; it is an arXiv preprint and has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p24.json" data-img="../assets/papers/issue10/p24/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p24-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p24-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 17 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p24-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p23.html">← 上一篇：归纳保形预测：带 Python 示例的入门教</a><a class="btn ghost" href="issue10-p25.html">下一篇：模拟推断：给 CMB 功率谱一个神经似然 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

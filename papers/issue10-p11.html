@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 11 · 用阿贝尔群温和走进惯性 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 11</div>
+<section class="paper-hero">
+  <div class="kicker">论文 11 · 数学 · 群论</div>
+  <h1>用阿贝尔群温和走进惯性</h1>
+  <p class="en">A Gentle Introduction to Inertia via Abelian Groups</p>
+  <div class="badges"><span class="badge area">数学</span> <span class="badge gold">适合新手 · 2026</span> <span class="badge">数学 · 群论</span> <span class="badge arxiv">arXiv 分区：math.GR</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Peter Danchev, Brendan Goldsmith, Fatemeh Karimi<br>arXiv preprint arXiv:2612.24067 (2026)<br>arXiv:2612.24067 ｜ 主分区 math.GR ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.24067" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.24067" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇说明性预印本要回答的不是一个技术性定理，而是：<strong>“惯性”这个来自群论的概念，在阿贝尔群里究竟长什么样？</strong> 作者从完全不变子群与特征子群这两个熟悉概念出发，逐步引入完全惰性、特征惰性、可通约性、最小完全惯性与一致完全惰性，并把循环 \(p\)-群直和与自由群的最小完全惯性证明写得相当完整。</p>
+<p><strong>值得读的是它把“有限差异”作为一条主线。</strong> 完全惰性只要求 \((H+\varphi(H))/H\) 有限，而不是 \(H\) 与 \(\varphi(H)\) 可通约；最小完全惯性问的正是何时这种“弱”条件已足以把一个完全惰性子群拉回某个完全不变子群的可通约类。若你想补上“为什么群论学家关心惰性子群”的代数直觉，或需要一份从定义到证明的自足路线，这篇 46 页的短文很合适。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>本文以加法阿贝尔群为入口，系统介绍完全不变/特征子群、完全/特征惰性子群与可通约性，证明循环 \(p\)-群直和及任意秩自由群具有最小完全惯性，并刻画一致完全不变子群、证明一致完全惰性子群总与完全不变子群可通约。</p>
+<p><strong>【English】</strong>This expository preprint introduces inertia for abelian groups through fully invariant and characteristic subgroups, develops fully and characteristically inert subgroups and commensurability, proves minimal full inertia for direct sums of cyclic p-groups and free abelian groups, and shows uniformly fully inert subgroups are commensurable with fully invariant ones.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>惯性概念源自 Otto Kegel 对正规子群的推广：子群 \(H\) 在（一般非阿贝尔）群 \(G\) 中惰性，是指对每个 \(g\in G\)，\(|H:g^{-1}Hg\cap H|\) 有限。本文把语境限制到加法书写的阿贝尔群，以便用模论式的指数与同态工具处理。</li><li>在阿贝尔群中，指数 \(|H:K|\) 有限等价于商群 \(H/K\) 有限；将“对每个自同态或自同构，像与原群之并模原群的商有限”作为条件，就得到完全惰性与特征惰性这两种比完全不变/特征更弱的性质。</li><li>经典阿贝尔群结构理论（Kaplansky、Fuchs）提供了 \(\mathbb{Z}(p^{n})\)、\(\mathbb{Z}(p^{\infty})\)、纯子群与直和分解等工具；完全不变子群在直和中的逐项分解，是全文反复使用的主线。</li><li>早期惯性研究的中心问题之一，是刻画何时每个完全惰性子群都与某个完全不变子群可通约（最小完全惯性）。本文用统一方法处理循环 \(p\)-群直和与自由群，并进一步讨论带统一界的“一致”版本。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>从完全不变子群 \(F(G)\) 与特征子群 \(C(G)\) 出发：完全不变用所有自同态 \(\varphi(H)\leq H\) 定义，特征用所有自同构 \(\theta(H)=H\) 定义；证明直和分解（命题 2.4）以及特征子群情形的额外假设（\(1_{A}\) 是两个自同构之和，命题 2.5、4.15）。</li><li>引入可通约性 \(H\sim K\iff H\cap K\) 在 \(H\) 与 \(K\) 中指数都有限；建立它是等价关系、同态判据、\(p\)-群中的结构刻画 \(H=F\oplus C\)、\(K=F&#x27;\oplus C\)（\(F,F&#x27;\) 有限），以及 Pierce 引理：有限指数子群包含余有限指数的直和项。</li><li>用短正合列与指数估计证明完全惰性对和封闭、与完全不变子群交后仍保持、在有限指数或可通约替换下不变（命题 4.4–4.14）；对特征惰性证明相应直和分解（命题 4.15），并借 Corner 实现定理构造 \(FI(G)\subsetneq CI(G)\)（例 4.16）。</li><li>定义最小完全/特征惯性。对直和 \(G=\bigoplus_{i\in I}G_{i}\) 的完全惰性子群 \(H\)，证明 \(H\) 与 \(\bigoplus_{i}\pi_{i}(H)\) 可通约，且除有限多个分量外 \(\pi_{i}(H)\) 都在 \(G_{i}\) 中完全不变（命题 5.7）；再用引理 2.9 把 \(X\) 扩张为完全不变子群，得到定理 5.8、5.11。</li><li>最后对完全不变与完全惰性加“统一界”：定义一致完全不变、一致特征、一致完全惰性与一致特征惰性；分类一致完全不变子群（定理 6.8），并用 \(H\mapsto H\oplus H\) 的倍化技巧把一致完全惰性化到完全不变（定理 6.12，依赖一个主要事实）。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>结构工具：命题 2.4 给出直和中的完全不变子群分解；命题 3.10 给出 \(p\)-群可通约性的直和项刻画；引理 3.8（Pierce 引理）说明有限指数子群包含直和项 \(K\) 且 \(G/K\) 有限。</li><li>秩一现象：例 4.19–4.21 证明 \(\mathbb{Z}\) 与 \(\mathbb{Q}\) 的所有子群都同时属于四类；任一秩一挠自由群的每个子群都完全惰性且特征惰性，故 \(FI(G)=CI(G)\)。</li><li>严格分离：例 4.16 构造约化 \(p\)-群 \(G\) 使 \(FI(G)\subsetneq CI(G)\)；命题 4.17 说明若 \(\operatorname{Aut}(G)\) 加法生成 \(\operatorname{End}(G)\)，则 \(C(G)=F(G)\) 且 \(CI(G)=FI(G)\)。</li><li>最小完全惯性：定理 5.8（任意循环 \(p\)-群直和）与定理 5.11（任意秩自由阿贝尔群）成立；但例 5.12（满足 \(R=pR\) 的秩一挠自由群）与例 5.13（某些 \(p\)-群，如 \(B_{1}\) 与其挠完备化 \(B_{2}\) 的直和）说明该性质并不普遍，也不对直和封闭。</li><li>一致版结论：定理 6.8 完全分类一致完全不变子群；定理 6.12 证明任意群的一致完全惰性子群都与某个完全不变子群可通约。作者说明证明依赖于“每个一致特征惰性子群与特征子群可通约”这一未在文中证明的主要事实。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>惯性</td><td>Inertia</td><td>群论中由 Kegel 引入的概念：子群 \(H\) 在群 \(G\) 中惰性，指对每个 \(g\in G\)，\(H\) 与共轭 \(g^{-1}Hg\) 的交在 \(H\) 中指数有限。本文只研究阿贝尔群情形下的几种加强概念。</td></tr><tr><td>完全不变子群</td><td>Fully invariant subgroup</td><td>对群 \(G\) 的每个自同态 \(\varphi\) 都有 \(\varphi(H)\leq H\) 的子群 \(H\)，所有此类子群记作 \(F(G)\)。它一定是特征子群，反之一般不然。</td></tr><tr><td>特征子群</td><td>Characteristic subgroup</td><td>对群 \(G\) 的每个自同构 \(\theta\) 都有 \(\theta(H)=H\) 的子群，记作 \(C(G)\)。总有 \(F(G)\subseteq C(G)\)。</td></tr><tr><td>完全惰性子群</td><td>Fully inert subgroup</td><td>对 \(G\) 的每个自同态 \(\varphi\)，商群 \((H+\varphi(H))/H\) 都有限的子群 \(H\)，集合记作 \(FI(G)\)。完全不变子群与有限指数子群都是完全惰性的。</td></tr><tr><td>特征惰性子群</td><td>Characteristically inert subgroup</td><td>对 \(G\) 的每个自同构 \(\alpha\)，商群 \((H+\alpha(H))/H\) 都有限的子群 \(H\)，集合记作 \(CI(G)\)。因自同构是自同态，总有 \(FI(G)\subseteq CI(G)\)。</td></tr><tr><td>可通约子群</td><td>Commensurable subgroups</td><td>子群 \(H,K\) 满足 \(H\cap K\) 在 \(H\) 与 \(K\) 中指数都有限，记作 \(H\sim K\)。它是等价关系；在 \(p\)-群中 \(H\sim K\) 当且仅当 \(H=F\oplus C\)、\(K=F&#x27;\oplus C\)，\(F,F&#x27;\) 有限。</td></tr><tr><td>最小完全惯性</td><td>Minimal full inertia</td><td>群 \(G\) 的每个完全惰性子群都与 \(G\) 的某个完全不变子群可通约。它与命题 4.14 的逆命题有关；循环 \(p\)-群的直和与自由阿贝尔群都具有该性质。</td></tr><tr><td>纯子群与 m.p.i.p.</td><td>Pure subgroup; minimal pure invariance property</td><td>\(H\) 在 \(G\) 中纯指 \(H\cap nG=nH\)；若 \(G\) 的纯完全不变子群只有 \(0\) 与 \(G\)，称其具有最小纯不变性（m.p.i.p.）。约化 \(p\)-群与同型完全可分解群具有该性质。</td></tr><tr><td>一致完全不变子群</td><td>Uniformly fully invariant subgroup</td><td>存在正整数 \(k\)，使 \(U\) 完全不变且对所有非平凡自同态 \(\varphi\) 有 \(|U/\varphi(U)|\leq k\)。定理 6.8 给出分类：无挠时 \(G=H\cong\mathbb{Q}\)，其余情形只可能全群或有限。</td></tr><tr><td>一致完全惰性子群</td><td>Uniformly fully inert subgroup</td><td>存在正整数 \(n\)，使对所有自同态 \(\varphi\) 都有 \(|\varphi(H)/(H\cap\varphi(H))|\leq n\)。它比完全惰性严格更强；定理 6.12 证明它总与某个完全不变子群可通约。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>为什么完全惰性只要求 \((H+\varphi(H))/H\) 有限，而不直接要求 \(H\sim\varphi(H)\)？如果把定义改成“对所有自同态 \(\varphi\)，\(H\) 与 \(\varphi(H)\) 可通约”，你认为哪些结论会失效或需要更强的假设？</li><li>循环 \(p\)-群直和与自由群的最小完全惯性证明都用了命题 5.7 和引理 2.9；请比较两者在“有限例外分量”上的处理方式有何异同（有限群 vs 有限秩自由群）。</li><li>定理 6.12 的证明依赖一个仅作为“事实”引用的命题：每个一致特征惰性子群都与某个特征子群可通约。若要求完全自足，你会怎样补这个洞？倍化 \(H\mapsto H\oplus H\) 与命题 2.4 的直和分解在证明中各起了什么作用？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This expository preprint gives a gentle introduction to inertia in abelian groups. Starting from fully invariant and characteristic subgroups, it defines fully inert and characteristically inert subgroups by the finiteness of \((H+\varphi(H))/H\). Commensurability is developed as an equivalence relation, with a structural criterion for p-groups. The authors prove that direct sums of cyclic p-groups and free abelian groups have minimal full inertia: every fully inert subgroup is commensurable with a fully invariant one. Counterexamples include rank-one torsion-free groups with R = pR and certain p-groups, and the paper shows FI(G) can be strictly smaller than CI(G). Finally, uniform versions are studied: uniformly fully invariant subgroups are classified, and every uniformly fully inert subgroup is shown to be commensurable with a fully invariant subgroup, modulo a quoted fact.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p11.json" data-img="../assets/papers/issue10/p11/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p11-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p11-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 46 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p11-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p10.html">← 上一篇：对称约化 min-plus 树中的欧拉锯齿数</a><a class="btn ghost" href="issue10-p12.html">下一篇：奇异值分解：从椭圆到算法的几何重发现 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

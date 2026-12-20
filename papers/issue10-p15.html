@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 15 · Intro2QC：面向高中生的量子计算工作坊 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 15</div>
+<section class="paper-hero">
+  <div class="kicker">论文 15 · 物理教育 · 量子计算</div>
+  <h1>Intro2QC：面向高中生的量子计算工作坊</h1>
+  <p class="en">Intro2QC: An Approachable Introduction to Quantum Computing for STEM Education in High Schools</p>
+  <div class="badges"><span class="badge area">物理学</span> <span class="badge gold">适合新手 · 2026</span> <span class="badge">物理教育 · 量子计算</span> <span class="badge arxiv">arXiv 分区：physics.ed-ph</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Jaimie A. Greasley, Thomas E. Baker<br>arXiv preprint arXiv:2607.27519 (2026)<br>arXiv:2607.27519 ｜ 主分区 physics.ed-ph ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2607.27519" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2607.27519" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇 2026 年的 arXiv 预印本不提出新的量子算法，而是回答一个教学落地问题：怎样让没有微积分、线性代数或编程先修的高中生，在 80–90 分钟内建立对“量子计算是什么、为何可能有用、如何动手编写”的初步理解。Intro2QC 把“动机先行”落实到三段式流程——从早晨流程的组合爆炸与 \(2^{N}\) 穷举讲起，用布洛赫球、毛绒猫和 EPR 故事演示叠加、坍缩、干涉与纠缠，再在浏览器中的 Qiskit 教程里用 Pauli X、Hadamard 与受控 X 门完成小挑战。</p>
+<p><strong>对教师和科普设计者更有价值的是课程材料与论证边界的对应关系。</strong>论文给出 39 个学习点、完整教案、幻灯片、网站与可视化设计，并说明多模态、情境化、科学本质和减少数学形式化的依据；但效果证据仅来自自愿匿名反馈，不能当作严格的学习成效研究。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>Intro2QC 是一场面向 9–12 年级 STEM 学生的 80–90 分钟单次量子计算外展工作坊：它以组合优化和早晨流程类比建立动机，用布洛赫球、薛定谔猫与 EPR 演示讲概念，再通过浏览器中的 Qiskit 教程完成三个量子门的实践。</p>
+<p><strong>【English】</strong>Intro2QC is a single-session, 80–90 minute outreach workshop that introduces Grade 9–12 STEM students to quantum computing. It motivates the topic through combinatorial optimization and an everyday morning-routine analogy, uses the Bloch sphere, a Schrödinger&#x27;s cat toy demonstration, and an EPR story to explain superposition, measurement collapse, interference, and entanglement, and closes with a browser-based Qiskit tutorial covering three quantum gates. The paper also documents lesson plans, slides, and a Jupyter Book website, while its reported evaluation relies on optional anonymous feedback rather than controlled learning-outcome measures.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>量子技术投资、产业岗位与公共讨论快速增长，作者据此论证社会需要更广泛的量子素养和人才储备；高中阶段的外展被视为扩大参与面、让更多元的学生接触量子职业路径的入口。</li><li>大学量子物理课程通常到本科物理学位后段才开设，依赖微积分与线性代数；量子计算课程又多集中在研究生或专门项目。开放网络资源也常默认学习者已有线性代数、科学编程和量子力学基础。</li><li>已有的高中量子外展项目在内容、实验重点、时长、教学法（动手活动、游戏、计算练习）和数学严谨度上差异很大；文献总结的有效策略包括多模态呈现、联系现实应用、使用类比、讲授科学本质（NOS）以及偏重定性理解。</li><li>Intro2QC 试图用一场可复制的单次工作坊填补“低门槛、短时、可动手”的空缺：把优化挑战、量子概念和在线编程连成一条线，并提供教师可直接使用的教案、幻灯片和网站材料。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>标准工作坊为 80–90 分钟，分三段：第 1 部分“为什么计算很难”约 20–25 分钟；第 2 部分“什么是量子计算”约 30–35 分钟；第 3 部分在线量子编程约 30 分钟。另有把前两部分压缩为 20 分钟简介的 50 分钟精简版。</li><li>第 1 部分用“早晨流程”构造黑箱计算器 LifeScore：3 个决策变量分别有 3、2、5 个自由度，由乘法法则得 \(C=3\times 2\times 5=30\) 种流程。再把每个变量编码为 1 位，得到 \(2^{N}\) 个位串；一台计算器顺序穷举需指数时间，\(2^{N}\) 台并行则需指数级内存，借此引出后面量子计算的动机。</li><li>第 2 部分先用布洛赫球区分经典比特（南北极）与纯单量子比特（球面任一点），再讲叠加、测量坍缩、干涉与纠缠。薛定谔猫毛绒玩具演示“翻动—停下观察—重复制备”，EPR 双猫演示关联坍缩，并强调量子力学不允许超光速传信。</li><li>第 3 部分使用 IBM Qiskit 与 Jupyter Book 网站，浏览器内通过 Live Code 运行代码。核心只覆盖 Pauli X、Hadamard 与受控 X 三个门，用电路图、布洛赫向量、态跃迁动画和测量直方图帮助理解；9 个编程活动中只有 3 个是工作坊必做，其余为课后拓展。</li><li>教学设计以情境化“动机先行”为主线，综合实物演示、纸面练习、课堂讨论、图形化模拟与编程等多模态活动；同时通过量子史与玻尔—爱因斯坦论战讲授科学本质，在 DeFT 多表征框架下控制数学形式化，先用图形和概念建立理解，再逐步引入方程与狄拉克记法。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>作者报告工作坊在国际量子科学与技术年期间面向大维多利亚地区多所学校的约 160 名 9–12 年级学生开展，并称学生与教师的口头反馈显示材料有吸引力、难度合适。</li><li>开放资源包括 GitHub 上的演示幻灯片和不足 25 页的教案，以及 Intro2QC 网站与交互编程教程。教案列出 39 个关键学习点（第 1 部分 9 个、第 2 部分 12 个、编程 18 个），并提供课堂演示说明与讨论提示。</li><li>效果证据来自自愿填写的匿名非正式反馈表：绝大多数回应者给工作坊体验 8/10 或更高，几乎所有回答给“容易跟上”3/5 或更高，视觉材料作为学习辅助获得很高评价。</li><li>论文没有报告对照实验、前后测、延迟测验、回应率、学生先验背景或标准化学习结果，因此可支持的只是“参与者主观反馈积极”，不能证明量子知识显著提升或相对其他课程更有效。</li><li>设计和材料层面，作者称网站、嵌入代码和课内预置代码降低了安装门槛与编程先修要求；教师只需准备投影、联网终端和浏览器，学生即可完成三个核心编程活动。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>量子比特</td><td>Qubit</td><td>量子信息的基本单位。工作坊把例子限于二能级系统；纯单量子比特状态可在布洛赫球面上用向量表示。</td></tr><tr><td>布洛赫球</td><td>Bloch sphere</td><td>纯单量子比特状态的几何表示。经典比特的“0”和“1”分别对应南北极，纯量子比特则可指向球面上任意一点。</td></tr><tr><td>量子叠加</td><td>Quantum superposition</td><td>未测量时，量子比特可由概率幅组合多个经典可观测结果；不能理解成“同时确定地等于 0 和 1”，因为测量只给出一个概率性结果。</td></tr><tr><td>测量坍缩</td><td>Measurement collapse</td><td>对量子系统测量后，叠加态概率性地变为某一经典结果；要估计测量前的概率分布，必须多次制备并统计结果频数。</td></tr><tr><td>量子干涉</td><td>Quantum interference</td><td>多个量子概率幅叠加，使某些结果的概率增大（相长干涉）或减小（相消干涉）；量子算法借此放大目标答案、压制无用输出。</td></tr><tr><td>量子纠缠</td><td>Quantum entanglement</td><td>多个量子比特的联合态不能因式分解为各自独立的状态，测量结果彼此关联；工作坊用两只毛绒猫和不可分离的纠缠态式子引入。</td></tr><tr><td>局域实在论</td><td>Local realism</td><td>认为客体具有独立于测量的确定性质，且这些性质只受环境中近邻影响；EPR 与贝尔实验的讨论把它作为被量子力学挑战的假设。</td></tr><tr><td>量子电路</td><td>Quantum circuit</td><td>用线路图表示量子比特、量子门和测量的计算模型；学生用 Qiskit 创建电路、施加门、执行并查看测量结果的直方图。</td></tr><tr><td>科学本质</td><td>Nature of science (NOS)</td><td>关于科学知识如何形成、检验和变化的认识论理解，包括区分观察与推断、理论与定律，以及认识科学的暂定性、创造性和文化嵌入。</td></tr><tr><td>多模态学习</td><td>Multimodal learning</td><td>用实物演示、纸笔练习、讨论、图形模拟和编程等多种方式呈现同一概念，为不同学习风格的学生提供多个参与和理解的入口。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>“LifeScore”早晨流程类比把优化写成 \(C=d_{1}\times \cdots \times d_{N}\)，再由二进制编码得到 \(2^{N}\) 次穷举。若换成旅行商问题，你会保留哪些元素、替换哪些元素？这个类比在多大程度上仍能帮助学生理解“量子计算可能有帮助”，而不会误导为量子计算机已经能高效求解所有 NP 难问题？</li><li>作者强调 \(N\) 个量子比特的叠加不能一次读出 \(2^{N}\) 个答案。请结合布洛赫球、测量坍缩、干涉与纠缠设计一段 5 分钟讲解，并分别指出“同时试遍所有答案”和“纠缠允许超光速传信”两种误解错在哪里。</li><li>论文以自愿匿名反馈表的总体评分支持“工作坊受欢迎”。如果要评估下一轮约 160 名学生，你会如何设置前后测、对照或准实验、兴趣与焦虑、教师实施保真度及回应偏差分析？在单次工作坊的约束下，哪些指标可行，哪些结论仍不宜声称？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Intro2QC is a 2026 arXiv preprint from the University of Victoria that presents a single-session outreach workshop for Grades 9–12 STEM students. The 80–90 minute session has three parts: a morning-routine optimization analogy that motivates exponential exhaustive search, a conceptual introduction to qubits using the Bloch sphere, Schrödinger&#x27;s cat and EPR toy demonstrations, and a browser-based Qiskit programming tutorial. Students encounter Pauli X, Hadamard and controlled-X gates, creating superpositions, entangled Bell states and measurement histograms without installing software. The authors report delivering the workshop to about 160 students in British Columbia and positive optional anonymous feedback, but no controlled learning-outcome evaluation. Core contributions are open lesson plans with 39 learning points, slides and a Jupyter Book website, grounded in multimodal, context-first, nature-of-science and multiple-representation design.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p15.json" data-img="../assets/papers/issue10/p15/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p15-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p15-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 17 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p15-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p14.html">← 上一篇：用约束规划实现深度最优量子比特路由</a><a class="btn ghost" href="issue10-p16.html">下一篇：弯曲几何视觉入门：给物理学家的直观导论 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

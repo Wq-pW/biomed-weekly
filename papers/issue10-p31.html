@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 31 · 太阳能 TinyML 节点：多鸟种鸣声分类 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 31</div>
+<section class="paper-hero">
+  <div class="kicker">论文 31 · 电气工程 · 边缘音频处理</div>
+  <h1>太阳能 TinyML 节点：多鸟种鸣声分类</h1>
+  <p class="en">A Solar-Powered TinyML Node for Multi-Species Bird Call Classification over LoRaWAN</p>
+  <div class="badges"><span class="badge area">电气工程与系统科学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">电气工程 · 边缘音频处理</span> <span class="badge arxiv">arXiv 分区：eess.AS · eess.SP · eess.SY</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Bert Pyck, Jona Cappelle, Lieven De Strycker, Liesbet Van der Perre<br>arXiv preprint arXiv:2612.26533 (2026)<br>arXiv:2612.26533 ｜ 主分区 eess.AS ｜ 交叉 eess.SP、eess.SY</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.26533" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.26533" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本将<strong>设备端多物种鸟类分类、声唤醒、LoRaWAN 与太阳能供电</strong>放进同一个能量预算。节点在 ESP32-S3 上运行 74.8 kB 的 INT8 DS-CNN，只发送 2 B 结果，所以音频从不离开设备；作者还分别报告帧级、录音级、量化模型和分阶段能耗，适合用来理解 TinyML 系统设计如何被内存、功耗和通信法规共同约束。</p>
+<p><strong>更值得看的是它把能量账算到了日尺度。</strong>0.60 J/周期的实测显示录音占 79%，真正困难的是长时间监听；目标设计用 VM1010 将监听电流降到约 10 \(\mu\text{A}\)，并以 12 月平均采集量论证全年能量中性。阅读时应区分已实测的原型与尚未装配的声唤醒、接收窗口和太阳能采集假设，也要留意 BirdNET 标注与录音级测试给出的有限泛化证据。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>一种在 ESP32-S3 上以 74.8 kB INT8 DS-CNN 分类 18 种鸟鸣与噪声的太阳能 TinyML 节点；仅经 LoRaWAN 发送 2 B 结果，实测检测周期耗能 0.603 J，并以声唤醒设计论证每天 500 次检测时全年能量中性。</p>
+<p><strong>【English】</strong>A solar-powered ESP32-S3 TinyML node classifies 18 bird species and noise on-device with a 74.8 kB INT8 DS-CNN, transmits only 2 B over LoRaWAN, and uses a measured 0.603 J detection cycle plus a wake-on-sound sleep budget to argue year-round energy neutrality at 500 detections per day.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>被动声学监测能连续、非侵入地记录鸟鸣，但 BirdNET 类模型通常依赖智能手机、单板机或服务器；自主录音器常把音频存数周后再分析，带来延迟、海量数据与隐私风险。</li><li>LoRaWAN 适合偏远地区的低功耗远距离回传，却受吞吐量与占空比约束，无法传原始音频；边缘 TinyML 把量化模型放进 MCU，只上报紧凑结果，正对应这一矛盾。</li><li>已有 MCU 鸟鸣工作多检测“任意鸟”、单物种或少数猫头鹰鸣声；多物种分类、能量采集和远距离无线链路此前很少被放进同一个实测能量预算。</li><li>节点还须满足声音采集、内存与特征一致性、EU868/TTN 上报上限和连续七天无日照的续航要求；这些需求把模型选择、预处理、休眠策略和电源管理耦合在一起。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>端到端镜像流程：节点与训练流程共用预加重、200–7600 Hz 带通、STFT 与 64 波段 PCEN 前端；C 实现从训练流程导出常数，检查的 450 个测试帧与 Python 特征预测类别一致。</li><li>模型：46.8k 参数的 DS-CNN，首层 16 通道 \(3\times 3\) 卷积，后接 5 个深度可分离卷积；训练后全量化为 74.8 kB INT8，用 TFLM 在 ESP32-S3 上推理，仅当最高类别为物种且置信度至少 70% 时才上报。</li><li>通信：2 B LoRaWAN 载荷分别编码类别索引与置信度；EU868 Class A、OTAA，启用 ADR，从 SF7/125 kHz 开始，每次上行 46 ms，受 TTN 每天 30 s 合理使用上限约束约 650 次/天。</li><li>能量设计：两节 2900 mAh 电芯并联，1.2 W 太阳能板经 BQ24210 充电；目标设计用 VM1010 声唤醒（约 10 \(\mu\text{A}\)）让 MCU 深度休眠，并以网络时间限制每日监听窗口和低电压滞回。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>模型宽度 ×1：浮点帧准确率 89.3%、宏 F1 90.5%、录音组准确率 91.9%；按录音平均后 96.1% 的鸟类录音（516/537）正确，部署的 INT8 模型在 2000 个随机测试帧上准确率 87.2%。</li><li>错误主要来自噪声类：21.2% 的噪声帧被判为鸟，鸟类帧仅有 3.6% 被判为噪声；70% 置信度阈值在录音组输出上通过 78.2%，通过者中 96.7% 正确。</li><li>一个检测周期平均 3.60 s、耗能 0.603 J；录音占 79.0%，特征提取与模型处理合计 15.5%（93.4 mJ），LoRa 发送占 3.4%。</li><li>以 500 次/天计，日耗能 495 J；2023 年 12 月平均采集 974 J/天，为消耗的 2.0 倍，而最暗日仅 128 J、月内有八天低于设计负载消耗；12 月平均采集在 50% 效率下仍覆盖 1.6 倍。电芯理论续航 114 天无日照。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>TinyML</td><td>Tiny Machine Learning</td><td>把机器学习模型部署到资源受限微控制器上的技术方向；本文用其指在 ESP32-S3 上完成鸟鸣特征提取和推理，而非上传音频到云端。</td></tr><tr><td>PCEN</td><td>Per-Channel Energy Normalization</td><td>逐通道能量归一化：对每个梅尔频带按时间平滑能量进行归一化，替代对数压缩；可抑制平稳背景噪声并降低对麦克风增益的依赖。</td></tr><tr><td>DS-CNN</td><td>Depthwise-Separable Convolutional Neural Network</td><td>深度可分离卷积神经网络：把标准卷积拆成逐通道深度卷积与逐点卷积，以减少参数和运算量；本文用其构建 46.8k 参数分类器。</td></tr><tr><td>INT8 量化</td><td>8-bit integer quantization</td><td>将训练后的浮点权重和激活映射到 8 位整数，并配合整数运算推理；本文模型由浮点转为 74.8 kB 的 INT8 版本，帧准确率损失 2.1 个百分点。</td></tr><tr><td>LoRaWAN</td><td>Long Range Wide Area Network</td><td>低功耗广域网协议，采用 LoRa 调制与星型网络；本文用 EU868 Class A、OTAA 和 ADR，只发送 2 B 检测结果。</td></tr><tr><td>SF7</td><td>Spreading Factor 7</td><td>LoRa 的扩频因子 7：扩频因子越低，空中时间越短但链路预算越低；本文在 SF7/125 kHz 下测得一次上行 46 ms。</td></tr><tr><td>声唤醒</td><td>Wake-on-sound</td><td>用低功耗模拟麦克风监测声级并唤醒休眠 MCU 的机制；本文目标设计采用 VM1010（监听约 10 \(\mu\text{A}\)），以减少长时间监听的开销。</td></tr><tr><td>录音级划分</td><td>Recording-level split</td><td>按来源录音而非单个切帧分配训练、验证和测试集，避免同一段录音的近重复帧跨集合造成信息泄漏；本文还用物种分层。</td></tr><tr><td>ADR</td><td>Adaptive Data Rate</td><td>LoRaWAN 的自适应数据速率：网络可调整节点的扩频因子、带宽和发射功率；本文节点从 SF7/125 kHz 开始。</td></tr><tr><td>宏 F1</td><td>Macro-averaged F1 score</td><td>先对每个类别计算精确率与召回率的调和平均，再对类别等权平均；本文按 18 个物种加噪声类报告帧级宏 F1。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>声唤醒阈值同时影响漏检与误唤醒。若阈值设得过低，模型会把更多非鸟声分到噪声类；若设得过高，又会漏掉安静或远处的鸣声。你会如何用现场数据设计一个以“全年能量中性”为约束的阈值选择实验，并说明需要记录哪些标签和功耗量？</li><li>作者用 89.3% 的帧准确率、96.1% 的鸟类录音准确率、91.9% 的录音组准确率和 87.2% 的 INT8 帧准确率描述模型。它们分别回答什么问题？如果要向生态学家解释系统可靠性，你会补充哪些按物种、背景噪声和置信度分层的指标？</li><li>论文的太阳能采集量由单一气象站辐照度、60% 假定效率和未装配的 VM1010 休眠模型推算。请设计一个最小的现场验证方案，列出至少三项必须实测的量，并说明若 12 月连续一周阴雨，你如何判断 114 天续航结论是否仍然可信。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This preprint presents a solar-powered ESP32-S3 TinyML node that classifies 18 bird species plus noise entirely on-device and sends only a 2-byte LoRaWAN result. A 74.8 kB INT8 depthwise-separable CNN uses a PCEN mel front-end matched to training; on a recording-level split it reaches 89.3% frame accuracy and 96.1% bird-recording accuracy, while the deployed INT8 model reaches 87.2%. A measured 3.60 s detection cycle costs 0.603 J, with recording accounting for 79% and feature extraction plus inference only 15.5%. The target design adds a VM1010 wake-on-sound microphone and calculated sleep current, giving 495 J per day at 500 detections; a 1.2 W panel is estimated to cover this twice on average even in December. Limitations include BirdNET-derived archive labels, an unpopulated wake-on-sound microphone, unmeasured receive-window energy, and estimated solar harvest. The work is an arXiv preprint and has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p31.json" data-img="../assets/papers/issue10/p31/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p31-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p31-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 6 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p31-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p30.html">← 上一篇：实体骰子与电脑抽签：下注更频繁？</a><a class="btn ghost" href="../issues/issue-10.html">回到第 10 期导读 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

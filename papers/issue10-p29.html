@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 29 · FastNet 2.0：用单一小波损失做全球预报 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 29</div>
+<section class="paper-hero">
+  <div class="kicker">论文 29 · 地球科学 \(\cdot  AI\) 气象预报</div>
+  <h1>FastNet 2.0：用单一小波损失做全球预报</h1>
+  <p class="en">Technical overview and architecture of the FastNet Machine Learning weather prediction model, version 2.0 (global deterministic)</p>
+  <div class="badges"><span class="badge area">地球与环境科学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">地球科学 \(\cdot  AI\) 气象预报</span> <span class="badge arxiv">arXiv 分区：physics.ao-ph</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Evangeline Corcoran, Simon Boardman, Matthew Burnand, Carlo Cafaro, James Chappell, Eric G. Daub et al.<br>arXiv preprint arXiv:2612.26768 (2026)<br>arXiv:2612.26768 ｜ 主分区 physics.ao-ph ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.26768" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.26768" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>FastNet v2.0 是英国气象局与 Alan Turing Institute 联合开发的全球中期确定性预报模型。它没有继续堆叠专门损失项，而是反过来问：能否用一个尺度感知的小波损失，同时替代 FastNet v1.1 为抑制谱阻尼、网格伪影和风速偏差而设计的多种损失？作者的回答是肯定的：把旧损失加回来，主要指标没有明显改善，训练吞吐却慢约 45%。</p>
+<p>这篇报告值得读的地方在于<strong>消融、两套独立检验与高影响天气个例被放在一起看</strong>。模型以 graph-transformer 替换消息传递 GNN，在 Anemoi 框架内以 N320（约 31 km）给出 10 天确定性预报，并新增总降水、对流降水和垂直速度。它相对 v1.1 的提升与相对业务英国气象局全球模式约 13% 的平均 RMSE 改善都有明确口径；读的时候要留意两边检验所用的参考分析并不相同，以及短时效地面变量、热带地面温度和热带气旋强度上的不足。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>FastNet v2.0 以 graph-transformer 编码—处理—解码为核心，用单一双树复小波（DTCWT）尺度感知损失训练，在 ERA5 上训练 1980–2022 年、以 N320（约 31 km）生成 10 天全球确定性预报，新增总降水、对流降水和垂直速度，并在 2023 年检验中显著优于 v1.1，平均 RMSE 比业务英国气象局全球模式低约 13%（两者参考分析不同）。</p>
+<p><strong>【English】</strong>FastNet v2.0 is a global deterministic machine-learning weather prediction model developed by the Alan Turing Institute and the Met Office. Built in the ECMWF Anemoi framework, it replaces message-passing graph networks with graph-transformer attention and is trained with a single dual-tree complex wavelet (DTCWT) scale-aware loss. It produces 10-day forecasts at N320 (about 31 km), adds total precipitation, convective precipitation and vertical velocity, substantially outperforms FastNet v1.1, and reports about 13% lower RMSE on average than the operational Met Office global model on 2023 forecasts, although the two are verified against different references.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>机器学习天气预报（MLWP）在再分析资料上训练的模型（如 GraphCast、AIFS）已能以远低于物理模式的计算成本给出有竞争力的中期预报，但确定性模型常随预报时效变平滑、抑制极端值。</li><li>FastNet v1.0 用轻量的编码—处理—解码 GNN 在 O96 与 N320 上预报 6 小时增量；v1.1 为缓解谱阻尼、网格伪影与高风速低估，加入修正球谐（MSH）损失、水平梯度项和风速/风向解耦表示，技巧改善但训练目标更复杂。</li><li>FastNet v2.0 要回答的问题：能否用一个尺度感知的单一目标，达到同样的真实感并提高技巧，从而减少调参负担和训练成本？</li><li>评估资源：ERA5 由 IFS 的 4D-Var 生成、模型设定固定，是训练与检验参考；业务对照是英国气象局 2023 年运行的 UM 全球模式（GC4/GA8.0GL9.0，约 10 km），但两者对照使用的参考分析不同。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>架构：保留编码—处理—解码与自回归残差（预测 6 小时增量），在 ECMWF Anemoi 中实现；编码器、处理器、解码器都改用 graph-transformer 注意力，潜在空间为类似 GraphCast 的统一三角二十面体网格与多尺度连接，编码器由最近邻改为截断半径编码。</li><li>变量与预处理：13 个气压层（50–1000 hPa）的位势、纬向/经向风、比湿、温度，加地面变量，共 85 个输入、87 个输出；新增仅输出的垂直速度、总降水、对流降水；按层做标准化，tp、cp、q<em> 只除标准差，tp/q</em> 经 ReLU 限幅，cp 限在 \([0,1]\times tp\) 内。</li><li>三阶段训练：Stage 1 在 O96（\(\approx 100 km\)）10 万次迭代（16 GPU，540 GPU 小时），Stage 2a 在 N320（\(\approx 30 km\)）单步 5 万次（32 GPU，720 GPU 小时），Stage 2b 在 N320 以 \(1\to 12\) 步滚动微调 1.8 万次（32 GPU，1300 GPU 小时）；学习率 \(2\times 10^{-3}\to 3.2\times 10^{-4}\to 2.5\times 10^{-5}\)，潜在网格细化 \(5\to 6\) 级（平均节点距约 110 km）。</li><li>DTCWT 小波损失按尺度、位置、方向联合分解预报与目标，含振幅敏感与相干性敏感误差项，紧致支撑使训练信号比谱方法更局域；消融模型 wvlt-hgr-aw 额外加入水平梯度正则化与替代风场，训练吞吐约慢 45%、峰值显存几乎不变（约 36.6–36.9 GB）。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>对 v1.1：2023 年全年预报重网格到 1.5° 后，v2.0 在所有地面和气压层变量上的 RMSE 都更低，长时效 500 hPa 位势与 250 hPa 风速改善最大，热带改善最大；但短时效地面风（10u/10v/10ws/10wv）、2t、2d 和部分高层风/湿度 RMSE 更差，作者归因于 v2.0 保留更多细尺度结构，而 v1.1 平滑更强。总降水只有 v2.0 能预测。</li><li>损失消融：v2.0（wvlt）与 wvlt-hgr-aw 在所有变量上表现相近；后者仅对 10 米风速和总降水在中长时效略降 RMSE，海平面气压和 2 米温度几乎无差，高空曲线几乎重合。wvlt-hgr-aw 在 50 hPa 湿度和热带更差，热带 SDAF 活动升高但 RMSE/ACC 没有一致改善。</li><li>对英国气象局业务全球模式：2023 年每 3 天 00Z 初始化的评分卡上，v2.0 在大多数变量、层次、区域和时效上 RMSE 显著更低，所有变量平均改善 13.3%（摘要约 13%）；但热带地面温度全时效更差，其他区域短时效及少数变量前 12 小时更差；两模型分别对 ERA5 与自身分析检验。</li><li>地面风与高影响天气：v2.0 的 10 米风速分布在 T+24 到 T+240 与 ERA5 吻合、尾部比 v1.1 更接近；UM 的分布比 ERA5 更宽、上尾更重（分辨率差异），且 2023 年 UM 无 T+240 h 预报。热带气旋检验超过 3 天后 v2.0 中心气压与 UM 相当但两者都偏弱，UM 短时效更好，v2.0 长时效路径误差平均最多低约 200 km；相对 v1.1 路径改善约 50–100 km。</li><li>风暴 Babet（分析最低 MSLP 约 966–967 hPa）：v2.0 到 T+156 h 的气旋明显比 v1.1 深，96 小时后中心位置误差通常 \(&lt;250 km\)，而 v1.1 与 UM 常达 300–500 km；T+156 h 风场预报优于两者。降水不是输入，短时效仍抓住总体雨带，但南侧对流降水偏弱；T+156 h 所有模式降水都因低压位置误差而变差。作者称个例结论仍需更多研究确认稳健性。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>MLWP</td><td>Machine learning weather prediction</td><td>机器学习天气预报：用在再分析资料上训练的模型完成中期数值天气预报；文中 FastNet v2.0 属全球确定性 MLWP 模型。</td></tr><tr><td>Graph-transformer</td><td>Graph transformer</td><td>在图结构潜在网格上使用 transformer 注意力。FastNet v2.0 在 Anemoi 内用它替换 v1.1 的消息传递 GNN，覆盖编码器、处理器和解码器，并配合截断半径编码器与三角二十面体多尺度网格。</td></tr><tr><td>编码—处理—解码</td><td>Encode–process–decode</td><td>FastNet 的总体架构：先把大气场从原生网格编码到潜在球面网格，在潜在空间处理后，再解码回目标预报网格；v2.0 保留了这一流程，但内部组件换成 graph-transformer。</td></tr><tr><td>Anemoi</td><td>ECMWF Anemoi framework</td><td>ECMWF 的机器学习天气预报框架，为训练、推理和部署提供通用基础设施；FastNet v2.0 是其首个基于该框架的 FastNet 版本，支持各数据集专用编解码器共享潜在表示。</td></tr><tr><td>DTCWT</td><td>Dual-tree complex wavelet transform</td><td>双树复小波变换。FastNet v2.0 用基于 DTCWT 的单一损失替代 v1.1 的 MSH、梯度等专门损失：按尺度、位置和方向分解，含振幅敏感与相干性敏感的误差项。</td></tr><tr><td>wvlt-hgr-aw</td><td>Wavelet + horizontal gradient + alternative winds</td><td>v2.0 的消融变体：在只使用小波损失的基线上，再加入 v1.1 的水平梯度正则化与替代风场表示。主要指标与基线相近，但训练吞吐约慢 45%，峰值显存几乎不变。</td></tr><tr><td>ERA5</td><td>ECMWF Reanalysis v5</td><td>ECMWF 的再分析资料集（IFS 4D-Var、固定模式设定）。v2.0 用其 1980–2022 年、6 小时间隔、13 个气压层的 N320 数据训练，2023 年用于验证与检验；已知低估极端风、细尺度分辨率有限。</td></tr><tr><td>RMSE</td><td>Root mean square error</td><td>均方根误差，文中检验预报对参考分析偏差的主指标，按纬度面积权重 \(w_{i}\) 加权后计算，数值越低越好。它被 6.1–6.3 的结果比较大量使用。</td></tr><tr><td>ACC</td><td>Anomaly correlation coefficient</td><td>异常相关系数：预报异常与真值异常的面积加权相关，使用气候态 c_tlij 去异常后计算，数值越高越好；在 6.1–6.2 与 RMSE 并列报告。</td></tr><tr><td>SDAF</td><td>Standard deviation of analysis–forecast differences</td><td>分析—预报差异标准差（文中亦表述为预报异常的面积加权标准差），衡量预报相对气候态的振幅或活动强弱；升高的 SDAF 不等于 RMSE/ACC 改善。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>论文把 2023 年同时用于验证和测试，并称使用训练结束后的最后检查点而非验证损失最佳检查点，所以对 2023 年的偏差很小。你接受这个理由吗？若要检验 v2.0 对未见年份的泛化，你会如何重新划分验证/测试集或补充哪些检验？</li><li>4.3 节用 wvlt-hgr-aw 说明 v1.1 的损失项“没有必要”。这一消融能否排除“训练预算不足、超参数未针对组合损失调整”的可能？请从损失项的归纳偏置、训练时长/学习率、评测指标（RMSE 与 SDAF、谱指标）等角度设计后续实验。</li><li>v2.0 相对 v1.1 的提升不仅来自 graph-transformer 与小波损失，也伴随 N320 与 O96 的有效分辨率差异；相对业务 UM 的 13% 平均 RMSE 改善又用了不同参考分析。请分别说明这两个比较各自能支持什么结论、不能支持什么结论。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>FastNet v2.0 is a global deterministic machine-learning weather prediction model from the Alan Turing Institute and the Met Office. It keeps the encode–process–decode design but replaces message passing with graph-transformer attention inside the ECMWF Anemoi framework. Its main change is a single scale-aware loss based on the dual-tree complex wavelet transform, which decomposes errors by scale, location and orientation. Adding FastNet v1.1&#x27;s horizontal-gradient and alternative-wind terms gave little gain in headline metrics while slowing training by about 45%. Trained on ERA5 for 1980–2022, it forecasts 10 days at N320 (about 31 km) and adds total precipitation, convective precipitation and vertical velocity. On 2023 data it substantially beats v1.1 but has weaker short-lead surface-wind and 2-m temperature RMSE. Its average RMSE is about 13% lower than the operational Met Office global model, though the two are verified against different references.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p29.json" data-img="../assets/papers/issue10/p29/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p29-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p29-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 30 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p29-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p28.html">← 上一篇：高对比度成像：从星光中分离行星与星周盘</a><a class="btn ghost" href="issue10-p30.html">下一篇：实体骰子与电脑抽签：下注更频繁？ →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

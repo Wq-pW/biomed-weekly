@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 16 · 弯曲几何视觉入门：给物理学家的直观导论 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 16</div>
+<section class="paper-hero">
+  <div class="kicker">论文 16 · 物理学 · 弯曲几何与广义相对论</div>
+  <h1>弯曲几何视觉入门：给物理学家的直观导论</h1>
+  <p class="en">A visual introduction to curved geometry for physicists</p>
+  <div class="badges"><span class="badge area">物理学</span> <span class="badge gold">适合新手 · 2026</span> <span class="badge">物理学 · 弯曲几何与广义相对论</span> <span class="badge arxiv">arXiv 分区：physics.ed-ph · gr-qc</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Karol Urbański<br>arXiv preprint arXiv:2603.24409 (2026)<br>arXiv:2603.24409 ｜ 主分区 physics.ed-ph ｜ 交叉 gr-qc</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2603.24409" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2603.24409" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本要解决的是一个很具体的教学缺口：广义相对论教材往往很快进入张量演算，学生却始终没有机会真正“看见”弯曲空间。作者只用球面、平面交截、切平面、橘子皮和牙签这些简单工具，就把常曲率的黎曼与洛伦兹曲面排成一条连续的视觉路线，并把傅科摆、Thomas 进动和 Carter–Penrose 图都接到这条线上。</p>
+<p><strong>它的价值在于把几何直觉与常见错误一起讲清。</strong>为什么在闵可夫斯基图上直接套用普通三角函数是偷换？为什么“套个 \(i\)”能碰巧得到正确结果，却不适合作为物理推理？随后用双曲余弦得到 \(\delta\psi_{T}=2\pi(\gamma-1)\)，再把同一套共形投影术用于 \(dS_{2}\) 和 \(AdS_{2}\)，并用因果菱形把“保角不保面积”画出来。适合刚学完狭义相对论、准备进入广义相对论或微分几何的读者，也适合想改进课堂讲法的教师。<strong>注意：这是 arXiv 预印本，未经同行评审。</strong></p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>作者用平面交截、切空间展开与共形投影等初等可视化方法，统一构造常曲率黎曼与洛伦兹曲面，以傅科摆和 Thomas 进动展示几何相位，再借助双曲墨卡托投影得到 \(dS_{2}\) 与 \(AdS_{2}\) 的 Carter–Penrose 图，并用因果菱形标出共形畸变。</p>
+<p><strong>【English】</strong>This pedagogical preprint gives a visual construction of constant-curvature Riemannian and Lorentzian surfaces, uses them to explain Foucault&#x27;s pendulum and Thomas precession, and obtains Carter–Penrose diagrams for two-dimensional de Sitter and anti-de Sitter spaces through hyperbolic Mercator projections while visualising conformal distortion with causal diamonds.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>广义相对论把引力解释为时空弯曲，但微分几何教材常直接进入张量演算与线元；学生记住了公式，却未必能想象平坦、正曲率与负曲率空间。\(K=\kappa_{1}\kappa_{2}\) 背后的穹顶/马鞍面图像只反映一点附近的情形。</li><li>双曲空间整体不能嵌入三维欧氏空间，需要半平面、Poincaré 圆盘等模型；这些模型各有一套使用规则，测地线并不容易画。作者主张借助三维闵可夫斯基空间：双曲空间和洛伦兹常曲率曲面在那里都能作为嵌入曲面出现。</li><li>狭义相对论是读者的前置知识，也是本文的入口：四动量的质量壳 \(p^{\mu}=(m\cosh\zeta,\ m\sinh\zeta\cos\phi,\ m\sinh\zeta\sin\phi)\) 是一张双曲面，快度空间天然带着双曲几何；沿非测地闭路的平行移动则给傅科摆与 Thomas 进动提供统一解释。</li><li>\(dS_{2}\) 与 \(AdS_{2}\) 的 Carter–Penrose 图通常由坐标变换与紧化代数地得到；作者希望改成“画图”的几何步骤，并同时说明共形图虽然把类光锥保持为对角线，却会扭曲面积与局部尺度。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>平面交截构造：对嵌入 \(E^{3}\) 或闵可夫斯基空间的常曲率曲面，测地线是过原点与两点的平面和曲面的交线；这一点从球面推广到双曲面、\(dS_{2}\) 和 \(AdS_{2}\)，附录 A 用旋转/洛伦兹对称性与 Gauss 引理说明其成立。</li><li>平行移动与锥面展开：在球面上让矢量沿测地线或闭合球面三角形平行移动，由 Gauss–Bonnet 定理把转角与角盈余、曲率积分联系起来；对傅科摆的纬线圈，把各点切空间延伸成锥面并展开，读出 \(\omega=2\pi\sin\theta\)。</li><li>快度空间与 Thomas 进动：把恒定快度圆周运动画成快度空间中的非测地圆，沿其切空间形成锥面；用欧氏三角学得到 \(\delta\psi=2\pi/\sqrt{1+\beta^{2}}\) 并指出它暗中作了 Wick 转动，改用双曲余弦得 \(\delta\psi=2\pi\cosh\zeta=2\pi\gamma\)，Thomas 进动为 \(\delta\psi_{T}=2\pi(\gamma-1)\)。</li><li>双曲墨卡托投影与 Carter–Penrose 图：在 \(dS_{2}\) 上用类光平面截出类光测地线，取与管面相切的闵可夫斯基柱面；水平与竖直缩放都取 \(\operatorname{sech}\zeta\)，积分得 \(x=\phi\)、\(y=\arctan(\sinh\zeta)\)，把无限区域映到有限带；\(AdS_{2}\) 则嵌入 \(2+1\) 闵可夫斯基空间，与 \(dS_{2}\) 互换类时与类空方向。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>四类常曲率曲面全部给出嵌入与参数化：球面（\(E^{3}\)）、双曲空间（\(1+2\) 闵可夫斯基空间的质量壳上叶）、\(dS_{2}\)（同一空间中的管状叶面）与 \(AdS_{2}\)（\(2+1\) 闵可夫斯基空间）；从而能把曲率、测地线、平行移动和因果结构画在同一套视觉语言里。</li><li>傅科摆：把各点切平面展开成锥面，所得角为 \(\omega=2\pi\sin\theta\)（每恒星日）；赤道处为零，极点处为整圈。</li><li>Thomas 进动：正确的双曲结果给出总旋转 \(\delta\psi=2\pi\gamma\)，扣除整圈后的 Thomas 进动为 \(\delta\psi_{T}=2\pi(\gamma-1)\)；作者强调普通三角学得到的“接近答案”来自解析延拓/Wick 转动，不能当作合法的几何推理。</li><li>\(dS_{2}\) 的双曲墨卡托投影为 \(x=\phi,\ y=\arctan(\sinh\zeta)\)，共形因子 \(\lambda=\operatorname{sech}(\operatorname{arcsinh}(\tan y))\)；类光测地线仍为对角线，但因果菱形的面积随高度增大，定量显示保角不保面积。\(AdS_{2}\) 的 Carter–Penrose 图是倾斜柱面上的对应版本，空间含闭合类时曲线，需用区块或通用覆盖空间。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>测地线</td><td>Geodesic</td><td>曲面上“尽可能直”的曲线；本文用平面交截或“沿自身方向平行移动矢量”来构造，球面上即大圆。</td></tr><tr><td>切空间</td><td>Tangent space</td><td>流形上一点处与曲面相切的线性空间，记为 \(T_{x}M\)；文中把它沿路径延伸来构造锥面并计算平行移动。</td></tr><tr><td>平行移动</td><td>Parallel transport</td><td>用补偿曲率的旋转把矢量沿曲线输运，使长度不变且保持相切；沿闭合路径回到原点时的转动体现和乐。</td></tr><tr><td>高斯曲率</td><td>Gaussian curvature</td><td>两个主曲率的乘积 \(K=\kappa_{1}\kappa_{2}\)；球面为正、双曲空间为负，是本文组织曲面的中心概念。</td></tr><tr><td>角亏损</td><td>Angular deficit</td><td>正曲率球面三角形的内角和大于 \(\pi\)，其盈余等于平行移动的转角；双曲三角形则内角和小于 \(\pi\)。本文用它判断曲率符号。</td></tr><tr><td>快度</td><td>Rapidity</td><td>相对论速度的双曲参数 \(\zeta\)，满足 \(\beta=\tanh\zeta\)；洛伦兹推动等价于快度空间中的双曲旋转。</td></tr><tr><td>质量壳</td><td>Mass shell</td><td>四动量末端在 \(1+2\) 闵可夫斯基空间中构成的曲面 \(p^{\mu}=(m\cosh\zeta,\ m\sinh\zeta\cos\phi,\ m\sinh\zeta\sin\phi)\)；它是双曲面上叶，也是快度空间的模型。</td></tr><tr><td>双曲墨卡托投影</td><td>Hyperbolic Mercator projection</td><td>把 \(dS_{2}\) 管面共形地投影到相切闵可夫斯基柱面再展平，得到 \(x=\phi,\ y=\arctan(\sinh\zeta)\)，把无限快度范围映到有限带。</td></tr><tr><td>Carter–Penrose 图</td><td>Carter–Penrose diagram</td><td>把无限时空共形紧化到有限区域的因果图；本文通过双曲墨卡托投影几何地得到 \(dS_{2}\) 与 \(AdS_{2}\) 的图，类光测地线保持为对角线。</td></tr><tr><td>因果菱形</td><td>Causal diamond</td><td>一点处由两条类光方向围成的无穷小菱形；在 Carter–Penrose 图中相当于 Tissot 指示椭圆，其大小按共形因子 \(\lambda=\operatorname{sech}(\operatorname{arcsinh}(\tan y))\) 变化，用来显示面积畸变。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>文中把测地线说成“平面与常曲率曲面的交线”，又在第4页给出“沿自身方向平行移动矢量”的定义。这两个定义各自依赖什么前提？在一般的无嵌入黎曼流形上，哪一个更容易推广，为什么？</li><li>傅科摆与 Thomas 进动都被解释为沿非测地闭合路径的平行移动效应。请比较二者在背景空间、被输运的矢量以及“闭路”来源上的异同，并说明为什么在闵可夫斯基图上直接使用普通三角函数会给出看似接近却物理上误导的结果。</li><li>双曲墨卡托投影把 \(dS_{2}\) 的无限时空映到有限纸带，却改变了因果菱形的面积。假如要把这套图用于教学，你会怎样向学生说明“类光锥角度不变”与“面积/尺度改变”可以同时成立？能否设计一个用量角器与方格纸检验的方案？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This pedagogical preprint offers a visual route into differential geometry for readers who know special relativity but not tensor calculus. It constructs geodesics by intersecting constant-curvature surfaces with planes through the origin, develops parallel transport using spherical triangles and orange-peel models, and explains Foucault&#x27;s pendulum through the unfolding of a cone. A rapidity-space circle yields Thomas precession; the author contrasts a flawed Euclidean-trigonometry derivation with the correct hyperbolic treatment and warns that ordinary trigonometry on Minkowski diagrams hides a Wick rotation. The final sections construct two-dimensional de Sitter and anti-de Sitter spaces as hyperboloids in three-dimensional Minkowski spaces, obtain their Carter–Penrose diagrams through a hyperbolic Mercator projection, and use causal diamonds to display conformal distortion. The article is an arXiv preprint and has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p16.json" data-img="../assets/papers/issue10/p16/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p16-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p16-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 14 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p16-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p15.html">← 上一篇：Intro2QC：面向高中生的量子计算工作坊</a><a class="btn ghost" href="issue10-p17.html">下一篇：QED–LRCC：光学腔中的分子极化率与拉曼 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

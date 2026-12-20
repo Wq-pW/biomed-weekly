@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 1 · 跨被试颅内记录，为 fMRI 读声提供几何先验 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 1</div>
+<section class="paper-hero">
+  <div class="kicker">论文 1 · 生命科学 · 计算神经科学</div>
+  <h1>跨被试颅内记录，为 fMRI 读声提供几何先验</h1>
+  <p class="en">Intracranial recordings from different subjects as a geometry prior for reading natural sounds from human fMRI</p>
+  <div class="badges"><span class="badge area">生命科学与医学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">生命科学 · 计算神经科学</span> <span class="badge arxiv">arXiv 分区：q-bio.NC</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Omer Shalev, Yuval Tamir<br>arXiv preprint arXiv:2612.28496 (2026)<br>arXiv:2612.28496 ｜ 主分区 q-bio.NC ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.28496" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.28496" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本把 15 名患者的 ECoG 与另外 10 名志愿者的 fMRI 放在同一张“声音地图”上：不是训练一个跨模态黑箱，而是用少数患者的颅内几何排列，指导如何读取许多人的无创脑活动。它的看点在于把<strong>几何先验</strong>、留出声音与扫描场次的严格评分，以及按组匹配的等起点对照串起来。</p>
+<p><strong>结果需要连边界一起读。</strong>ECoG 在歌唱音乐和语音上带来最清楚的等起点优势，但作者也明确承认：15 个成分是在包含测试声音的全部 165 段上拟合的，声学对照只有 69 个特征，若干亚组很小且未做多重比较校正。对关注跨被试迁移、听觉表征和严谨基线设计的读者，这是一篇很适合逐项拆解的预印本。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>把 15 名患者 272 个电极得到的 15 个 ECoG 响应成分作为声音的几何排列，并用它作为从 10 名志愿者 fMRI 模式回归的目标：未见声音归组 79.5%，二选一辨识 97.3%，等起点优势集中于歌唱音乐和语音。</p>
+<p><strong>【English】</strong>Using 15 ECoG components from 272 electrodes in 15 patients as a geometric target, a regression from the fMRI patterns of 10 other volunteers places held-out natural sounds into their groups and distinguishes two unseen sounds better than fMRI-only readouts or matched acoustic features, with the clearest gains for sung music and speech.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>fMRI 的体素汇集大量神经群体，空间分辨率有限；ECoG 直接在皮层表面记录，能分辨更细的响应，但通常只来自少数临床患者，电极覆盖受临床需要限制。</li><li>先前工作用 fMRI 发现对频率、音高、时频谱调制、语音和音乐有不同响应，并识别出嗓音区；Norman-Haignere 等从 15 名患者 272 个电极得到 15 个 ECoG 成分，其中一个几乎只对歌唱音乐响应，而 fMRI 对歌唱的选择性较弱。</li><li>两套公开数据包含相同 165 个自然声音：ECoG 来自 15 名患者，fMRI 来自 10 名志愿者（49,462 个体素，每人 2–3 个场次）；为分组检验把 12 个类别合并为歌唱音乐、语音、器乐、其他嗓音及其他声音五组。</li><li>难点是验证跨被试、跨模态是否携带可迁移信息：既要留出声音和扫描场次，又要排除“ECoG 描述本身更强”或“类别标签泄漏”等解释，因此作者设置声学特征对照、等起点匹配、错配描述与成分消融。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>数据与描述：ECoG 描述是 15 个共享响应成分在 2 秒声音上的均值；声学描述是 69 个特征（6 个频带能量及 \(7\times 9\) 个时频谱调制特征，后者取对数）；类别标签为 one-hot。数据均公开。</li><li>从 fMRI 到 ECoG 的岭回归：对每维 \(j\) 求 \(w_{j}=\arg\min_{w}\sum_{s\in L}(e_{sj}-w^{\top}x_{s})^{2}+\lambda_{j}\|w\|^{2}\)，再以 \(\hat e_{uj}=w_{j}^{\top}x_{u}=\sum_{s\in L}a_{s}(u)e_{sj}\) 放置未见声音；\(\lambda_{j}\) 用留一声音误差在五个候选中选。</li><li>分组评分：主分析把声音随机分两半 30 次，每次再留出一个扫描场次；未见声音归到最近学习组中心，五组等权计分。图 3 的组中心用学习位置，图 4 的等起点对照改用逐个声音留出后的预测位置，二者不可直接横比。</li><li>等起点与编码检验：按组筛选 1–6 个 ECoG 成分，使其单独区分力与 15 个声学特征相差不超过 3 个百分点（歌唱 509 个集合、语音 1,326 个集合）；二选一检验从描述预测体素模式，比较匹配与交换预测的相关和，重复 100 次。</li><li>辅助检验：从未见 6 类训练、在候选 6 类中辨认（200 次划分）；逐体素计算预测与留出响应相关；用 10 个原作者认为可靠的成分做消融。置信区间由 2,000–5,000 次重采样得到，排列检验 2,000 次，作者未对报告的比较数作多重校正。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>声音几何一致：13,530 对声音的差异矩阵 Spearman \(\rho=0.66\)（置换 \(P=0.0005\)）；二维 MDS 图整体对齐后位置相关 \(r=0.64\)，但 fMRI 两维仅保留 30% 差异（ECoG 68%），随机两半 fMRI 志愿者之间也仅 \(\rho=0.59\)。</li><li>未见声音归组：二维 ECoG 目标 79.5%（95% 区间 74.2–84.3），高于 fMRI 双主方向 52.8% 与全体素相关 66.3%，ECoG 图单独为 83.6%；但相对全体素基线的优势集中在非歌唱/语音三组（+20.7 个百分点），歌唱音乐与语音仅 +2.1 且区间跨零。</li><li>等起点对照：歌唱音乐 75.3% 对 47.0%（差 28.3，95% 区间 10.8–41.1），语音 86.3% 对 63.1%（差 23.2，9.9–33.0）；器乐与其他嗓音的区间不够支持，其余声音反而声学特征领先 5.4 个百分点；歌唱 11 段、语音 17 段的样本很小。</li><li>二选一与未见类别：ECoG、声学特征、类别标签分别 97.3%、94.5%、84.8%；错配描述降到 51.5%，同类别配对 ECoG 93.1% 对 88.1%；未见类别 46.6% 对 38.0%（机会 16.7%）。只用 10 个可靠成分时类别优势仍在，但二选一优势消失。</li><li>逐体素描述性结果：平均相关 ECoG 0.156、声学 0.121、标签 0.118，ECoG 在 68% 体素上优于声学，未给区间；作者承认 ECoG 成分在全部 165 段上拟合、声学对照仅 69 特征、图 5 角落为事后选定且未校正多重比较。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>ECoG</td><td>Electrocorticography</td><td>皮层脑电图：把电极放在皮层表面记录局部场电位；本文用 15 名患者 272 个电极的 70–140 Hz 功率得到 15 个共享响应成分。</td></tr><tr><td>fMRI</td><td>Functional magnetic resonance imaging</td><td>功能磁共振成像：通过血流动力学响应间接测量脑活动；本文使用 10 名志愿者对同一批 165 个声音的 49,462 个体素响应。</td></tr><tr><td>共享响应成分</td><td>Shared response components</td><td>把多名患者的多电极响应分解成跨受试者共享的时间程；原作者保留 15 个成分，本文取每个成分在 2 秒刺激上的均值作为该声音的 ECoG 描述。</td></tr><tr><td>几何先验</td><td>Geometry prior</td><td>本文并非概率先验，而是把 ECoG 中声音的相对排列作为 fMRI 回归目标：它决定读取哪些 fMRI 方向，并限定未见声音可映射到的位置。</td></tr><tr><td>时频谱调制</td><td>Spectrotemporal modulation</td><td>声音能量随频率与时间变化的联合模式；声学对照包含 6 个频带能量与 \(7\times 9\) 个频谱—时间调制频带，共 69 个特征。</td></tr><tr><td>表征相似性分析</td><td>Representational similarity analysis (RSA)</td><td>通过两两刺激的响应差异矩阵比较不同测量或受试者的表征几何，无需把电极与体素一一对应；本文用它对 ECoG 与 fMRI 的声音差异做相关。</td></tr><tr><td>岭回归</td><td>Ridge regression</td><td>带 \(L_{2}\) 正则的线性回归；本文对每个 ECoG 维度学一个 fMRI 方向，正则强度 \(\lambda_{j}\) 由留一声音误差选取，并在核形式下求解。</td></tr><tr><td>留出扫描场次</td><td>Held-out scan session</td><td>不参与模型拟合的扫描场次；本文每次评分同时留出声音和场次，预测模式只在留出场次的实测响应上评估。</td></tr><tr><td>编码模型</td><td>Encoding model</td><td>学习从刺激描述到脑响应的映射，再在未见刺激上预测；本文二选一检验让回归从描述预测体素模式，并比较匹配与交换分配的相关和。</td></tr><tr><td>经典多维缩放</td><td>Classical multidimensional scaling</td><td>从两两差异矩阵重建低维点图的降维方法；本文用其生成 ECoG 与 fMRI 的二维声音地图，并把 fMRI 图缩放、旋转到与 ECoG 最优对齐。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>作者强调“先验”不是概率分布。请结合式（1）–（2）说明 ECoG 究竟在哪两个环节起作用；若要声称对真正新声音的零样本泛化，应如何重新拟合成分并设计更严格的交叉验证？</li><li>为什么原始的 79.0% 对 54.0% 不足以断言 fMRI 更跟随 ECoG？请说明等起点对照解决了什么、没解决什么；若改用在声音上预训练的网络层作为声学描述，结果可能怎样变化，应怎样预先注册比较？</li><li>在只有 11 段歌唱音乐、17 段语音且未做多重比较校正的情况下，你会如何设计独立复现？请从被试与刺激采样、效应定义、主要终点以及事后角落分析四方面提出方案。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Shalev and Tamir ask whether intracranial recordings from one group of people can serve as a geometric prior for reading natural sounds from fMRI in another group. They use public data: 15 ECoG response components from 272 electrodes in 15 patients and fMRI responses of 10 volunteers to the same 165 sounds. Pairwise sound geometry correlates across modalities, and a ridge regression targeting ECoG positions places held-out sounds into their groups more accurately than fMRI-only readouts. With sung music and speech matched on standalone separability, fMRI follows ECoG better than acoustic features. ECoG-predicted fMRI patterns also distinguish two unseen sounds more often than acoustic features. The authors stress that this prior is a regression target, not a probability distribution, and note small stimulus samples, limited acoustic controls, components fitted on all sounds, and no multiple-comparison correction. This arXiv preprint has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p1.json" data-img="../assets/papers/issue10/p1/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p1-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p1-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 10 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p1-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="../issues/issue-10.html">← 回到第 10 期导读</a><a class="btn ghost" href="issue10-p2.html">下一篇：阶段结构模型：卵泡竞争减弱与 PMOS →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

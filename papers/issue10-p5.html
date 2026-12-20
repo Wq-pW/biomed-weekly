@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 5 · 分词器选择如何改变 AdamW–SGD 实测差距 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 5</div>
+<section class="paper-hero">
+  <div class="kicker">论文 5 · 计算机科学 · 大语言模型训练</div>
+  <h1>分词器选择如何改变 AdamW–SGD 实测差距</h1>
+  <p class="en">Tokenizer Choice and the Measured AdamW--SGD Gap in Small Language Models</p>
+  <div class="badges"><span class="badge area">计算机科学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">计算机科学 · 大语言模型训练</span> <span class="badge arxiv">arXiv 分区：cs.LG · cs.CL</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Anastasiia Barkina, Arsenii Varaksin, Dmitrii Koptev, Dmitrii Rovnyago, Vitalii Antipovich<br>arXiv preprint arXiv:2612.25092 (2026)<br>arXiv:2612.25092 ｜ 主分区 cs.LG ｜ 交叉 cs.CL</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.25092" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.25092" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇 arXiv 预印本（未经同行评审）处理的不是“AdamW 是否优于 SGD”的笼统问题，而是一个常被忽略的前提：<strong>测出来的优化器差距，取决于分词器怎样把文本切成预测目标，也取决于“稀有”如何定义。</strong> 作者在 TinyStories 与 WikiText-103 上训练小型 GPT-2，比较 Standard BPE、Shifted BPE、无边界 BPE 等分词器，并用五档训练 token 质量预算取代“词表固定比例”的稀有性定义；随后又用频率分箱、对齐源片段和 embedding 实际更新交叉检查解释。</p>
+<p><strong>值得读的是对指标的克制。</strong> 在匹配预算下，Standard BPE 的稀有目标差距稳定更大，但两个变体的全验证集差距反而更大，逆频率加权也会在改善双方的同时扩大差距。作者明确不把这些诊断当作通用文本质量排名或频率机制的因果证明，并交代了检查点、截断、空白的处理与 20,000 步的差异。适合关心优化器比较、分词器影响与评测口径的读者。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>在小型 GPT-2 上，按训练 token 质量预算定义稀有集合后，Standard BPE 的稀有目标 SGD 减 AdamW 差距在两种语料、三个种子和五个预算下都大于 Shifted 与无边界 BPE；但后两者的全验证集平均差距反而更大，因此较小的尾部差距不是优化更好的证据。</p>
+<p><strong>【English】</strong>In a small GPT-2, defining rare tokens by matched training-token mass budgets makes Standard BPE show larger conditional SGD-minus-AdamW rare-target gaps than Shifted and boundary-free BPE across two corpora, five budgets and three seeds; yet both variants have larger mean whole-validation gaps, so a smaller tail gap is not evidence of better optimization.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>Adam 族优化器在语言模型中常优于 SGD；重尾类别不平衡被视为一个原因，但差距还依赖调参、批大小和有效学习率，单一解释不足以覆盖所有设置。</li><li>分词器决定模型的预测类别与词频分布。BPE、Unigram、子词正则化与放宽预分词边界都会改变词表、切分和上下文；改变分词改变的不只是频率。</li><li>常用做法是把词表固定比例划为稀有 token，但这会让不同分词器的稀有集合覆盖迥异的训练 token 份额与验证目标数，导致所比较的总体并不可比。</li><li>作者还关心实际参数更新：梯度范数不能决定自适应优化器下的参数变化，而且绑定的输入/输出 embedding 让一行更新混合两种梯度。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>数据与模型：TinyStories 取 10,000 条验证文本，WikiText-103 取全部 3,760 条验证行；每个种子打乱训练集、最多保留 200,000 条，用前 50,000 条训练分词器并估计频率。GPT-2 为四层、四头、隐藏宽度 256、输入/输出 embedding 绑定。</li><li>训练配方：主网格为批大小 64、10,000 步、128-token 序列、全局范数 1 的梯度裁剪、余弦日程（5% 预热）；AdamW 峰值学习率 \(3 \times 10^{-4}\)、权重衰减 0.05，SGD 动量 0.9、峰值学习率 0.1、无权重衰减。固定步数并不使各分词器的 token、字节或计算量相等。</li><li>稀有性规则：除“词表最低 20%”的原始规则外，使用五档质量预算 \(q \in \{0.1,0.3,1,3,10\}\%\)：按（计数，ID）排序，取累计训练 token 出现次数份额不超过 \(q\) 的最长前缀；另有取已观察类型后 5%、10%、20%、40% 的类型比例规则。</li><li>诊断量：\(\Delta_{R}=L_{R}(\theta_{\mathrm{SGD}})-L_{R}(\theta_{\mathrm{AdamW}})\)，其中 \(L_{R}\) 为稀有目标上的条件平均交叉熵，单位 nat/目标；全验证集差距可分解为 \(\Delta_{\mathrm{all}}=q_{R}\Delta_{R}+(1-q_{R})\Delta_{\neg R}\)。此外用共享 token 结束边界构造对齐源片段、按每百万训练 token 出现次数分箱，并测量 20 个记录步上 embedding 行的相对更新。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>匹配 1% 质量预算时，TinyStories 上三种子平均稀有目标差距为 2.003、0.441、0.471 nat（Standard、Shifted、无边界）；WikiText-103 上为 0.710、0.290、0.348。Standard 的绝对差距在全部 30 个“语料–种子–预算”单元中都大于两个变体；按 AdamW 稀有损失归一化后对 Shifted 为 30/30、对无边界为 26/30，四个例外都在 0.1% 预算。</li><li>但 10,000 步时两个变体的全验证集平均差距更大：TinyStories 上 0.067 和 0.145 对 0.062，WikiText-103 上 0.115 和 0.098 对 0.059；1% 稀有集合只占约 1% 的验证目标，非稀有目标主导整体差距。另一个 20,000 步的种子 42 运行中，Standard 与 Shifted 的整体差距几乎相等（各 0.034 nat/目标），稀有差距仍为 1.731 对 0.342。</li><li>排序并非对所有稀有性规则成立：后 5% 类型比例规则下出现三处反转，此时 Standard 的稀有集合只有 171、155 或 111 个验证目标；质量预算与类型比例规则下的 162 个差距全部为正。按各自稀有目标覆盖的源字节归一化后，三种子平均差距为 TinyStories 0.34/0.12/0.07、WikiText-103 0.13/0.08/0.06 nat/字节。</li><li>对齐 TinyStories 片段上，方向随稀有性标签反转：Standard 稀有、变体高频时 Standard 差距每字节大 0.06–0.12 nat，反向时变体更大（均不足对齐字节的 1%）。表 5 中 Standard 的稀有对高频相对更新比在 AdamW 为 0.21–0.23、SGD 约 0.04，Shifted 为 0.95–0.97 与 0.33；逆频率加权则使两种优化器稀有损失都下降、稀有差距从 1.597 扩大到 2.665 和 2.648。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>稀有目标差距</td><td>Rare-target gap</td><td>\(\Delta_{R}=L_{R}(\theta_{\mathrm{SGD}})-L_{R}(\theta_{\mathrm{AdamW}})\)：稀有目标上 SGD 与 AdamW 的条件平均交叉熵之差，单位 nat/被选目标，正值有利于 AdamW。</td></tr><tr><td>质量预算</td><td>Mass budget</td><td>按（计数，ID）排序已观察 token，取累计占训练 token 出现次数不超过 \(q\) 的最长前缀作为稀有集合；本文用 \(q=0.1,0.3,1,3,10\%\)。</td></tr><tr><td>Standard BPE</td><td>Standard byte pair encoding</td><td>使用 Whitespace 预分词器并丢弃空白的 BPE 基线；词表大小 10,000，原始稀有规则与多个结果都用它。</td></tr><tr><td>Shifted BPE</td><td>Shifted byte pair encoding</td><td>把每个非换行片段切成不重叠、至多四字符的块，再在块内做 BPE；合并不跨块边界，因而词频分布更平坦。</td></tr><tr><td>无边界 BPE</td><td>Boundary-free BPE</td><td>字节级 BPE，禁用 ByteLevel 的正则切分，允许合并跨越空格；受 BoundlessBPE 启发，但不含其选择性 supermerge 与删除步骤。</td></tr><tr><td>类型比例规则</td><td>Type-fraction rule</td><td>取已观察类型中最低的 5%、10%、20% 或 40% 作为稀有集合；与质量预算不同，它不约束这些类型覆盖多少训练 token。</td></tr><tr><td>全验证集差距</td><td>Whole-validation gap</td><td>全部验证目标的 SGD 减 AdamW 平均损失差；精确分解为 \(\Delta_{\mathrm{all}}=q_{R}\Delta_{R}+(1-q_{R})\Delta_{\neg R}\)，故小总体上的大差距可与小整体差距并存。</td></tr><tr><td>相对参数更新</td><td>Relative parameter update</td><td>\(r_{i}=\lVert W_{i}^{\mathrm{after}}-W_{i}^{\mathrm{before}}\rVert_{2}/\lVert W_{i}^{\mathrm{before}}\rVert_{2}\)；表 5 比较稀有与高频 embedding 行的平均 \(r\)，取 20 个记录步的中位数。</td></tr><tr><td>对齐源片段</td><td>Aligned source spans</td><td>在成对分词器共享的 token 结束边界之间切出完整片段，用共享的 UTF-8 源字节分母汇总同一源区间的损失，减少“各选各的尾部”问题。</td></tr><tr><td>逆频率损失加权</td><td>Inverse-frequency loss weighting</td><td>用频率的负幂次平滑权重重加权 token 损失（中等指数 0.3、上限 10；强指数 0.6、上限 20）；两种优化器的稀有损失都下降，但差距扩大。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>若把稀有性定义从质量预算换成“词表最低 20%”，Standard–Shifted 的排序在哪些情形下会改变？这会怎样影响“某分词器缩小了 AdamW–SGD 差距”这一说法的含义？</li><li>固定训练 10,000 步并不能使不同分词器看到相同的 token 数、字节数或计算量。你会如何设计 token 匹配、字节匹配或计算量匹配的对照实验？各方案分别可能引入什么偏差？</li><li>对齐源片段上的“谁把片段标为稀有，谁的差距更大”只是关联。要检验频率机制，你会做怎样的干预或控制（例如固定词表、重新分配频率、控制切分与上下文、解除 embedding 绑定）？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Barkina, Varaksin et al. examine how tokenizer choice changes the measured validation-loss gap between SGD and AdamW in a small four-layer GPT-2 trained for 10,000 steps on TinyStories and WikiText-103. Instead of defining rare tokens as a fixed vocabulary fraction, they match rarity by budget: the rare set covers at most 0.1–10% of training-token occurrences. At every budget, on both corpora and all three seeds, Standard BPE shows a larger conditional rare-target gap than Shifted BPE and boundary-free byte-level BPE. At the 1% budget on TinyStories the gaps are 2.003, 0.441 and 0.471 nats per target. Yet both variants have larger mean whole-validation gaps, and aligned-span, frequency-bin and embedding-update analyses show that tokenization changes prediction units and modeled information. The authors present recipe-specific diagnostics, not evidence that a smaller tail gap implies better optimization. arXiv preprint, not peer-reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p5.json" data-img="../assets/papers/issue10/p5/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p5-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p5-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 13 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p5-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p4.html">← 上一篇：排队论教程：六类无限服务台队列求解基因表达</a><a class="btn ghost" href="issue10-p6.html">下一篇：从裁判分数到鉴证证据：校正与报告 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

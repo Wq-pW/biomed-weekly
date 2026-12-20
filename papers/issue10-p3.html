@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 3 · 生长细胞中的基因表达：生物物理入门 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 3</div>
+<section class="paper-hero">
+  <div class="kicker">论文 3 · 生命科学 · 生物物理</div>
+  <h1>生长细胞中的基因表达：生物物理入门</h1>
+  <p class="en">Gene expression in growing cells: A biophysical primer</p>
+  <div class="badges"><span class="badge area">生命科学与医学</span> <span class="badge gold">适合新手 · 2023</span> <span class="badge">生命科学 · 生物物理</span> <span class="badge arxiv">arXiv 分区：q-bio.SC · cond-mat.stat-mech · q-bio.CB</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Ido Golding, Ariel Amir<br>arXiv preprint arXiv:2311.12143 (2023)<br>arXiv:2311.12143 ｜ 主分区 q-bio.SC ｜ 交叉 cond-mat.stat-mech、q-bio.CB</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2311.12143" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2311.12143" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇来自 Golding 与 Amir 的综述（拟投 Reviews of Modern Physics 的 Colloquium）回答一个看似简单却被经典模型回避的问题：<strong>细胞一边生长、一边复制 DNA，基因表达怎能被当成平稳过程？</strong> 作者把随机基因表达的“四速率”入门、基因复制的剂量效应，以及核糖体/RNAP 资源限制下的连续生长模型串成一条线，给出 Phase I/II/III 相图和可检验的标度预测。对新手尤其友好：每个模型都从假设、方程讲到实验检验与失效边界。</p>
+<p><strong>值得读的是它的克制与开放。</strong> 作者没有把模型当成定论：单细胞 mRNA 分布偏离泊松、部分启动子的非单调周期模式、细菌体积/DNA 比实验、质量与体积测量之间的张力，以及空间组织如何解释均值—噪声标度，都被列为待解问题。它既适合作为生物物理入门，也提供了一张进入当前定量生物学争论的地图。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>本综述从四速率随机模型出发，依次讨论基因复制的剂量效应与核糖体/RNAP 资源限制下的连续生长模型，提出 Phase I–III 相图，并以单细胞 mRNA/蛋白标度、浓度稳态和空间组织等实验证据检验其边界。</p>
+<p><strong>【English】</strong>This review builds stochastic gene-expression models that explicitly incorporate cell growth and the cell cycle, covering replication-induced dosage effects, resource-limited transcription and translation, a three-phase growth diagram, and experimental tests ranging from single-cell mRNA and protein scaling to concentration homeostasis and spatial organisation.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>经典基因表达模型用四个恒定速率描述转录、翻译与降解，假设系统平稳、基因拷贝数固定为一；批量诱导实验能拟合均值，却无法说明单细胞分布的宽广涨落。</li><li>指数生长的细胞处于周期平稳（极限环）而非静止状态：体积与所有组分在出生到分裂间加倍，基因组复制改变基因剂量，分裂又使组分重新分配；mRNA 寿命有限使响应被平滑。</li><li>单细胞 smFISH 与活细胞 MS2 追踪发现 mRNA 分布偏离泊松、呈转录爆发；两态启动子模型能解释这些分布，但基因周期、剂量与噪声的区分仍依赖对细胞时相的显式测量。</li><li>转录与翻译分别受 RNAP、核糖体等有限资源限制；核糖体占蛋白质组的比例随生长速率线性增加（生长法则），提示需把资源竞争与生长耦合进同一模型。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>四速率基准与随机分析：主方程给出稳态 mRNA 的泊松分布，Fokker–Planck 与爆发近似给出蛋白质的伽马分布；全方差公式 \(\mathrm{Var}[Y]=E[\mathrm{Var}[Y|X]]+\mathrm{Var}[E[Y|X]]\) 区分内在与外在噪声。</li><li>剂量模型：基因复制后源项由 \(k_{m}\) 变为 \(2k_{m}\)，以复制时刻 \(t_{r}\) 和分裂时刻 \(t_{d}\) 为边界条件，求得带有限寿命滤波的周期解式 (16)，并讨论复制触发转录、RNAP 竞争与线路反馈等非单调机制。</li><li>连续生长自洽模型：对核糖体与 RNAP 分别设翻译、转录限制，引入基因分配分数 \(\Phi_{i}=g_{i}/\sum_{j}g_{j}\) 与核糖体自催化方程，得 \(dR/dt=k_{\mathrm{tr}}\Phi_{r}R\)、生长率 \(\lambda=k_{\mathrm{tr}}\Phi_{r}\) 以及浓度方程 \(dp_{i}/dt=k_{\mathrm{tr}}\Phi_{i}r-\lambda p_{i}\)。</li><li>相图与推广：按转录受 RNAP 或 DNA 模板限制、翻译受核糖体或 mRNA 限制划分 Phase I–III，并结合启动子结合异质性、核糖体-mRNA 复合物限制、转录因子反馈、泵-漏模型与力学反馈等扩展进行讨论。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>基准模型：恒定速率下稳态 mRNA 为泊松分布，蛋白质近似伽马分布（离散情形为负二项）；smFISH 显示 mRNA 分布偏离泊松并被两态模型拟合，活细胞 MS2 追踪直接观察到指数型转录爆发。</li><li>复制效应：大肠杆菌多个启动子的 smFISH 与 scRNA-seq 显示 mRNA 随剂量呈阶跃并可按式 (16) 拟合，但许多启动子呈非单调周期模式，提示复制触发转录、RNAP 竞争或遗传线路反馈等机制。</li><li>资源限制相图：Phase I（RNAP 与核糖体限制）预测 mRNA 随体积线性标度、蛋白指数增长；Phase II 中 DNA 限制转录，总 mRNA 饱和但蛋白仍指数增长；Phase III 回到线性积累。哺乳动物细胞、裂殖酵母与芽殖酵母中 mRNA 随体积线性标度多支持 Phase I。</li><li>未决与边界：微悬臂浮力质量测量支持生物量指数增长，但细菌体积超指数增长、体积/DNA 比相变、密度恒定与质量-体积结果仍存张力；模型能拟合均值却难复现普适的均值—噪声标度，作者把空间组织列为关键方向。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>恒定速率模型</td><td>Constant-rate model</td><td>用四个恒定速率描述 mRNA 与蛋白质出生—死亡的基准模型，忽略细胞周期与生长；其稳态 mRNA 分布为泊松分布。</td></tr><tr><td>两态模型（电报模型）</td><td>Two-state (telegraph) model</td><td>启动子在开、关两态间以恒定速率切换，产生指数型 mRNA 爆发，稳态分布为伽马或负二项；在长于切换时间的尺度上粗粒化后回到恒定速率模型。</td></tr><tr><td>翻译爆发</td><td>Translational burst</td><td>单个 mRNA 分子在降解前被反复翻译产生多个蛋白质分子；一次爆发的大小服从几何分布，平均为 \(\bar{b}=k_{p}/\gamma_{m}\)。</td></tr><tr><td>内在噪声与外在噪声</td><td>Intrinsic and extrinsic noise</td><td>由全方差公式分解：内在噪声是给定速率参数下的动力学随机性，外在噪声是速率参数本身随细胞周期、基因剂量或 RNAP 数量等发生的涨落。</td></tr><tr><td>基因剂量</td><td>Gene dosage</td><td>细胞中给定基因的拷贝数；随基因组复制而加倍，异步群体中造成细胞间差异，快速生长细菌中可因多轮复制而多于一个拷贝。</td></tr><tr><td>基因分配分数</td><td>Gene allocation fraction</td><td>\(\Phi_{i}=g_{i}/\sum_{j}g_{j}\)：把基因拷贝数与启动子竞争力等粗粒化为 \(g_{i}\)，其归一化份额决定该基因在转录与翻译资源竞争中的比例，是自洽生长模型的核心量。</td></tr><tr><td>核糖体中心模型与生长法则</td><td>Ribosome-centric model and growth law</td><td>核糖体被视为翻译的限制资源，其在蛋白质组中的比例随生长速率线性增加；核糖体自催化产生导致指数增长，增长率正比于核糖体分配分数。</td></tr><tr><td>连续生长模型的相（Phase I/II/III）</td><td>Phases of the continuous growth model</td><td>按转录受 RNAP 或 DNA 模板限制、翻译受核糖体或 mRNA 限制划分的三种资源限制机制，分别预测不同的 mRNA/蛋白标度、饱和行为与生长规律。</td></tr><tr><td>浓度稳态</td><td>Concentration homeostasis</td><td>细胞体积与总蛋白量同步增长，使蛋白质浓度维持在约 \(c\Phi_{i}\) 的稳态，而拷贝数继续指数增长；其实现机制（几何耦合、分子拥挤、泵-漏、力学反馈）仍是开放问题。</td></tr><tr><td>均值—噪声标度</td><td>Mean–noise scaling</td><td>基因表达均值与其噪声之间跨基因、甚至跨物种的近普适关系；无空间模型能拟合均值却难以预测该标度，作者猜测与胞内空间组织和区室化有关。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>若用药物或突变把 mRNA 寿命缩短或延长，式 (16) 的剂量跟随曲线会如何改变？在快速生长细菌中，这一扰动会如何影响你对其处于 Phase I 还是 Phase II/III 的判断？</li><li>连续生长模型把资源限制分为三种相。请设计一组扰动实验（如改变 RNAP 或核糖体水平、改变体积/DNA 比、改变营养生长速率）来判别某种生物所处的相，并分析哪些混杂因素可能让标度关系产生误导。</li><li>作者提出胞内空间组织可能解释均值—噪声标度预测的失败。你会如何结合单分子成像与空间随机模型，区分“充分混合”和“空间区室化”两种图像？为什么不能只比较系综平均表达曲线？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This review examines how gene expression is coupled to cell growth and the cell cycle. It begins with the constant-rate birth–death model and the two-state model of stochastic transcription, then analyses how gene replication doubles dosage and how finite mRNA lifetimes smooth the resulting expression steps. The authors next construct a self-consistent growth model in which RNAP availability or DNA template limits transcription and ribosomes or mRNA limit translation, yielding three phases with distinct scaling laws. They review single-cell evidence for mRNA and protein scaling, concentration homeostasis, and non-monotonic expression, and conclude with spatial organisation as an open frontier. The preprint is suitable for newcomers to biophysics and highlights unresolved tensions between mass, volume, and density measurements.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p3.json" data-img="../assets/papers/issue10/p3/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p3-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p3-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 36 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p3-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p2.html">← 上一篇：阶段结构模型：卵泡竞争减弱与 PMOS</a><a class="btn ghost" href="issue10-p4.html">下一篇：排队论教程：六类无限服务台队列求解基因表达 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

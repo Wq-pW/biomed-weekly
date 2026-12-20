@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 7 · 注意力就是你所需要的一切：Transformer · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 7</div>
+<section class="paper-hero">
+  <div class="kicker">论文 7 · 计算机科学 · 深度学习</div>
+  <h1>注意力就是你所需要的一切：Transformer</h1>
+  <p class="en">Attention Is All You Need</p>
+  <div class="badges"><span class="badge area">计算机科学</span> <span class="badge gold">适合新手 · 2017</span> <span class="badge">计算机科学 · 深度学习</span> <span class="badge arxiv">arXiv 分区：cs.CL · cs.LG</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez et al.<br>arXiv preprint arXiv:1706.03762 (2017)<br>arXiv:1706.03762 ｜ 主分区 cs.CL ｜ 交叉 cs.LG</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/1706.03762" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇 2017 年的 NIPS 论文是 <strong>Transformer 的奠基作</strong>，也是今天大语言模型几乎全部注意力架构的共同起点。它用缩放点积注意力、多头注意力、位置编码、残差与层归一化搭出完整的编码器—解码器，彻底去掉循环和卷积，让训练可以沿序列位置并行。读它不是为了记住某个工程技巧，而是看清一个问题：<strong>当序列建模不再依赖顺序计算，计算效率与长程依赖会同时发生什么变化</strong>。</p>
+<p><strong>对新手友好。</strong>全文以翻译任务为主线：先给注意力公式，再逐层解释编码器与解码器，随后用复杂度分析、消融实验和英语成分句法分析验证设计。它篇幅短、结构清晰，公式也不算多，适合作为进入注意力机制与深度学习的入门论文。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>Transformer 完全以注意力机制取代循环和卷积，在 WMT 2014 英德、英法翻译上刷新 BLEU 与训练成本纪录，并展示了向英语成分句法分析的泛化能力。</p>
+<p><strong>【English】</strong>The Transformer is a sequence transduction architecture built entirely on attention, dispensing with recurrence and convolution; it achieves state-of-the-art WMT 2014 English-to-German and English-to-French translation at much lower training cost and generalizes to English constituency parsing.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>序列转导的主流模型是包含编码器—解码器的循环神经网络（LSTM、GRU）。循环模型沿符号位置逐步计算，隐藏状态 \(h_{t}\) 依赖 \(h_{t-1}\)，训练样本内部难以并行，长序列时受内存与顺序计算限制。</li><li>卷积模型（Extended Neural GPU、ByteNet、ConvS2S）也能为所有位置并行计算，但关联任意两个位置需要随距离增长的操作数（线性或对数），使远距离依赖更难学习。</li><li>注意力机制早已用于序列模型，却多数与循环网络结合；自注意力也已用于阅读理解、摘要与文本蕴含等任务，但此前还没有完全只靠注意力的转导模型。</li><li>作者提出 Transformer：用多头自注意力刻画全局依赖，把任意两位置的路径降为常数；由于不含循环和卷积，还需要位置编码把词序信息注入嵌入。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>编码器与解码器：各 \(N=6\) 个相同层，子层输出为 \(\text{LayerNorm}(x+\text{Sublayer}(x))\)，\(d_{\text{model}}=512\)；编码器用多头自注意力与逐位置 FFN，解码器另加对编码器输出的多头注意力，并用因果掩码与嵌入右移一位保持自回归。</li><li>缩放点积注意力与多头注意力：\(\text{Attention}(Q,K,V)=\text{softmax}\left(QK^{\top}/\sqrt{d_{k}}\right)V\)，缩放用于控制大 \(d_{k}\) 时的点积幅值；取 \(h=8\)、\(d_{k}=d_{v}=64\)，各头输出拼接后乘 \(W^{O}\)，总成本与完整维度的单头注意力相近。</li><li>逐位置前馈网络：\(\text{FFN}(x)=\max(0,xW_{1}+b_{1})W_{2}+b_{2}\)，\(d_{\text{ff}}=2048\)，等价于两个核宽为 1 的卷积；两个嵌入层与 softmax 前线性变换共享权重，位置编码采用不同频率的正弦与余弦函数并加到输入嵌入。</li><li>训练：WMT 2014 英德约 450 万句对（BPE 约 37000 词表）、英法 3600 万句（32000 word-piece）；单机 8 块 P100，base 训练 100K 步（约 12 小时），big 训练 300K 步（3.5 天）；Adam（\(\beta_{1}=0.9\)、\(\beta_{2}=0.98\)、\(\epsilon=10^{-9}\)），4000 步线性预热后按步数平方根倒数衰减，残差 dropout \(P_{\text{drop}}=0.1\)，标签平滑 \(\epsilon_{\text{ls}}=0.1\)。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>WMT 2014 翻译：Transformer big 英德 28.4 BLEU（比此前最佳、含集成模型，高 2.0 以上）、英法 41.8 BLEU；base 为 27.3 / 38.1 BLEU，训练成本 \(3.3\cdot 10^{18}\) FLOPs；big 用 8 块 P100 训练 3.5 天。注意正文 6.1 节把英法 big 写成 41.0，与摘要和表2的 41.8 不一致。</li><li>复杂度与消融：表1中自注意力每层 \(O(n^{2}\cdot d)\)、顺序操作 \(O(1)\)、最大路径 \(O(1)\)；循环层为 \(O(n\cdot d^{2})\)、\(O(n)\)、\(O(n)\)。单头注意力比最佳设置低 0.9 BLEU，头数太多也下降；减小 \(d_{k}\) 损害质量，更大模型通常更好，可学习位置嵌入与正弦编码结果几乎相同。</li><li>英语成分句法分析：4 层 Transformer（\(d_{\text{model}}=1024\)）仅用 WSJ 约 4 万句训练时 F1 为 91.3，半监督约 1700 万句时为 92.7；除 Dyer 等（2016）的 93.3 外优于此前所有报告模型。</li><li>边界：论文于 2017 年发表在 NIPS，本页所据 arXiv:1706.03762v7 于 2023 年修订，引用时应注意预印本与正式版之别；实验只覆盖翻译与英语成分句法分析两个任务，模型变体的结论也限于这些设置。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>Transformer</td><td>Transformer</td><td>本文提出的序列转导架构：编码器和解码器均由堆叠的注意力层与逐位置前馈层组成，不含循环和卷积，完全依靠注意力建模全局依赖。</td></tr><tr><td>自注意力</td><td>Self-attention</td><td>序列内部各位置相互关注的机制：查询、键、值来自同一序列（或同一层的输出），使任意两位置间的路径长度为 \(O(1)\)。</td></tr><tr><td>缩放点积注意力</td><td>Scaled dot-product attention</td><td>用查询与键的点积经 \(\sqrt{d_{k}}\) 缩放、softmax 后对值加权：\(\text{softmax}\left(QK^{\top}/\sqrt{d_{k}}\right)V\)；缩放避免大 \(d_{k}\) 时 softmax 梯度过小。</td></tr><tr><td>多头注意力</td><td>Multi-head attention</td><td>把查询、键、值用多组线性投影投到较低维，并行运行 \(h\) 个注意力头，再将输出拼接并投影；Transformer 取 \(h=8\)、\(d_{k}=d_{v}=64\)。</td></tr><tr><td>位置编码</td><td>Positional encoding</td><td>注入词序信息的向量，与词嵌入同维并相加；本文使用不同频率的正弦和余弦函数，使模型能利用相对位置。</td></tr><tr><td>逐位置前馈网络</td><td>Position-wise feed-forward network</td><td>对每个位置独立且同样应用的两层全连接网络，中间为 ReLU：\(\text{FFN}(x)=\max(0,xW_{1}+b_{1})W_{2}+b_{2}\)，等价于两个核宽为 1 的卷积。</td></tr><tr><td>编码器—解码器架构</td><td>Encoder-decoder architecture</td><td>编码器把输入符号序列映射为连续表示，解码器自回归地生成输出序列；Transformer 的两部分各由 \(N=6\) 个相同层堆叠。</td></tr><tr><td>残差连接与层归一化</td><td>Residual connection and layer normalization</td><td>每个子层的输出为 \(\text{LayerNorm}(x+\text{Sublayer}(x))\)；残差连接缓解深层网络的优化困难，层归一化稳定训练。</td></tr><tr><td>BLEU</td><td>Bilingual Evaluation Understudy</td><td>机器翻译常用评价指标，衡量系统输出与参考译文的 n-gram 重叠程度，分数越高通常表示译文越接近参考；本文在 WMT 2014 newstest2014 上报告英德与英法结果。</td></tr><tr><td>标签平滑</td><td>Label smoothing</td><td>训练时把独热目标换成较软的目标分布；本文取 \(\epsilon_{\text{ls}}=0.1\)，虽损害困惑度，却提高准确率和 BLEU 分数。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>Transformer 用自注意力把任意两位置的路径降到 \(O(1)\)，但每层复杂度为 \(O(n^{2}\cdot d)\)。当输入是长文档或高分辨率图像块序列时，你会怎样在“全局可见”与“计算可行”之间取舍？请结合受限自注意力、局部窗口或稀疏模式提出一种方案，并说明其路径长度与复杂度。</li><li>多头注意力把查询、键、值投影到 \(h\) 个较低维的子空间，而不是用一个完整维度的大头。如果保持总维度不变而把 \(h\) 设得过大或过小，分别可能带来什么影响？请结合表3（A）行中单头 24.9 BLEU、\(h=16\) 时 25.8 BLEU 的结果解释。</li><li>作者报告“可学习位置嵌入与正弦编码结果几乎相同”，却仍保留正弦版本来论证外推能力。这个说法需要哪些额外实验才能成立？如果只用英语成分句法分析的 F1 来证明架构“泛化性好”，你会如何限定结论？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Attention Is All You Need (arXiv:1706.03762, 2017) introduces the Transformer, a sequence transduction architecture built entirely on attention and dispensing with recurrence and convolution. The encoder and decoder each stack six identical layers. Scaled dot-product attention computes \(\text{softmax}\left(QK^{\top}/\sqrt{d_{k}}\right)V\) with queries, keys, and values; multi-head attention runs eight projected heads in parallel. Sinusoidal positional encodings inject word order, while residual connections, layer normalization, and position-wise feed-forward networks complete each block. On WMT 2014 newstest2014, the big model reaches 28.4 BLEU for English-to-German and 41.8 for English-to-French using eight P100 GPUs, setting new state-of-the-art results at much lower training cost than prior models. Ablations examine head count, dimensions, dropout, and positional encoding, and a four-layer Transformer achieves strong English constituency parsing results. The paper is a foundational reference for modern deep learning; its experiments cover translation and parsing rather than large-scale pretraining or generation.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p7.json" data-img="../assets/papers/issue10/p7/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p7-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p7-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 15 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p7-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p6.html">← 上一篇：从裁判分数到鉴证证据：校正与报告</a><a class="btn ghost" href="issue10-p8.html">下一篇：ResNet：用残差学习训练极深网络 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

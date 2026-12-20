@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 18 · DeepH-RI：紧致表示学习 KS 势 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 18</div>
+<section class="paper-hero">
+  <div class="kicker">论文 18 · 化学 · 计算化学 / 机器学习</div>
+  <h1>DeepH-RI：紧致表示学习 KS 势</h1>
+  <p class="en">A compact physical representation for learning the Kohn-Sham potential</p>
+  <div class="badges"><span class="badge area">化学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">化学 · 计算化学 / 机器学习</span> <span class="badge arxiv">arXiv 分区：cond-mat.mtrl-sci · physics.chem-ph</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Jialin Li, Zechen Tang, Yang Li, Yuxiang Wang, Boheng Zhao, Honggeng Tao et al.<br>arXiv preprint arXiv:2612.23659 (2026)<br>arXiv:2612.23659 ｜ 主分区 cond-mat.mtrl-sci ｜ 交叉 physics.chem-ph</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.23659" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.23659" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本处理的是一个容易被架构创新掩盖的问题：<strong>学习目标本身应当用什么表示</strong>。作者把实空间 Kohn–Sham 势用原子中心辅助基做单位分解（RI），每原子从约 \(10^{4}\) 个网格值压缩到约 \(10^{2}\) 个系数，并据此设计只需节点特征的 SO(3) 等变网络 DeepH-RI。更有意思的是训练目标：它不直接回归这些系数，而是在随机采样点上重构 KS 势，避开大辅助基组近线性相关带来的病态拟合。</p>
+<p><strong>证据链从静态哈密顿量延伸到响应性质。</strong>在跨越前四个周期元素、数万结构的通用材料模型上，作者报告 0.18 meV 的哈密顿量 MAE；在双轴应变下的空穴掺杂石墨烯上复现 \(T_{c}\) 与 Eliashberg 谱函数；还对训练时未见转角的转角双层石墨烯做零样本预测。阅读时既应关注“物理表示如何降低学习难度”，也要留意不同预测目标之间的比较边界、计时硬件差异以及留在补充材料中的实现细节。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>DeepH-RI 用原子中心 RI 系数表示实空间 KS 势，以重构势的隐式损失训练 SO(3) 等变图神经网络；在通用材料模型上取得 0.18 meV 的哈密顿量 MAE，并扩展到电子–声子耦合、应变石墨烯与转角双层石墨烯，KS 势构建比网格学习方法快两个数量级以上。</p>
+<p><strong>【English】</strong>DeepH-RI represents the real-space Kohn-Sham potential with atom-centered resolution-of-identity coefficients, trains an SO(3)-equivariant graph neural network through an implicit potential-reconstruction loss, and reports a 0.18 meV Hamiltonian mean absolute error in universal materials modeling, with extensions to electron-phonon coupling, strain-dependent superconductivity, and zero-shot twisted bilayer graphene.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>密度泛函理论（DFT）哈密顿量的深度学习有潜力构建通用材料模型，但化学与结构构型空间随体系尺寸指数增长，可迁移的电子结构学习面临维度灾难。</li><li>原子轨道（AO）基下的哈密顿量矩阵元带外禀的基依赖；改学更内禀的 KS 势可提高精度，却要在密集实空间网格上预测，即使几个原子的体系也常有 \(D\sim 10^{5}\) 个网格点，训练与推理昂贵。</li><li>现有工作多从网络架构入手加入物理先验，如量子近视性与旋转/基组等变性；相对少被探索的一条路是用物理先验直接简化目标量的表示。</li><li>单位分解（RI）方法在电子结构计算中早已用于积分与密度拟合；同时，图神经网络需要尊重空间局域性和旋转等变性，但直接以原子对为单元的哈密顿量学习或逐网格点预测都不够紧凑。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>RI 表示：\(V_{\mathrm{KS}}(\mathbf{r};\{\mathbf{R}\})\simeq\sum_{I\alpha}C_{I\alpha}(\{\mathbf{R}\})\varphi_{I\alpha}(\mathbf{r}-\mathbf{R}_{I})\)，辅助基取 \(\varphi_{I\alpha}(\mathbf{r}_{I})=R_{I,nl}(r_{I})Y_{lm}(\hat{\mathbf{r}}_{I})\)，\(\alpha\equiv(n,l,m)\)；截断高斯径向函数保证空间局域性，实球谐函数保证 SO(3) 等变性。每原子由约 \(10^{4}\) 个网格值降至约 \(10^{2}\) 个系数。</li><li>DeepH-RI 架构：原子结构先嵌入为节点特征，经若干 SO(3) 等变残差消息传递块更新，再线性投影到辅助基的各角动量通道，输出 \(C_{I\alpha}\)。系数与单原子而非原子对关联，因而省去边特征更新与逐网格点显式预测；实现基于 DeepH-pack。</li><li>隐式 RI 训练：以 \(\Delta V_{\mathrm{KS}}=V_{\mathrm{KS}}-V_{\mathrm{NA}}\) 为平滑学习对象，在随机采样空间点 \(\{\mathbf{r}_{g}\}\) 上比较由预测系数 \(C_{I\alpha}^{\theta}\) 重构的 \(V_{\mathrm{KS}}^{\theta}\) 与参考势；损失不再直接约束单个系数，从而抑制近线性相关方向的系数波动，允许使用更大辅助基组。</li><li>响应性质与扩展：由重构 KS 势对原子位移的响应计算 \(\langle\phi|\partial V_{\mathrm{KS}}|\phi\rangle\)，无需解 Sternheimer 方程，也避免基于原子轨道的哈密顿量方法中的 Pulay 修正；随后用于应变依赖的电子–声子耦合与超导 \(T_{c}\) 预测。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>表示精度与 SACADA：前四个周期元素的基准结构中，重构 DFT 哈密顿量矩阵元的 MAE 均低于 \(10\,\mu\mathrm{eV}\)；SACADA 碳同素异形体测试集上隐式 RI 的哈密顿量 MAE 为 0.22 meV，约为显式 RI 系数回归的 \(1/5\)。含几何微扰、Si/C 取代与不同晶型的 SiC 数据上 MAE 低于 0.1 meV，并能泛化到未见晶型。</li><li>通用材料模型：在前四个周期元素、数万结构（20 多种元素）上训练，1,734 个测试结构的结构平均哈密顿量 MAE 为 0.18 meV，对比实空间网格 KS 势学习的 0.29 meV 与原子轨道基直接学习哈密顿量通用模型的 2.20 meV；逐元素哈密顿量 MAE 均低于 0.4 meV，平均能带 MAE 23.4 meV，总能量 MAE 6.52 meV/atom。</li><li>应变 EPC 与超导：用 800 个 \(5\times 5\) 空穴掺杂石墨烯构型训练，覆盖 0–16.5% 双轴应变与最高 0.1 Å 位移；在整个应变范围内复现 \(T_{c}\) 的强应变依赖，16% 应变下预测 38.9 K（DFT 参考 38.4 K；McMillan–Allen–Dynes，\(\mu^{*}=0.1\)），Eliashberg 谱函数与声子线宽也一致。</li><li>零样本 TBG 与效率：对训练中未见的多种转角转角双层石墨烯，预测能带与 DFT 一致；魔角体系（转角指数 \((31,30)\)、\(1.08^{\circ}\)、11,164 个碳原子）再现费米能级附近平带。计算时间随原子数线性标度，较实空间网格学习方法，KS 势构建时间降低两个数量级以上。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>Kohn–Sham 势</td><td>Kohn–Sham potential</td><td>辅助单粒子势 \(V_{\mathrm{KS}}\)，其单粒子本征态与能量构成 DFT 的独立粒子参考；本文学习平滑差值 \(\Delta V_{\mathrm{KS}}=V_{\mathrm{KS}}-V_{\mathrm{NA}}\)，并由重构势计算哈密顿量矩阵元。</td></tr><tr><td>单位分解（RI）</td><td>Resolution of identity</td><td>用原子中心辅助基函数展开目标场的方法；本文将实空间 KS 势从每原子约 \(10^{4}\) 个网格值压缩为约 \(10^{2}\) 个 RI 系数。</td></tr><tr><td>RI 系数</td><td>Resolution-of-identity coefficients</td><td>\(C_{I\alpha}\)，与原子 \(I\) 和辅助基指标 \(\alpha\equiv(n,l,m)\) 关联；是 DeepH-RI 的学习目标，预测后用于重构 \(V_{\mathrm{KS}}(\mathbf{r})\)。</td></tr><tr><td>原子中心辅助基</td><td>Atom-centered auxiliary basis</td><td>\(\varphi_{I\alpha}(\mathbf{r}_{I})=R_{I,nl}(r_{I})Y_{lm}(\hat{\mathbf{r}}_{I})\)；截断高斯径向函数 \(R_{I,nl}\) 保证局域性，实球谐函数 \(Y_{lm}\) 提供 SO(3) 等变性。</td></tr><tr><td>显式 RI</td><td>Explicit RI</td><td>直接以 DFT 拟合的系数 \(C_{I\alpha}\) 为回归标签训练网络；大辅助基组虽提高表示精度，却因近线性相关导致病态拟合和系数对几何扰动敏感。</td></tr><tr><td>隐式 RI</td><td>Implicit RI</td><td>在随机采样空间点 \(\{\mathbf{r}_{g}\}\) 上由预测系数重构 \(V_{\mathrm{KS}}\)，对重构势与参考势的 MAE 定义损失；抑制近线性相关方向的系数波动，允许更大的辅助基组。</td></tr><tr><td>SO(3) 等变性</td><td>SO(3) equivariance</td><td>三维旋转下输入与输出按相应角动量表示协同变换的性质；由辅助基中的实球谐函数与 SO(3) 等变消息传递块共同实现。</td></tr><tr><td>电子–声子耦合（EPC）</td><td>Electron–phonon coupling</td><td>电子与晶格振动之间的相互作用；本文由重构 KS 势对原子位移的响应计算 EPC 矩阵元，用于应变石墨烯的 \(T_{c}\) 与 Eliashberg 谱函数预测。</td></tr><tr><td>DeepH</td><td>Deep-learning DFT Hamiltonian</td><td>以神经网络从原子结构预测 DFT 电子结构的框架；原始 DeepH 在原子轨道基下学习哈密顿量矩阵元，DeepH-RI 改为预测 RI 表示的 KS 势。</td></tr><tr><td>哈密顿量平均绝对误差（H MAE）</td><td>Hamiltonian mean absolute error</td><td>预测与参考 DFT 哈密顿量矩阵元间的平均绝对误差，是本文主要精度指标；通用材料模型测试集上的结构平均值为 0.18 meV。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>文章的压缩同时发生在“表示”和“训练目标”两个层面：RI 基把每原子的 \(10^{4}\) 个网格值压到 \(10^{2}\) 个系数，隐式 RI 又不直接回归这些系数。若改为显式 RI，你认为精度和稳定性会怎样交换？能否设计一个诊断实验，量化大辅助基组下系数的病态性？</li><li>DeepH-RI 通用模型报告 0.18 meV 的哈密顿量 MAE，而此前基于原子轨道基直接学习哈密顿量的通用模型报告 2.20 meV。两者预测的目标量、评估流程与计算成本并不相同。要公平比较不同表示的学习方法，需要控制哪些变量？</li><li>作者把方法扩到 0–16.5% 双轴应变下的空穴掺杂石墨烯、再到训练中未见的转角双层石墨烯。请从这两个案例出发，说明“物理表示带来的泛化”与“训练数据覆盖”各自贡献了什么，下一步还应测试哪些分布外情形？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>DeepH-RI is a deep-learning framework that predicts the Kohn-Sham potential through an atom-centered resolution-of-identity (RI) representation. Localized radial functions and real spherical harmonics encode spatial locality and SO(3) equivariance, compressing roughly 10,000 grid values per atom into about 100 coefficients. Rather than regressing these coefficients directly, implicit RI trains the SO(3)-equivariant graph neural network on the reconstructed potential at sampled points, avoiding ill-conditioned fitting from near-linear dependencies. In universal materials modeling, DeepH-RI reports a 0.18 meV Hamiltonian mean absolute error across 1,734 test structures, with more than two orders of magnitude faster potential construction than grid-based learning. The approach also extends to electron-phonon coupling, strain-dependent superconductivity, and zero-shot twisted bilayer graphene. This work is an arXiv preprint and has not undergone peer review.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p18.json" data-img="../assets/papers/issue10/p18/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p18-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p18-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 6 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p18-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p17.html">← 上一篇：QED–LRCC：光学腔中的分子极化率与拉曼</a><a class="btn ghost" href="issue10-p19.html">下一篇：波函数周期量子化学：从 Ewald 到耦合簇 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

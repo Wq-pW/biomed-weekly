@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 10 · 对称约化 min-plus 树中的欧拉锯齿数 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-10.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-10.html">第 10 期</a> / 论文 10</div>
+<section class="paper-hero">
+  <div class="kicker">论文 10 · 数学 · 组合数学</div>
+  <h1>对称约化 min-plus 树中的欧拉锯齿数</h1>
+  <p class="en">Euler zigzag numbers in symmetry-reduced min-plus evaluation trees</p>
+  <div class="badges"><span class="badge area">数学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">数学 · 组合数学</span> <span class="badge arxiv">arXiv 分区：math.CO · math.PR</span></div>
+  <p class="meta-line" style="margin:10px 0 0">J. R. G. Mendonça<br>arXiv preprint arXiv:2612.25142 (2026)<br>arXiv:2612.25142 ｜ 主分区 math.CO ｜ 交叉 math.PR</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.25142" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.25142" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇论文处理一个看似很小的组合计数问题：在完全 \(q\) 叉的 min-plus 求值树上，模去兄弟子树置换后，固定归一化亏量 \(j\) 的算子着色有多少？答案在 \(q^{N}&gt;j\) 后是深度 \(N\) 的整值多项式，次数为 \(j-1\)，首项系数由欧拉锯齿数 \(E_{j-1}/(j-1)!\) 给出，而且不依赖分支数 \(q\)。</p>
+<p><strong>最值得读的是两条证明路线。</strong> 多重集递推直接推出首项系数满足 \(\Lambda&#x27;(z)=\Lambda(z)^2+1/2\)；“暴露最小值—带秩二叉骨架”的分解则说明，最高阶来自把 \(j\) 个底层最小值接成一棵带秩二叉树，再把 \(j-1\) 个分支层级嵌入深度 \(N\)。同一主项有两种解释；当 \(q&gt;j\) 时计数还与经典等层根树数组 A290353 精确对接，而 \(q\le j\) 的偏差要到低阶项才出现。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>在深度 \(N\) 的完全 \(q\) 叉 min-plus 求值树上，固定归一化亏量 \(j\) 的对称轨道数在 \(q^{N}&gt;j\) 时是次数 \(j-1\)、首项系数 \(E_{j-1}/(j-1)!\) 的整值多项式；最高阶由带秩二叉骨架主导，故首项与 \(q\) 无关。</p>
+<p><strong>【English】</strong>For symmetry-reduced min-plus evaluation trees of fixed depth \(N\) and arity \(q\), the number of orbits at fixed normalized defect \(j\) is an integer-valued polynomial of degree \(j-1\) once \(q^{N}&gt;j\). Its leading coefficient is \(E_{j-1}/(j-1)!\), independent of \(q\), because the top-order classes are ranked binary skeletons with freely chosen branch levels.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>min-plus 二叉树把内部顶点标为 min 或 +，叶子值 1，自底向上求值。Auffinger 与 Cable 研究等概率随机着色下根的分布极限，作者此前又考察临界情形的有限深度收敛；本文转为固定根值的精确组合计数，并按对称性识别着色。</li><li>在 \(q\) 叉树中所有可达根值都模 \(q-1\) 同余于 1，全和最大值为 \(q^{N}\)。把一个底层和改为最小值恰好损失 \(q-1\)，所以 \(j=(q^{N}-X_{N}^{(q)})/(q-1)\) 是自然的“与最大值之差”单位。</li><li>树结构的标准对称约化是把有序子类列表换成无序多重集。本文保留固定深度的完全树，只按兄弟子树置换取商，不按结合律取商，并用根值细分；平面着色数随深度指数增长，而轨道数却可能是多项式。</li><li>经典数组 \(C_j(k)\) 计数 \(j\) 个叶子全在同一层的无标号有根树，允许单子节点，见于 OEIS A290353。当 \(q&gt;j\) 时亏量预算排除了更高层的最小值，本文枚举与该数组一致；\(q\le j\) 时分支数限制才在上层最小值和低阶项中显现。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>二元热身：记 \(A_{N}^{(2)}(j)\) 为二元树中亏量 \(j\) 的轨道数，按根为 + 时两个无序子轨道分类，得到式 (4) 的有限差分；差分最高次为 \(j-2\)，归纳得次数 \(j-1\)。</li><li>一般多重集递推：当 \(j&lt;q^{N}\) 时根不能取 min，故把 \(q\) 个子轨道视为无序多重集，按各亏量的重数 \(m_a\) 计数，得到式 (11) 的二项式乘积和；去掉 \(m_j=1\) 项后比较差分首项，并用整值多项式判据。</li><li>首项系数：只有恰含两个正亏量子节点的分裂贡献最高次 \(j-2\)，得到与 \(q\) 无关的式 (19)；由 \(\lambda_1=\lambda_2=1\) 得 \(\Lambda&#x27;(z)=\Lambda(z)^2+1/2\)、\(\Lambda(0)=1\)，故 \(\Lambda(z)=\sec z+\tan z\)。</li><li>骨架分解：按无 min 祖先的“暴露最小值”切断，亏量写成 \(\sum_v\Delta_v\)；压缩单子节点后得到带原始分支层级的无序骨架。最高阶要求二叉且 \(j-1\) 个分支层互异，计数为 \(E_{j-1}\binom{N-1}{j-1}\)，其余为 \(O(N^{j-2})\)。</li><li>经典数组与边界：证明 \(q&gt;j\) 时 \(A_{N}^{(q)}(j)=C_j(N-1)\)，\(q=j\) 时多出一个高度二、\(q\) 个子节点全为 + 的 min 根轨道；命题 8 比较 \(P_j^{(q)}\) 与经典多项式 \(Q_j\)，给出 \(\deg(P_j^{(q)}-Q_j)\le j-q\)。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>主定理：对固定 \(q\ge2\)、\(j\ge1\)，只要 \(q^{N}&gt;j\)，对称轨道数 \(A_{N}^{(q)}(j)\) 是 \(N\) 的次数 \(j-1\) 整值多项式，首项系数恒为 \(E_{j-1}/(j-1)!\)，与 \(q\) 无关；从而 \(A_{N}^{(q)}(j)\sim \frac{E_{j-1}}{(j-1)!}N^{j-1}\)。</li><li>骨架给出更强的渐近式 \(A_{N}^{(q)}(j)=E_{j-1}\binom{N-1}{j-1}+O_{q,j}(N^{j-2})\)，把最高阶解释为带秩二叉骨架数与层级选择的乘积。</li><li>当 \(q&gt;j\) 时，枚举与经典等层根树数组 \(C_j(N-1)\)（OEIS A290353）完全一致；当 \(2\le q\le j\) 时，与经典多项式 \(Q_j\) 之差次数至多 \(j-q\)，最高 \(\min(q-1,j)\) 个系数保持稳定。</li><li>首个 min-plus 修正在 \(q=j\)：从深度二开始恰好多出一个轨道，即 \(A_{N}^{(q)}(q)=C_q(N-1)+1\)。文中列出 \(j\le4\) 的多项式；例如 \(q&gt;5\) 时 \(P_{5}^{(q)}(N)=N(N-1)(5N^{2}-9N+10)/24\)。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>min-plus 求值树</td><td>min-plus evaluation tree</td><td>叶子赋单位值、内部顶点取所有子值的最小值或和的完全有根树；本文固定深度 \(N\) 与分支数 \(q\)。</td></tr><tr><td>算子着色</td><td>operator coloring</td><td>给每个内部顶点指定 min 或 + 的标色；本文按兄弟子树的任意置换将着色识别为同一轨道，但保留全部运算符颜色。</td></tr><tr><td>轨道</td><td>orbit</td><td>着色在树的自同构群（忘记平面次序后的兄弟置换）作用下的等价类；轨道大小可不同，故轨道数不能直接由平面着色数除以群阶得到。</td></tr><tr><td>归一化亏量</td><td>normalized defect</td><td>\(j=(q^{N}-X_{N}^{(q)})/(q-1)\)，度量根值相对全和最大值 \(q^{N}\) 的差距，单位是一个底层和改成最小值所损失的 \(q-1\)。</td></tr><tr><td>欧拉锯齿数</td><td>Euler zigzag number</td><td>以 \(\sec z+\tan z=\sum_{n\ge0}E_n z^n/n!\) 为指数生成函数的数列 \(1,1,1,2,5,16,61,\ldots\)，也枚举交替排列与带秩树形。</td></tr><tr><td>多重集递推</td><td>multiset recurrence</td><td>式 (11)：按各正亏量子轨道的重数 \(m_a\) 对无序 \(q\) 元多重集分类，每类贡献 \(\binom{A_N^{(q)}(a)+m_a-1}{m_a}\)。</td></tr><tr><td>暴露最小值</td><td>exposed minimum</td><td>没有 min 色真祖先的 min 色顶点；其子树亏量 \(\Delta_v=(q^{h(v)}-x_v)/(q-1)\ge q^{h(v)-1}\)，且所有暴露顶点的 \(\Delta_v\) 之和等于根亏量 \(j\)。</td></tr><tr><td>带秩二叉骨架</td><td>ranked binary skeleton</td><td>把根到暴露最小值的路径压缩后得到的分支结构；最高阶要求其为满二叉树，且 \(j-1\) 个内部顶点按层递增赋予互异秩，共 \(E_{j-1}\) 种。</td></tr><tr><td>整值多项式</td><td>integer-valued polynomial</td><td>在整数处总取整数值的多项式；本文用“次数为 \(d\) 且在 \(d+1\) 个连续整数处取整数值”的判据，从递推推出 \(A_N^{(q)}(j)\) 的整值性。</td></tr><tr><td>Euler 变换</td><td>Euler transform</td><td>把各层叶子计数生成函数联系起来的变换；\(C_j(k)\) 的递推正是 A290353 的 Euler 变换递推，而在 \(q&gt;j\) 时本文多重集递推退化为它。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>归一化亏量中的分母 \(q-1\) 能否换成别的尺度，例如直接用 \(q^{N}-X_{N}^{(q)}\)？请说明这种改变对“固定亏量”条件、阈值 \(q^{N}&gt;j\) 与首项系数表述的影响。</li><li>多重集递推与“暴露最小值—带秩二叉骨架”分解在解释欧拉首项系数时各提供了什么？若想继续求第一个依赖 \(q\) 的低阶系数，你会怎样扩展骨架分解，为什么必须处理重合分支层和高阶分支？</li><li>定理 4 只对固定的 \(q,j\) 给出最终多项式行为。你如何设计计算或组合论证来检验 \(j\log j=o(N)\) 时的欧拉渐近，以及对角情形 \(j=n,N=n+1\) 中 \(A_{n+1}^{(q)}(n)\sim c_q(2/\pi)^n n^{n-\beta_q}\) 的猜想？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Mendonça studies complete rooted \(q\)-ary min-plus evaluation trees of depth \(N\), with unit leaves and each internal vertex colored min or plus, modulo permutations of sibling subtrees. At fixed root value \(q^{N}-(q-1)j\), the integer \(j\) is a normalized defect. The paper proves that for fixed \(q\ge2\) and \(j\ge1\), whenever \(q^{N}&gt;j\), the number of orbits is an integer-valued polynomial in \(N\) of degree \(j-1\), with leading coefficient \(E_{j-1}/(j-1)!\), where \(E_n\) are Euler zigzag numbers. A multiset recurrence yields polynomiality and an arity-independent differential equation; an exposed-minimum decomposition into ranked binary skeletons explains the same leading term structurally. For \(q&gt;j\) the count matches a classical equal-level rooted-tree array, while smaller \(q\) differs only in lower coefficients. This is a preprint and has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue10-p10.json" data-img="../assets/papers/issue10/p10/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue10-p10-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue10-p10-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 14 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue10-p10-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue10-p9.html">← 上一篇：Jackson 条件的线性改进：有向图哈密顿</a><a class="btn ghost" href="issue10-p11.html">下一篇：用阿贝尔群温和走进惯性 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-20 12:42 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>
