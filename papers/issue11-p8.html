@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 8 · 生成对抗网络 GAN：用两人博弈估计生成模型 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 8</div>
+<section class="paper-hero">
+  <div class="kicker">论文 8 · 计算机科学 · 生成模型</div>
+  <h1>生成对抗网络 GAN：用两人博弈估计生成模型</h1>
+  <p class="en">Generative Adversarial Networks</p>
+  <div class="badges"><span class="badge area">计算机科学</span> <span class="badge gold">适合新手 · 2014</span> <span class="badge">计算机科学 · 生成模型</span> <span class="badge arxiv">arXiv 分区：stat.ML · cs.LG</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Ian J. Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair et al.<br>arXiv preprint arXiv:1406.2661 (2014)<br>arXiv:1406.2661 ｜ 主分区 stat.ML ｜ 交叉 cs.LG</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/1406.2661" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/1406.2661" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇 9 页的 arXiv 预印本是 GAN 的奠基论文。它不显式写出生成分布、也不靠近似推断，而是让生成器 \(G\) 把噪声映射为样本、判别器 \(D\) 判断样本来自真实数据还是 \(G\)，二者在一个极小极大博弈中共同训练。作者证明：在容量足够的非参数极限下，唯一全局最优是 \(p_{g}=p_{\text{data}}\)、\(D=1/2\)，并把判别器最优时的目标化为 \(-\log 4+2\operatorname{JSD}(p_{\text{data}}\|p_{g})\)；同时给出可落地的交替随机梯度算法，以及 MNIST、TFD、CIFAR-10 上的早期实验。</p>
+<p><strong>值得读的是证明与工程直觉如何互相支撑。</strong> 固定 \(G\) 时最优判别器的一行计算、KL/JSD 的分解、把 \(G\) 的饱和目标改为最大化 \(\log D(G(z))\) 的技巧，至今仍是理解 GAN 的起点；作者也坦率列出没有显式密度、\(D\) 与 \(G\) 必须同步等局限。适合新手作为生成模型的入门，也适合作为理解“生成模型为何难、对抗训练为何行”的读本。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>Goodfellow 等提出生成对抗网：生成器 \(G\) 与判别器 \(D\) 进行极小极大博弈，\(D\) 估计样本来自真实数据而非 \(G\) 的概率；在非参数极限下唯一全局最优为 \(p_{g}=p_{\text{data}}\)、\(D=1/2\)，训练只需反向传播与交替随机梯度更新。</p>
+<p><strong>【English】</strong>Goodfellow et al. introduce generative adversarial nets, in which a generator G maps noise to samples and a discriminator D estimates whether a sample comes from the data rather than G; in the nonparametric limit the unique global optimum is \(p_{g}=p_{\text{data}}\) with \(D=1/2\), and training needs only backpropagation and alternating stochastic gradient updates.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>生成模型要学习数据分布 \(p_{\text{data}}\) 以便采样或估计密度。最大似然常需求解含隐变量的积分或配分函数，深度有向模型往往需要近似推断，无向模型则需要 MCMC 混合。</li><li>当时深度判别模型已因反向传播、dropout 和分段线性激活而成功；深度生成模型却受限于难解的概率计算、近似推断的代价，以及反馈回路中难以使用无界激活的分段线性单元。</li><li>相关工作包括 RBM/DBM/DBN、score matching、NCE 与 GSN：它们要么需要配分函数和 MCMC，要么要求可处理的未归一化密度，要么把生成过程定义为马尔可夫链；GAN 想绕开这些要求。</li><li>对抗思想是用一个可学习的判别器充当目标函数：不必直接写出 \(p_{g}\)，只要让 \(G\) 在 \(D\) 的梯度引导下把生成分布推向数据分布；判别器与生成器在同一个博弈中交替进步。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>基本设定：先验 \(z\sim p_{z}(z)\)，生成器 \(G(z;\theta_{g})\) 输出数据空间样本，判别器 \(D(x;\theta_{d})\) 输出 \(x\) 来自数据而非 \(p_{g}\) 的概率；二者目标合写为 \(\min_{G}\max_{D}V(D,G)\)（式(1)）。</li><li>最优判别器与博弈值：固定 \(G\) 时 \(D_{G}^{<em>}(x)=p_{\text{data}}(x)/(p_{\text{data}}(x)+p_{g}(x))\)（命题1）；把 \(D_{G}^{</em>}\) 代入得 \(C(G)=\max_{D}V(G,D)\)（式(4)），并在 \(p_{g}=p_{\text{data}}\) 时达到 \(-\log4\)。</li><li>训练算法：每轮先做 \(k\) 步判别器的随机梯度上升，再做 1 步生成器的随机梯度下降（算法1，实验取 \(k=1\)，用动量）；为避开 \(\log(1-D(G(z)))\) 的饱和，G 实际训练为最大化 \(\log D(G(z))\)。</li><li>实验与评估：\(G\) 用修正线性与 sigmoid 激活，\(D\) 用 maxout 并加 dropout；在 MNIST、TFD、CIFAR-10 上训练，用高斯 Parzen 窗在生成样本上估计测试集对数似然，并展示图2、图3的定性样本。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>理论结果：定理1证明 \(C(G)\) 的全局最小值是 \(-\log4\)，当且仅当 \(p_{g}=p_{\text{data}}\) 时取得；证明的关键恒等式为 \(C(G)=-\log4+2\operatorname{JSD}(p_{\text{data}}\|p_{g})\)（式(6)）。</li><li>命题2声称：若 \(G\)、\(D\) 容量足够、每步 \(D\) 都能在给定 \(G\) 下达到最优且 \(p_{g}\) 的更新足够小，则 \(p_{g}\) 收敛到 \(p_{\text{data}}\)；作者同时承认多层感知机的参数空间有多个临界点、缺乏理论保证，实际只做 \(k\) 步 \(D\) 更新。</li><li>表1的 Parzen 窗对数似然：MNIST 上 GAN 为 \(225\pm2\)，表内最高；TFD 上为 \(2057\pm26\)，低于 Stacked CAE 的 \(2110\pm50\)，高于 DBN 的 \(1909\pm66\) 与 Deep GSN 的 \(1890\pm29\)。作者只称与较好的生成模型有竞争力。</li><li>定性结果：图2展示来自 MNIST、TFD 与 CIFAR-10 的生成样本，最右列给出最近的训练样例；图3展示在 \(z\) 空间中线性插值的数字变化。作者认为这些结果凸显了对抗框架的潜力，但没有报告后来常用的 FID 等指标。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>生成对抗网络</td><td>Generative Adversarial Nets (GAN)</td><td>由 Goodfellow 等人 2014 年提出的生成建模框架：同时训练生成器 \(G\) 与判别器 \(D\)，通过二者的对抗博弈学习数据分布，无需显式表示似然或使用马尔可夫链。</td></tr><tr><td>生成器</td><td>Generator (\(G\))</td><td>把噪声 \(z\sim p_{z}(z)\) 通过可微映射 \(G(z;\theta_{g})\) 变成数据空间样本的网络；目标是生成足以骗过判别器的样本。</td></tr><tr><td>判别器</td><td>Discriminator (\(D\))</td><td>输出单个标量的网络 \(D(x;\theta_{d})\)，表示 \(x\) 来自训练数据而非生成分布 \(p_{g}\) 的概率；训练它给真实样本与生成样本分配正确标签。</td></tr><tr><td>极小极大博弈</td><td>Minimax game</td><td>GAN 的目标形式 \(\min_{G}\max_{D}V(D,G)\)：判别器最大化式(1)的值函数，生成器最小化它；理论上的全局最优是 \(p_{g}=p_{\text{data}}\)、\(D(x)=1/2\)。</td></tr><tr><td>最优判别器</td><td>Optimal discriminator</td><td>固定 \(G\) 时使判别目标最大的判别器 \(D_{G}^{*}(x)=p_{\text{data}}(x)/(p_{\text{data}}(x)+p_{g}(x))\)；在 \(p_{g}=p_{\text{data}}\) 时对每个有定义的 \(x\) 都等于 \(1/2\)。</td></tr><tr><td>Jensen–Shannon 散度</td><td>Jensen–Shannon divergence</td><td>两个分布之间对称且有界的散度；定理1的证明把 \(C(G)\) 写成 \(-\log4+2\operatorname{JSD}(p_{\text{data}}\|p_{g})\)，其值非负且只在两分布相等时为零。</td></tr><tr><td>KL 散度</td><td>Kullback–Leibler divergence</td><td>非对称的非负散度，度量一个分布与另一个分布的差异；式(5)把 \(C(G)-(-\log4)\) 写成两个以 \((p_{\text{data}}+p_{g})/2\) 为参照的 KL 项之和。</td></tr><tr><td>非饱和训练目标</td><td>Non-saturating training objective</td><td>当 \(D\) 对生成样本很有把握时，\(\log(1-D(G(z)))\) 的梯度会饱和；作者改让 \(G\) 最大化 \(\log D(G(z))\)，获得更强早期梯度且保持相同不动点。</td></tr><tr><td>Parzen 窗估计</td><td>Parzen window estimation</td><td>非参数密度估计：用高斯核把生成样本的分布平滑化，以估计测试数据的对数似然；核宽 \(\sigma\) 在验证集（TFD 的各折）上交叉验证选择。</td></tr><tr><td>Helvetica 情形</td><td>Helvetica scenario</td><td>训练时若 \(G\) 更新过度而 \(D\) 未及时同步，\(G\) 可能把许多 \(z\) 映射到同一个 \(x\)，失去建模 \(p_{\text{data}}\) 所需的多样性；今天常称模式崩溃。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>GAN 用判别器把“生成分布与数据分布的差异”变成了可学习的训练信号，而不再直接最大化似然。请结合式(1)、式(4)说明这种做法的计算优势；再结合 Parzen 窗实验讨论：为什么没有显式 \(p_g(x)\) 会让评估和模型比较更困难？</li><li>算法1让 \(k\) 步 \(D\) 更新与 1 步 \(G\) 更新交替，而命题2假设每步 \(D\) 都能在给定 \(G\) 下达到最优。这个理想化假设对收敛结论意味着什么？如果训练时 \(D\) 过强、\(G\) 的梯度消失，你会怎样调整 \(k\)、学习率或目标函数？</li><li>作者把 \(G\) 的目标从最小化 \(\log(1-D(G(z)))\) 改为最大化 \(\log D(G(z))\)，并警告“Helvetica 情形”。这两者分别描述了哪种失效或优化现象？请设计一个小实验，区分梯度饱和、判别器过强与生成器模式崩溃。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Generative Adversarial Nets (Goodfellow et al., arXiv:1406.2661v1, 2014) proposes a minimax framework that trains a generator \(G\) and a discriminator \(D\) simultaneously. The generator maps noise \(z\sim p_{z}(z)\) to samples, while the discriminator estimates whether a sample comes from the training distribution rather than from \(G\). For fixed \(G\), the optimal discriminator is \(D_{G}^{*}(x)=p_{\text{data}}(x)/(p_{\text{data}}(x)+p_{g}(x))\). In the nonparametric limit, the unique global optimum occurs when \(p_{g}=p_{\text{data}}\) and \(D(x)=1/2\), with value \(-\log 4\); its residual is \(2\operatorname{JSD}(p_{\text{data}}\|p_{g})\). Training alternates \(k\) discriminator steps with one generator step in minibatches and uses a non-saturating generator objective for stronger early gradients. Experiments on MNIST, TFD and CIFAR-10 rely on Parzen-window likelihood estimates and sample visualizations. The authors also note the absence of an explicit density and the need to synchronize \(D\) and \(G\); the work is an arXiv preprint.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p8.json" data-img="../assets/papers/issue11/p8/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p8-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p8-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 9 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p8-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p7.html">← 上一篇：Adam：自适应矩估计的随机优化</a><a class="btn ghost" href="issue11-p9.html">下一篇：一个111顶点反例推翻Tuza饱和猜想 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

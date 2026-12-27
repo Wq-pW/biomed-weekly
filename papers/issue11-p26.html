@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 26 · 物质功率谱解析推断：从宇宙剪切到闭式解 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 26</div>
+<section class="paper-hero">
+  <div class="kicker">论文 26 · 天文学 · 宇宙学/大尺度结构</div>
+  <h1>物质功率谱解析推断：从宇宙剪切到闭式解</h1>
+  <p class="en">Analytic Matter Power Spectrum Inference</p>
+  <div class="badges"><span class="badge area">天文学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">天文学 · 宇宙学/大尺度结构</span> <span class="badge arxiv">arXiv 分区：astro-ph.CO</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Shiming Gu, Ziang Yan, Ludovic van Waerbeke<br>arXiv preprint arXiv:2612.40901 (2026)<br>arXiv:2612.40901 ｜ 主分区 astro-ph.CO ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.40901" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.40901" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇 2026 年 12 月的 arXiv 预印本（arXiv:2612.40901v1，astro-ph.CO，未经同行评审）把弱引力透镜的物质功率谱重建写成了一个可以“一次解出”的线性反问题：固定投影几何、增长历史与协方差后，条件高斯似然是带功率振幅的二次型，正则化解只需解 \(\tilde{F}_{\lambda}\tilde{r}=\mathbf{L}^{T}C^{-1}\Delta c\)。它不追求替代完整的贝叶斯分析，而是用“构建算符约 5 分钟、单次重建（含误差传播）不到 1 秒”的速度，在昂贵后验采样前快速筛查协方差、投影与非线性建模假设。</p>
+<p><strong>最值得读的是边界感。</strong>作者报告合成检验中 \(0.04&lt;k&lt;1.7\,\mathrm{Mpc}^{-1}\) 内中心残差低于 2.5%，却同时说明这只针对平滑变化、误差棒不是后验区间、ODC 与 TDC 的最大差异落在验证范围之外，且单个模拟不足以证明系统偏差。对关心宇宙剪切系统误差、正则化反演与“解析推断能走多远”的读者，这是一篇诚实展示适用域的预印本。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>在固定投影几何、增长历史与协方差时，本文把断层宇宙剪切对物质功率谱带振幅的线性投影与二阶差分正则化结合，导出无需迭代后验采样的闭式解；合成检验在 \(0.04&lt;k&lt;1.7\,\mathrm{Mpc}^{-1}\) 内中心残差低于 2.5%，并揭示 KiDS-Legacy 的大尺度推断强烈依赖 ODC/TDC 协方差方案。</p>
+<p><strong>【English】</strong>At fixed projection geometry, growth history and covariance, this paper turns tomographic cosmic-shear inference of the matter power spectrum into a regularised linear inverse problem with a closed-form solution, avoiding iterative posterior sampling. Noiseless tests recover smooth amplitude changes with central fractional residuals below 2.5% for \(0.04&lt;k&lt;1.7\,\mathrm{Mpc}^{-1}\); in KiDS-Legacy the inferred large-scale power depends strongly on the ODC versus TDC covariance prescription, with the largest differences outside the validated range.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>物质功率谱 \(P(k,z)\) 描述物质密度涨落的方差，是宇宙学模型的重要探针。CMB 主要约束早期宇宙，莱曼-\(\alpha\) 森林和星系成团需要偏差或非线性建模；弱引力透镜探测晚期非线性物质分布，不依赖星系偏差假设。</li><li>弱引力透镜沿视线积分：不同物理尺度 \(k\) 与红移 \(z\) 被投影混合到角多极矩 \(\ell\) 中，反演严重病态。早期工作[7, 8]已给出代数重建；Simon 等人[9]用平滑先验和 HMC 后验稳定推断，但反复采样代价高。</li><li>断层宇宙剪切按源红移分箱，并用零化（nulling）等方法抑制不同红移的混合。本文使用 Bernardeau–Nishimichi–Taruya 变换构造透镜核，但注明零化并非必需；观测数据与协方差来自 KiDS-Legacy。</li><li>在线性或准线性增长下，功率谱可分解为参考时期的形状与增长因子。更一般地，可固定一个非线性参考谱 \(P^{0}(k,z)\)，只让相对它的逐带分数偏差 \(r_{i}\) 与红移无关，从而把非线性演化放进投影算符，同时保持待求振幅是线性的。</li><li>在这个框架里，输入是剪切带功率及其协方差，输出是一个重建的三维功率谱；它不直接给出宇宙学参数后验，也不替代重子反馈的物理模型。理解这一点，才能读懂作者为何用分辨率矩阵与似然比判断哪些尺度被分辨，并把误差区间严格限定为噪声传播。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>投影算符：把物质功率谱按 \(n_{k}\) 个 \(k\) 分箱离散化，Limber 投影写成 \(c=Lp\)；非线性输入通过参考谱 \(P^{0}(k,z)\) 纳入，定义分数偏差 \(p=(1+r)\odot p^{0}\)，则 \(\Delta c=\mathbf{L}r+\epsilon\)。响应矩阵 \(\mathbf{L}\) 的列由单带 \(1\pm\beta\) 扰动的中心差分得到，\(\mathbf{L}=L\,\mathrm{diag}(p^{0})\)。</li><li>正则化：未正则化解病态；用二阶差分 \(D_{2}\) 惩罚 \(r\) 对 \(\ln k\) 的局部曲率，目标 \(Q(r)=\chi^{2}(r)+\lambda\,\mathrm{tr}(F)S(r)/n_{k}\)。它对 \(r\) 仍为二次，闭式解为 \(\tilde{r}=\tilde{F}_{\lambda}^{-1}\mathbf{L}^{T}C^{-1}\Delta c\)，其中 \(\tilde{F}_{\lambda}=F+\lambda\,\mathrm{tr}(F)D_{2}^{T}D_{2}/n_{k}\)，\(F=\mathbf{L}^{T}C^{-1}\mathbf{L}\)。</li><li>正则化强度与分辨率：用 \(R_{\lambda}=\tilde{F}_{\lambda}^{-1}F\) 描述平均响应；若对角元 \(R_{ii}&gt;1/2\)，该带被分辨。取 \(k=1\,\mathrm{Mpc}^{-1}\) 所在带仍满足判据的最大测试值 \(\lambda=10^{p}\)，得 \(p=-1\)，即 \(\lambda=0.1\)。</li><li>误差与诊断：用 6301 个以观测剪切向量为中心、协方差为 \(C\) 的高斯伪实现经同一线性映射重建，报告中位数及第 16–84 百分位作为噪声传播区间。另定义与 \(\lambda\) 无关的 \(q=\mathbf{L}^{T}C^{-1}\Delta c\)，对固定形状剖面 \(r=-au\)，可由 \(u^{T}Fu\) 与 \(u^{T}q\) 评估任意振幅的似然比。</li><li>本征对齐校准：在 NLA 模型下 \(\langle\tilde{r}(A_{\mathrm{TA}})\rangle=A_{\mathrm{TA}}g+A_{\mathrm{TA}}^{2}h\)，用三参数传递函数 \(f_{\mathrm{IA}}\) 对重建谱作乘性校正；对 KiDS-Legacy（\(D_{2}\)、\(\lambda=0.1\)）校准得 \((c_{0},c_{1},c_{2})=(0.010,-0.028,0.012)\)，未来建议把独立 IA 后验作为先验。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>无噪声振幅检验：改变 \(A_{s}\) 得 \(S_{8}=0.745,0.815,0.895\)，其余参数固定，统一用 \(S_{8}=0.815\) 参考谱、\(D_{2}\) 与 \(\lambda=0.1\)；在 \(0.04&lt;k&lt;1.7\,\mathrm{Mpc}^{-1}\) 内，中心重建的绝对分数残差低于 2.5%。误差棒来自协方差传播，而非输入加噪。</li><li>正则化诊断：未正则化费舍尔矩阵条件数为 \(3.6\times10^{8}\)，\(\lambda=0.1,1,10\) 时降至 203、89、205；20 个自由度中约保留 7.0、5.0、3.4 个有效谱自由度。作者强调低于 2.5% 的精度仅针对平滑谱变化，尖锐局域特征未必适用。</li><li>KiDS-Legacy 的协方差比较：同一观测剪切向量下，ODC 与 TDC 重建的最大差异在 \(k&lt;0.04\,\mathrm{Mpc}^{-1}\)，ODC 显著更低；但把同一 ODC 用于加噪模拟时并不重现该抑制，结果与 TDC 一致。因此单个模拟只展示敏感性，不能据此确立系统偏差。</li><li>验证范围 \(0.04&lt;k&lt;1.7\,\mathrm{Mpc}^{-1}\) 内，两种重建在 \(k\simeq0.3\)–\(0.4\,\mathrm{Mpc}^{-1}\) 有凹陷、在 \(k\simeq0.6\)–\(0.9\,\mathrm{Mpc}^{-1}\) 高于 DMO 参考，均无抑制随 \(k\) 增大而持续增强。作者认为与强反馈文献（如 \(k=1\,h\,\mathrm{Mpc}^{-1}\) 处 \(10\pm2\%\)、\(k=3\)–\(20\,h\,\mathrm{Mpc}^{-1}\) 平均 30%）尚无统计张力，但不确定度与宇宙学依赖限制解释。</li><li>失配与 IA 检验：HMcode-2020 对 HMcode-2016 参考的两组 \(S_{8}\) 输入在验证带内中心残差低于 2.5%；固定算符而改变 \(\Omega_{c}h^{2}\) 或 \(w_{0}\) 会使振幅偏离约 15–18% 或 10%，但近似均匀，对局部斜率影响小；NLA 校准在 \(0.03&lt;k&lt;2.2\,\mathrm{Mpc}^{-1}\) 以百分之一量级残差校正 IA 响应。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>物质功率谱</td><td>Matter power spectrum</td><td>\(P(k,z)\)：物质密度涨落的方差随波数 \(k\) 与红移 \(z\) 的分布；本文以 \(p_{i}\) 表示其分箱振幅。</td></tr><tr><td>宇宙剪切</td><td>Cosmic shear</td><td>弱引力透镜导致的星系形状相关；断层分析按源红移分箱，对晚期非线性物质分布敏感而不依赖星系偏差。</td></tr><tr><td>带功率</td><td>Band power</td><td>剪切谱或物质功率谱在角尺度/波数分箱内汇总后的量；本文记剪切带功率为 \(c\)，物质功率谱带振幅为 \(p\)。</td></tr><tr><td>响应矩阵</td><td>Response matrix</td><td>\(\mathbf{L}=L\,\mathrm{diag}(p^{0})\)：把分数偏差 \(r\) 线性映射为剪切残差的矩阵；列由单带 \(1\pm\beta\) 扰动中心差分构造。</td></tr><tr><td>费舍尔信息矩阵</td><td>Fisher information matrix</td><td>\(F=\mathbf{L}^{T}C^{-1}\mathbf{L}\)：固定响应与协方差下分数修正的曲率矩阵；未正则化条件数为 \(3.6\times10^{8}\)。</td></tr><tr><td>二阶差分正则化</td><td>Second-difference regularisation</td><td>以 \(D_{2}r\) 惩罚分数偏差随 \(\ln k\) 的局部曲率，按 \(\lambda\,\mathrm{tr}(F)/n_{k}\) 加权；\(\lambda\) 越大越平滑，但会压制真实尺度依赖。</td></tr><tr><td>分辨率矩阵</td><td>Resolution matrix</td><td>\(R_{\lambda}=\tilde{F}_{\lambda}^{-1}F\)：平均重建偏差对真实偏差的线性响应；对角元 \(R_{ii}&gt;1/2\) 被用作第 \(i\) 个带被分辨的判据。</td></tr><tr><td>ODC / TDC</td><td>Observation-derived / Theory-derived covariance</td><td>观测导出协方差由实测剪切谱计算，理论导出协方差由固定理论谱计算；二者用于 KiDS-Legacy 比较时仅高斯协方差分量不同。</td></tr><tr><td>本征对齐</td><td>Intrinsic alignment (IA)</td><td>星系形状被潮汐场等作用对齐造成的相关；本文在 NLA 模型下用 \(A_{\mathrm{TA}}\) 参数化并给出乘性校正 \(f_{\mathrm{IA}}\)。</td></tr><tr><td>伪实现</td><td>Pseudo-realisation</td><td>以观测剪切向量为中心、按其协方差 \(C\) 生成的高斯模拟数据（本文 \(N_{s}=6301\) 个），用于传播测量噪声；不是新观测或后验样本。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>本文假定相对参考谱的分数偏差 \(r_{i}\) 与红移无关，并把增长历史固定在算符中。若真实物质功率谱的偏离具有显著红移演化（例如不同红移的重子反馈强度不同），这一参数化会如何偏差重建结果？你会怎样设计模拟检验并扩展模型？</li><li>ODC 由实测剪切谱构造，因而与数据向量统计相关；文中只有一个加噪模拟显示 ODC 与 TDC 结果一致。若要检验这种协方差反馈是否造成系统偏差，应如何设计独立模拟集合与统计量？为什么不能把单一实现上的差别直接称为偏差？</li><li>第 16–84 百分位区间只传播测量噪声，而正则化强度 \(\lambda=0.1\) 是在分辨率判据下固定的；若把正则化偏差、参考谱/几何误设和 IA 不确定性都计入，你会如何构造更完整的误差预算？这对文中“无持续增强抑制”的结论有何影响？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>The paper presents an analytic, regularised method for inferring the three-dimensional matter power spectrum from tomographic cosmic-shear data. At fixed projection geometry, growth history and covariance, the band-power amplitudes enter a quadratic Gaussian likelihood, so the reconstruction reduces to solving one linear system rather than sampling a posterior. The projection operator takes about five CPU minutes to build; each reconstruction, including covariance propagation through 6,301 Gaussian pseudo-realizations, takes about 0.5 CPU seconds. Noiseless tests with varying \(S_{8}\) recover smooth amplitude changes with central fractional residuals below 2.5% over \(0.04&lt;k&lt;1.7\,\mathrm{Mpc}^{-1}\). Applying the method to KiDS-Legacy shows that the inferred large-scale power depends strongly on whether the Gaussian covariance is observation-derived or theory-derived, with the largest differences outside the validated range. The result is a fast diagnostic for covariance and modelling choices, not a replacement for full posterior analysis; the work is an arXiv preprint without peer review.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p26.json" data-img="../assets/papers/issue11/p26/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p26-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p26-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 12 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p26-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p25.html">← 上一篇：小红点住在低质量暗物质晕中</a><a class="btn ghost" href="issue11-p27.html">下一篇：从裸岩到大气：读懂热岩质系外行星 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

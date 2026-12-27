@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 17 · CosMACE：等变网络实现 DFT 级溶剂化 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 17</div>
+<section class="paper-hero">
+  <div class="kicker">论文 17 · 化学 · 计算化学/机器学习</div>
+  <h1>CosMACE：等变网络实现 DFT 级溶剂化</h1>
+  <p class="en">DFT-level continuum solvation from small molecules to proteins with an equivariant neural network</p>
+  <div class="badges"><span class="badge area">化学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">化学 · 计算化学/机器学习</span> <span class="badge arxiv">arXiv 分区：physics.chem-ph · cs.LG</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Yue Yang (1), Hsuan-Hao Hsu (2), Shiang-Tai Lin (1) ((1) Department of Chemical Engineering, National Taiwan University, Taipei, Taiwan et al.<br>arXiv preprint arXiv:2612.40956 (2026)<br>arXiv:2612.40956 ｜ 主分区 physics.chem-ph ｜ 交叉 cs.LG</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.40956" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.40956" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇 2026 年 12 月的 arXiv 预印本（arXiv:2612.40956，主分区 physics.chem-ph，交叉 Machine Learning，70 页，未经同行评审）尝试把量子化学溶剂化模型中最昂贵的一步交给等变神经网络。<strong>关键取舍是“只学势”</strong>：CosMACE 不直接回归 \(\sigma\) 剖面，而是从冻结的 MACE-OMol 特征预测 COSMO 空腔表面的自洽静电势，再由一次线性求解得到屏蔽电荷、\(\sigma\) 剖面与介电能，随后原样接入 COSMO-SAC。这样同一张表面能服务四种 COSMO-SAC 变体、分辨构象，还能给出表面势与介电能。</p>
+<p><strong>值得读的是证据链与边界感。</strong>作者报告 104 原子环肽比 \(\omega\)B97M-V/def2-TZVP 快 86 倍，单块 H200 GPU 上 0.40 s 可处理 10,357 原子的转铁蛋白，并用留出分子、7% 数据模型、环肽构象与 8,984 个分子的分配系数逐层检验。另一方面，他们明确把尺寸依赖误差归给 COSMO-SAC 而非网络，承认高带电离子的校验只到 \(-10\) 到 \(+8\)、最大仅 580 原子有 DFT 参照，并给出 7% 模型对未见水的明显退化。适合关心机器学习势、隐式溶剂化与热力学模型可信度的读者。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>CosMACE 只从冻结 MACE-OMol 特征学习 COSMO 空腔表面势，再由精确线性求解得到屏蔽电荷、\(\sigma\) 剖面与介电能；在留出分子上达到 DFT 级保真度，对 104 原子环肽比 \(\omega\)B97M-V 快约 86 倍，并扩展到 10,357 原子的蛋白质。</p>
+<p><strong>【English】</strong>CosMACE learns only the self-consistent potential on a COSMO cavity from frozen MACE-OMol features and recovers screening charges, \(\sigma\) profiles and dielectric energies by an exact linear solve, matching DFT-level surfaces about \(86\times\) faster than \(\omega\)B97M-V for a 104-atom peptide and scaling to proteins of up to 10,357 atoms.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>COSMO-SAC 从分子结构预测相平衡、溶解度与分配系数：溶剂被当作空腔外的理想导体，所有分子信息由表面屏蔽电荷密度汇总成 \(\sigma\) 剖面进入；每个分子、每个构象都需要一次量子化学计算，数据库因此在理论级别、分子数、尺寸与构象数之间取舍。</li><li>COSMO-SAC/COSMO-RS 的精度常受限于 DFT 表面本身；实际筛选常退而求其次用半经验几何、小基组或低级别 DFT，或只用 SMILES/分子图代理模型给出每个构造一个 \(\sigma\) 剖面，损失构象信息且不返回表面势与介电能。</li><li>MACE-OMol 等基础原子间势在 OMol25（约 \(10^{8}\) 次 DFT 计算）上训练，能低成本优化分子几何并提供冻结的等变特征；已有工作用等变网络预测静电势、潜电荷与隐式水中的性质，为“只学空腔势”提供了基础。</li><li>COSMO-SAC 的组合项（Staverman–Guggenheim，SG）在大而柔性的分子（如环肽、蛋白质）上的行为，以及表面离散化（Lebedev 网格取向）如何影响活度系数，是作者评估代理模型时必须先厘清的两个误差来源。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>势的分解：CosMACE 把空腔片段的势写成无截断长程潜多极项（学习潜电荷、偶极与无迹四极；电荷平移使总和为总电荷 \(Q\)）加 5 \(\mathrm{\AA}\) 短程探针项；两者从冻结 MACE-OMol 特征出发，经等变适配器（两层 MACE 交互层）精修，共 642,042 个可训练参数。</li><li>从势到热力学量：对片段势 \(\phi\) 解线性方程 \(\mathbf{A}\mathbf{q}^{*}=-\phi\)，再以 \(\kappa\) 做离群电荷校正；校正电荷给出屏蔽电荷、\(\sigma\) 剖面与式(9) 的介电能 \(E^{\mathrm{diel}}=-\frac{1}{2}\phi&#x27;^{\mathrm{T}}\mathbf{A}^{-1}\phi&#x27;\)。整个网络只学势，后处理是精确求解。</li><li>训练：数据含 51,342 个参考表面（实际使用 45,098 个训练、2,256 个验证、3,492 个评分测试），以面积加权 Huber（\(\delta=0.5\ \mathrm{V}\)）加加权相关项训练，先去掉分子平均势（加常数不改变屏蔽电荷）；在单块 H200 上约 20 h。</li><li>评估设计：按 InChIKey 首块划分，使测试化合物的连接性不在训练中；另设 7% 子集（3,155 个训练条目，剔除多分子条目与 VLE 相关权重组）检验更严格的样本外；路线测试用与全数据无连接性重叠的 104 个 SangsterLogP 分子，并在 MACE-OMol 结构上重算 DFT。</li><li>与 COSMO-SAC 接口：四种模型（2002、2010、DHB(VSEPR)、COSMO-tSAC）均用 ORCA DFT 表面拟合参数后原样用于 CosMACE 表面；作者还用一参数 dSG 修正 SG 组合项在大分子分配系数上的尺寸偏差（\(c=13.010\) 在 FlexiSol 上拟合后固定）。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>保真度：四个留出集（Tsai 1,563、离子液体离子 91、非平衡 667、团簇/其他带电 1,171）上 \(\sigma\) 剖面中位 L1 差为 1.0–3.0%，势 RMSE 为 0.0067–0.023 V；高带电离子（\(-10\) 到 \(+8\)）中位 \(\sigma\) 差 4.8%、RMSE 0.067 V。</li><li>速度与规模：104 原子环肽在 36 核 CPU 上 9.7 s，比 \(\omega\)B97M-V/def2-TZVP 的 836 s 快约 86 倍；单块 H200 GPU 上 0.40 s（跨硬件约 2,100 倍）；可在约 2.5 h 内给出 10,357 原子人血清转铁蛋白的屏蔽电荷表面。</li><li>热力学：用 DFT 表面拟合的四种 COSMO-SAC 参数原样用于 CosMACE 表面，VLE 压力 AARD-P 中位差小于 0.1 个百分点、液液间隙判断在 98–99% 的实验温度一致；这些 VLE 比较是样本内。7% 模型与 DFT 的 VLE \(\ln\gamma\) 差 0.014，远低于 COSMO-SAC 对实验的 0.106，但含水 24 体系升至 0.10–0.17。</li><li>构象与分配系数：20 个环六肽的 60 个构象上 \(\sigma\) 剖面差约 1.3%、水到环己烷转移自由能 RMSE \(0.09\ \mathrm{kcal\,mol^{-1}}\)（\(r=0.999\)）；8,984 个 SangsterLogP 分子的 SG 平均 \(\log K_{\mathrm{ow}}\) 误差随尺寸从 +0.18（\(&lt;\)30 原子）升到 +4.25（70 原子及以上），dSG 将其降到 +1.45、RMSE 4.97 到 2.41；DFT 表面有同样偏差。</li><li>边界与负结果：路线测试 104 个分子的势误差约为 Tsai 集的两倍且随尺寸增长；表面离散化造成约 10% 的旋转噪声；构象系综在 PAMPA、\(\log D\)、溶解度等外部实验上并未显示改善；233 个环肽的 dSG \(\log D\) RMSE 1.66 仍高于常数预测的 1.26。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>CosMACE</td><td>COSMO with MACE</td><td>本文的等变神经网络：从冻结的 MACE-OMol 特征预测 COSMO 空腔片段上的自洽势，再由式(1) 精确求解屏蔽电荷与 \(\sigma\) 剖面；MACE 指所用的等变原子间势。</td></tr><tr><td>MACE-OMol</td><td>MACE-OMOL-0</td><td>在 OMol25（约 \(10^{8}\) 次分子 DFT 计算）上训练的等变基础原子间势；本文用其冻结特征与优化后的几何，不微调其权重。</td></tr><tr><td>\(\sigma\) 剖面</td><td>sigma profile</td><td>分子表面屏蔽电荷密度的面积加权分布 \(p(\sigma)\)，是 COSMO-SAC 的全部分子输入；由式(1) 的屏蔽电荷直方图化得到。</td></tr><tr><td>屏蔽电荷</td><td>screening charge</td><td>理想导体空腔表面片段的感应电荷；由线性方程 \(\mathbf{A}\mathbf{q}^{*}=-\phi\) 解出，并以 \(\kappa\) 校正使其总和等于 \(-Q\)，再平均成表面电荷密度。</td></tr><tr><td>COSMO-SAC</td><td>COnductor-like Screening MOdel – Segment Activity Coefficient</td><td>由屏蔽电荷表面得到 \(\sigma\) 剖面、再经片段活度系数与组合项计算活度系数与相平衡的模型；本文测试 2002、2010、DHB(VSEPR) 与 COSMO-tSAC 四个变体。</td></tr><tr><td>Staverman–Guggenheim 组合项</td><td>Staverman–Guggenheim (SG) combinatorial term</td><td>COSMO-SAC 的组合自由能项（式(14)），含 Flory–Huggins 项与空腔面积/体积项；其在大分子上造成尺寸依赖的 \(\log K_{\mathrm{ow}}\) 偏差，是 dSG 修正的对象。</td></tr><tr><td>dSG</td><td>damped Staverman–Guggenheim</td><td>作者提出的单参数经验修正：把式(14) 非 FH 项的 \(q_i\) 换成组成依赖的 \(q_i&#x27;=q_i e^{-u_i}\)，并由一个过量吉布斯能求导，参数 \(c=13.010\)（在 FlexiSol 上拟合后固定）。</td></tr><tr><td>长程项 / 潜多极</td><td>long-range latent-multipole term</td><td>CosMACE 势分量之一：三个等变头输出每个原子的潜电荷、偶极与无迹四极，再用无截断屏蔽库仑核求和；占中性平衡分子无偏 DFT 势的 66%、离子的 82–91%（面积加权内积的 Shapley 份额）。</td></tr><tr><td>短程项</td><td>short-range probe term</td><td>CosMACE 的另一势分量：每个空腔片段作为探针，在 5 \(\mathrm{\AA}\) 内收集原子特征并按方向球谐投影、距离加权后经 MLP 读出；在大于 4 \(\mathrm{\AA}\) 的长尺度几乎消失，小于 0.5 \(\mathrm{\AA}\) 时占主导。</td></tr><tr><td>旋转噪声</td><td>rotation noise</td><td>分子随机旋转后 Lebedev 网格与原子相对取向改变导致 \(\sigma\) 剖面与活度系数的变化（约 10% 的 \(\sigma\) L1）；DFT 与 CosMACE 都有，被作者用作评估表面差异的数值标尺。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>CosMACE 把网络输出限定为空腔表面势，其余交给精确线性求解。若改成端到端学习 \(\sigma\) 剖面，误差会怎样传递？文中直接模型 S1/S2 在 \(\sigma\) 剖面与 DFT 的差距、以及它们在部分实验基准上的表现，说明了什么？</li><li>文章称 7% 数据模型不含 VLE 集任何化合物，但补充注 4 又提到训练权重中仍有 0.15% 的吡啶鎓。这个例外会怎样影响对“未见过化合物”的解读？你会如何设计一个更严格的无泄漏实验？</li><li>dSG 只在 FlexiSol 的 294 个分配比上拟合一个参数，随后用于 SangsterLogP、环肽、液液与离子液体。请从热力学一致性、数据泄漏与跨集合泛化三方面评价这一做法，并提出至少一个可检验的替代方案。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>CosMACE is a preprint (not peer reviewed) that presents an equivariant neural network learning only the self-consistent electrostatic potential on a COSMO cavity from frozen MACE-OMol features. An exact linear solve then yields screening charges, sigma profiles and dielectric energies, which feed COSMO-SAC without refitting its parameters. On held-out molecules the sigma profiles differ from omega-B97M-V/def2-TZVP references by a median of 1–3%. For a 104-atom cyclic peptide, CosMACE is about 86 times faster than DFT on identical CPU nodes; on one GPU it gives screening-charge surfaces for proteins of up to 10,357 atoms. The authors report nearly identical phase equilibria across four COSMO-SAC models, conformer-resolved transfer free energies for cyclic peptides, and a size-dependent octanol-water partitioning bias traced to COSMO-SAC and reduced by a one-parameter correction.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p17.json" data-img="../assets/papers/issue11/p17/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p17-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p17-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 70 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p17-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p16.html">← 上一篇：Fisher 信息、量子几何张量与纯态几何</a><a class="btn ghost" href="issue11-p18.html">下一篇：AI 发现的轨道基刷新 FeMoCo 变分能 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

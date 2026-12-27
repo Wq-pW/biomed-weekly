@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 18 · AI 发现的轨道基刷新 FeMoCo 变分能量纪录 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 18</div>
+<section class="paper-hero">
+  <div class="kicker">论文 18 · 化学 · 量子化学与机器学习</div>
+  <h1>AI 发现的轨道基刷新 FeMoCo 变分能量纪录</h1>
+  <p class="en">New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis</p>
+  <div class="badges"><span class="badge area">化学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">化学 · 量子化学与机器学习</span> <span class="badge arxiv">arXiv 分区：physics.chem-ph · cs.AI</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Shang Li, Muheng Li, Mohan Jiang, Dequan Wang, Wenlong Mou<br>arXiv preprint arXiv:2612.39749 (2026)<br>arXiv:2612.39749 ｜ 主分区 physics.chem-ph ｜ 交叉 cs.AI</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.39749" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.39749" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本把“AI 智能体能否发现新算法”放到一个答案可独立核验的舞台：FeMoCo 的 113 电子、76 轨道模型。响应压缩（RC）只在小键维（\(D\le400\)）的 DMRG 态与 CCSD 振幅上做轨道选择，却让后续冻结轨道的 \(D=9{,}000\) 计算给出比旧纪录低 \(3.333\ \text{mHa}\) 的双精度变分能量，并在全部 35 个破缺对称性起始组态上以 \(D=2{,}800\) 战胜已发表 \(D=5{,}000\) 值。</p>
+<p><strong>值得读的是发现与验证的分工。</strong> 两支 AI 团队在限时、受限交流的条件下各自提出方法，作者随后设计更大规模计算并核验证书；文中既报告成功，也承认阻挫组态需额外筛选、自然轨道参考在小片段上会失效、精确基态仍未知。它适合关心 AI for science、强关联电子结构、DMRG 轨道优化与可复现科学证据的读者。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>两支 AI 智能体团队发现响应压缩（RC）轨道基：小 D DMRG 与 CCSD 振幅选择并排序轨道后冻结，使 FeMoCo 的 LLDUC 模型在 \(D=9{,}000\)（旧纪录键维的一半）得到比此前最佳低 \(3.333\ \text{mHa}\) 的双精度变分能量，并在全部 35 个起始组态上以 \(D=2{,}800\) 优于已发表 \(D=5{,}000\) 值。</p>
+<p><strong>【English】</strong>Two AI-agent teams discovered response compression (RC), an orbital-basis construction for DMRG; with the orbitals frozen, FeMoCo&#x27;s 113-electron, 76-orbital LLDUC model reaches a double-precision variational energy 3.333 mHa below the previous record at half its bond dimension (\(D=9{,}000\) versus \(18{,}000\)) and beats published \(D=5{,}000\) energies for all 35 broken-symmetry starting configurations at \(D=2{,}800\).</p>
+<h4 class="doc-h">背景导读</h4><ul><li>FeMoCo（\([\text{MoFe}_{7}\text{S}_{9}\text{C}]\)）是固氮酶中铁钼辅因子的活性位点：常温常压下将二氮还原为氨，含八个开壳层金属中心，电子基态高度强关联；它是经典多体方法与容错量子模拟共同的基准。</li><li>Zhai 等[3] 以 UDMRG（\(D=18{,}000\)）在 BS8-237 上给出已发表最低变分能量 \(-22140.396133\ \text{Ha}\)，与他们的外推估计 \(-22140.410097\ \text{Ha}\) 相差约 14.0 mHa；外推和截断耦合簇都不提供单侧保证，只有显式波函数的变分上界可独立核验。</li><li>DMRG 把波函数写成轨道链上的 MPS，键维 D 控制每个切口保留的纠缠，扫描代价按 \(D^{3}\) 标度。轨道旋转不改变谱，却能改变跨切口纠缠；在 LUO 局域轨道与互信息/遗传算法排序之后，按文献估计达到化学精度仍需 \(D\sim393{,}000\)。</li><li>已有 AI for chemistry 工作多在小体系、已知参考能量上检验；本文让两支各四名智能体的团队在 23.5 小时、四块 H100 的预算内比赛，可改方法、写程序并自测，并提供同一 LLDUC 哈密顿量、粒子数扇区与 13 个已发表能量作标尺。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>RC 构造（算法 1）：\(D=400\) 先导 DMRG 态选出占据最高的自然轨道作参考行列式；解 CCSD 得 \(T_{1},T_{2}\)；对每个切口 b 求跨切口激发振幅平方和 \(C_{b}\)；以 \(F_{6}=(\sum_{b=1}^{K-1}C_{b}^{6})^{1/6}\) 同时优化四块内旋转（3,501 个角）与两自旋格点放置和排序（模拟退火）；最后在 \(D=200,400\) 做固定 MPS 的轨道松弛。全程不需超过 \(D=400\) 的 DMRG，中位 0.8 GPU 小时。</li><li>一阶解释：把 CCSD 态按 \(\epsilon\) 展开到一阶，切口 Schmidt 值为 1 与 \(\epsilon s_{j}^{(b)}\)，尾和为 \(\epsilon^{2}\sum_{j\ge D}(s_{j}^{(b)})^{2}\)。实际用总响应权重 \(C_{b}=\|C^{(b)}\|_{F}^{2}\) 代替尾和：\(D=1\) 有严格对应，\(D&gt;1\) 为启发式，最终由 DMRG 能量验证。</li><li>为什么打分便宜：固定参考下，占据/虚块内旋转保持 CCSD 方程不变，振幅按张量变换，因此同一组振幅可给成千上万个试探旋转打分；\(p=6\) 的光滑最大值让自动微分梯度集中在最大切口，L-BFGS 在单 GPU 秒级收敛。</li><li>DMRG 生产计算：两位点、双向扫描，分别守恒 \(N_{\alpha},N_{\beta}\)（\(S_{z}=3/2\)，\((N_{\alpha},N_{\beta})=(58,55)\)），每步保留全局最大 D 个 Schmidt 系数，扫描日程从 \(D=600\) 到 \(D=9{,}000\)；\(D\ge4{,}000\) 的乘加为双精度，所有能量由保存态与原始积分双精度重算。</li><li>能量证书与审计：证书由 MPS 张量、轨道、约定、求值程序与检查组成；用中心键 38/39 两种 MPO 切换、右正交偏差、范数与占据串参考值以及五轨道精确测试核对。搜索后作者用 Claude、Codex 与 Gemini 辅助写程序和提交作业，并对全部内容负责。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>新纪录：BS7-235 在 \(D=9{,}000\) 的双精度能量 \(-22140.399466\ \text{Ha}\)，比已发表 BS8-237 在 \(D=18{,}000\) 的 \(-22140.396133\ \text{Ha}\) 低 3.333 mHa（2.09 kcal/mol）；BS8-237 在 \(D=9{,}000\) 也达 \(-22140.398639\ \text{Ha}\)，低 2.506 mHa。</li><li>与已发表外推（BS8-237 的 \(-22140.410097\ \text{Ha}\)）的差距从 14.0 缩到 10.6 mHa（24%）；同一拟合函数下 RC 的前向外推与文献估计差 0.18 与 0.88 mHa；达到 1 kcal/mol 阈值估计需 \(D\approx1.8\times10^{5}\)（BS7-235）与 \(2.3\times10^{5}\)（BS8-237），约为文献 393,000 的一半。</li><li>键维与成本：同一求解器下等能量所需键维比 LUO 小 3.0–4.5 倍（\(D^{3}\) 下每次 pass 约 1%–4% 运算量）；\(D=9{,}000\) 两扫描 8.11 与 8.25 小时（八块 H200），而旧纪录 \(D=18{,}000\) 两次 pass 用 634,880 CPU 核心小时；35 组态普查中位端到端 21 GPU 小时（基组构造 0.8 GPU 小时）。</li><li>35 个破缺对称性起始组态：\(D=2{,}800\) 对已发表 \(D=5{,}000\)，标准构造赢 33/35；BS5-457 与 BS1-567 经 \(D\le400\) 能量筛选额外基后分别反低 2.5 与 11.0 mHa，达到 35/35。22 个非阻挫组态全部标准成功，13 个阻挫组态包含全部两个例外，4 个阻挫组态只在 Fe 局域自旋陡降后反超。</li><li>边界与机制：BS8-237 的 CCSD 选出起点是 UHF 鞍点，却比最低 UHF 解给出更低 DMRG 能量；局域自旋在优化中改变（BS5-456 的 Fe1 从 +3.50 跌到 +1.59，伴随 15.7 mHa 下降）；小片段上自然轨道参考可令误差成倍恶化。两个 \(D=9{,}000\) 态仅差 0.827 mHa，不能确定自旋异构体排序；精确基态仍未知。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>变分上界</td><td>Variational upper bound</td><td>任意非零显式试验态在目标粒子数扇区的能量期望值都不低于该扇区最低本征值，故给出可核验上界；不要求态是总自旋本征态。</td></tr><tr><td>FeMoCo</td><td>Iron–molybdenum cofactor</td><td>固氮酶的铁钼辅因子，化学式约 \([\text{MoFe}_{7}\text{S}_{9}\text{C}]\)；本文用 Li 等的 113 电子、76 轨道 LLDUC 活性空间模型。</td></tr><tr><td>LLDUC 模型</td><td>Active-space model of FeMoCo</td><td>Li 等提出的 76 个空间轨道、113 电子模型；本文固定在 \((N_{\alpha},N_{\beta})=(58,55)\)（\(S_{z}=3/2\)）扇区，约含 \(10^{35}\) 个基态组态。</td></tr><tr><td>DMRG</td><td>Density matrix renormalization group</td><td>密度矩阵重整化群：把波函数写成轨道链上的矩阵乘积态（MPS），每切口保留至多 D 个 Schmidt 态；固定尺寸下一次扫描主导代价随 \(D^{3}\) 标度。</td></tr><tr><td>键维</td><td>Bond dimension</td><td>DMRG 每切口保留的 Schmidt 系数上限 D；本文在 \(D=9{,}000\)（旧纪录 18,000 的一半）刷新能量上界，并在 \(D=2{,}800\) 普查 35 个组态。</td></tr><tr><td>响应压缩（RC）</td><td>Response compression</td><td>本文由智能体发现的轨道基构造：低 D DMRG 给自然轨道参考，CCSD 跨切口响应权重指导旋转、排序与小 D 松弛，之后冻结轨道做大 D DMRG。</td></tr><tr><td>破缺对称性 UHF</td><td>Broken-symmetry unrestricted Hartree–Fock</td><td>允许 \(\alpha\)、\(\beta\) 空间轨道不同的非限制 Hartree–Fock 解；35 个起始组态按七个铁中心中哪三个初始自旋向下标记，起点可能是不稳定的鞍点。</td></tr><tr><td>CCSD</td><td>Coupled cluster with singles and doubles</td><td>含单、双激发的耦合簇方法；本文用其振幅给轨道旋转/排序打分，耦合簇能量只用于选起始行列式，不提供变分界。</td></tr><tr><td>Schmidt 系数</td><td>Schmidt coefficients</td><td>把纯态按链切口分成两半后的奇异值，平方是 Schmidt 权重；本文用一阶跨切口振幅矩阵 \(C^{(b)}\) 的奇异值预测 DMRG 键谱的尾权重。</td></tr><tr><td>能量证书</td><td>Variational energy certificate</td><td>由显式 MPS、其轨道、符号和文件约定、求值程序与数值检查组成的完整记录；任何人都可用保存张量与原始积分以双精度重算变分上界。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>RC 的一阶判据只在单一参考行列式主导时有直接依据。若把方法用到多参考特征显著的体系（如文中 HF 权重 0.20 的双铁单态），你会怎样改造参考空间或评分泛函？又如何在不看大 D 能量的前提下，判断自然轨道参考是否可信？</li><li>论文强调“两支 AI 团队独立搜索”，但两队共享同一模型咨询渠道、结果板有 4 小时延迟，且搜索后的延拓由作者完成。若要严格拆分 AI 自主发现与人类设计、额外算力、后验筛选的贡献，你会如何设计盲法对照、算力匹配与消融实验？</li><li>两个 \(D=9{,}000\) 态能量仅差 0.827 mHa，且 \(\langle S^{2}\rangle\) 离 3.75 较远。若要判断它们是不同自旋异构体还是同一电子态的不同近似，除了能量与 \(\langle S^{2}\rangle\) 外，还应计算哪些量（如各铁局域自旋、自旋—自旋关联、粒子数扇区权重）？为什么仅按能量排序不足以回答？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>FeMoCo&#x27;s 113-electron, 76-orbital LLDUC model is a benchmark for strongly correlated quantum chemistry. Two teams of AI agents searched for a tighter variational bound, and one discovered response compression (RC), an orbital-basis construction for DMRG. A small-D DMRG state supplies a natural-orbital reference determinant; coupled-cluster singles and doubles amplitudes then score orbital rotations and orderings by the response weight crossing each chain cut. After two small-D orbital relaxations, the orbitals are frozen while the bond dimension grows. At \(D=9{,}000\), half the previous record bond dimension, the authors report a double-precision variational energy 3.333 mHa below the previous best, narrowing the gap to a published extrapolation from 14.0 to 10.6 mHa. At \(D=2{,}800\), RC improves on published \(D=5{,}000\) energies for all 35 starting configurations. This arXiv preprint has not been peer reviewed; the exact ground-state energy and spin-isomer ordering remain open.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p18.json" data-img="../assets/papers/issue11/p18/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p18-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p18-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 42 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p18-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p17.html">← 上一篇：CosMACE：等变网络实现 DFT 级溶剂</a><a class="btn ghost" href="issue11-p19.html">下一篇：从腔增强光谱学看分子极化激元 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

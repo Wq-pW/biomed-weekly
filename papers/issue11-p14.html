@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 14 · 从关联认证量子理论：单次网络实验的完整量子子理论 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 14</div>
+<section class="paper-hero">
+  <div class="kicker">论文 14 · 物理学 · 量子基础/量子信息</div>
+  <h1>从关联认证量子理论：单次网络实验的完整量子子理论</h1>
+  <p class="en">Quantum theory from correlations</p>
+  <div class="badges"><span class="badge area">物理学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">物理学 · 量子基础/量子信息</span> <span class="badge arxiv">arXiv 分区：quant-ph</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Alexander Streltsov<br>arXiv preprint arXiv:2612.41279 (2026)<br>arXiv:2612.41279 ｜ 主分区 quant-ph ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.41279" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.41279" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本问的不是“如何从一个 Bell 不等式认证量子器件”，而是<strong>关联能否认证量子理论本身</strong>：在操作框架下，若任意理论满足信息因果性并精确重现一个七实验室、八源双环网络的表 \(P^{\star}\)，它就必含一个完整量子子理论。证明是构造性的，从被测器件本身逐步拼出编码器、编码 Bell 链接、重复至成功的门隐形传态、选择子、通用门，直到所有 POVM 与仪器——每一步都能在文中找到对应的引理。</p>
+<p><strong>值得读的是它把强结论与强假设同时摊开。</strong>信息因果性、有限维公理、闭包与精确重现都是实质性前提；作者也明确码外不受约束、不判定基本载体本身是否量子，并列出噪声容忍等公开问题。适合想了解量子基础、器件无关认证与广义概率理论的读者。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>在满足（F1）–（F7）的操作框架中假设信息因果性；若理论精确重现七实验室、八独立源的双环网络表 \(P^{\star}\)，它就包含由被测试器件构造的完整量子子理论：同一块大小与选择子给出对所有块数可复用的码，码上态、测量和变换恰是量子比特的，因而所有有限维量子关联也被重现。</p>
+<p><strong>【English】</strong>Within a finite-dimensional operational framework that assumes information causality, any theory that exactly reproduces the correlations of a single two-ring network with seven laboratories and eight independent sources contains a full quantum subtheory built constructively from the tested devices. A selector on a block of carriers projects onto a reusable code whose states, measurements and post-selected transformations on any number of blocks are exactly those of qubits, so the theory reproduces every finite-dimensional quantum correlation.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>Bell 不等式表明，仅由统计即可排除一整类局域隐变量理论，且这种违反是器件无关的；但“关联能排除什么”与“关联能否确定理论本身”是不同层次的问题。</li><li>量子理论的重建路线从连续可逆变换、纯化、局域层析或理想测量存在性等假设导出形式体系，往往预设了较多结构；本文改用广义概率理论的操作框架（F1–F7），不假设局域层析。</li><li>自检验能从关联推断未表征器件的态、测量与变换，但通常先假设器件服从量子理论，且只限被测器件；无信号、IC、宏观局域性等原理本身又不能唯一挑出量子关联，IC 亦不例外[24]。</li><li>带独立源的网络自检验与广义概率理论中的纠缠交换可比较不同理论；关联自检验物理理论此前要求某些关联在任意多次隐形传态下保持稳定[25,26]，而实数量子理论在“独立源乘积态”与“仅统计独立”两种定义下的网络能力也不同[42,43]。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>操作框架与信息因果性：理论由（F1）–（F7）给出，包括态集 \(\Omega_{n}\)、效应、观测与仪器；不假设局域层析或纯化，陈述须在任意参照系统 \(A_{s}\) 旁成立，确定性通道对操作极限封闭。IC 要求理论中每个 Bell 实验的猜测互信息和 \(\sum_{i=0}^{N-1}I_{i}\le\ell\) 成立；前提（R）要求达到网络表 \(P^{\star}\)。</li><li>参照表与网络：七个实验室（枢纽 \(C\) 与 \(X_{i},X&#x27;_{i}\)）和八个独立源组成共枢纽的两个环。量子策略中每源发 Bell 对，环实验室做 Pauli 检验 \((v,c)\) 与四结果 Bell 测量，枢纽另有五个设置 \(U\in\{I,H\otimes I,T\otimes I,\mathrm{CZ},\mathrm{SWAP}\}\)，在基 \(|B^{U}_{j}\rangle=(U^{\dagger}\tau_{j}\otimes I)|\Omega_{4}\rangle\) 上测量，满足 \((\langle B^{U}_{j}|\otimes I)(|\psi\rangle\otimes|\Omega_{4}\rangle)=\frac{1}{4}\tau_{j}U|\psi\rangle\)。</li><li>第一步（S3–S6）从 \(P^{\star}\) 的边际抽取每线三个二元 Pauli 检验，用伙伴线的六个受导态定义编码器 \(\eta_{v}\)，得有效算符与理想投影一致；第二步（S5–S6）只用一次 IC：借引理 2 的两比特协议把 Pauli 符号与 Bell 符号互换，推出引理 4 的交换恒等式——Bell 结果 \(j\) 在伙伴线留下编码 Bell 态 \(\frac{1}{4}(\eta_{\bar{v}_{1}}\otimes\eta_{\bar{v}_{2}})(\beta_{j})\)；沿环三次结果 0（概率 \(1/64\)）得枢纽两线间链接 \(\lambda\)。</li><li>第三步（S6–S8）门隐形传态：枢纽设置 \(U\) 对编码输入与两条链接给出输出 \(\tau_{j}U\rho U^{\dagger}\tau_{j}\)，每个 \(j\) 概率 \(1/16\)，任意输入也被编码；随后只用恒等设置，把累计 Pauli 标签 \(w\) 按 \(\oplus\) 更新，直到 \(w=0\)，\(t\) 轮失败至多 \((15/16)^{t-1}\)，由闭包得精确通道 \(\Lambda_{U}\)。</li><li>第四至五步（S8–S9）码上的电路：第二环提供辅助 \(\alpha=\eta_{\bar{w}&#x27;_{4}}(|0\rangle\langle0|)\)，\(S=\Lambda_{I}^{\flat}\) 丢弃辅助即选择子，\(H\otimes I,T\otimes I\) 给 Hadamard 与 \(\pi/8\) 门，SWAP–CZ–SWAP 经辅助总线给双块 CZ；\(H,T,\mathrm{CZ}\) 生成稠密子群，闭包给所有逻辑酉 \(\Gamma_{W}\)，并逐块证明 \(S^{\boxtimes n}\) 值域为 \(\eta_{n}(\mathrm{Herm}_{2^{n}})\boxtimes V_{s}\)。再由 Naimark 与 Stinespring 扩张得所有 POVM 与仪器，并用 Choi 矩阵正性证明码中无多余成分。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>定理 1（正式版）：存在 \(k\ge1\)、块 \(A^{k}\) 上的选择子 \(S\) 与单射 \(\eta:\mathrm{Herm}_{2}\to V_{k}\)。对所有 \(n\ge1\) 与参照 \(A_{s}\)：（i）\(S^{\boxtimes n}\) 幂等且值域为 \(\eta_{n}(\mathrm{Herm}_{2^{n}})\boxtimes V_{s}\)；（ii）码态恰为 \(\eta_{n}(\mathrm{Den}(\mathbb{C}^{2^{n}}))\)，\(n\) 块观测与 \(n\) 比特 POVM 双向对应；（iii）\(n\) 块仪器后接选择子恰与有限完全正映射族双向对应。</li><li>同一 \(k\) 与选择子适用于任意块数（含纠缠），任意多块上的所有酉门都是理论的物理操作；理论因此重现所有有限维量子关联，并包含每个有限维 \(d\) 能级系统（只要 \(2^{n}\ge d\)，如三能级系统可用两量子比特的 \(|00\rangle,|01\rangle,|10\rangle\) 所在子空间编码）。量子策略只需 16 个量子比特且每个测量最多作用于 4 个。</li><li>边界：码可以只占块状态空间的一部分；码外态、效应与测量不被约束；定理不确定块大小 \(k\)（可随实现而变），也不证明基本载体 \(A\) 本身是量子系统或理论除量子理论外别无他物；结论针对精确重现理想表，不含噪声误差界。</li><li>假设盘点与后果：前提（R）只通过引理 1 所用 \(P^{\star}\) 的边际进入；IC 只在引理 4 用到一次且只需“两比特、一比特、每方两设置”的协议；闭包（F7）把重复至成功与稠密门集变为精确操作。在独立源制备乘积态的假设下实数量子理论不能通过该检验；若独立性仅指分别测量的结果统计独立，则它能重现所有有限量子网络关联。噪声容忍、最小实验、仅（F1）–（F7）是否足够及密码应用均未决。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>信息因果性</td><td>Information causality (IC)</td><td>对理论的每个 Bell 实验，Alice 给 Bob 发送 \(\ell\) 个经典比特后，Bob 关于所有可能被请求比特的猜测所含互信息之和不超过 \(\ell\)：\(\sum_{i=0}^{N-1}I_{i}\le\ell\)。它是本文除（F1）–（F7）外唯一的物理原理，证明中只在引理 4 用一次。</td></tr><tr><td>广义概率理论</td><td>General probabilistic theory (GPT)</td><td>用态集、效应、观测、仪器与并行组合 \(\boxtimes\) 的操作语言描述物理理论，不预设 Hilbert 空间；本文以（F1）–（F7）规定其规则，不假设局域层析、纯化或可逆动力学。</td></tr><tr><td>网络表 \(P^{\star}\)</td><td>Network table P-star</td><td>由两个共枢纽的环的量子策略定义的联合概率表：七个实验室、八个独立源；前提（R）要求理论用自己的器件精确达到表的所有条目，而不假设这些器件的内部是量子的。</td></tr><tr><td>编码器 \(\eta_{v}\)</td><td>Encoder</td><td>由 \(\vartheta^{v}(I)=u_{v}\)、\(\vartheta^{v}(\sigma_{c})=e^{v}_{+|c}-e^{v}_{-|c}\) 与 \(\eta_{v}(X)=2\vartheta^{\bar{v}}(X^{T})\cdot\omega_{v\bar{v}}\) 定义的线性映射 \(\mathrm{Herm}_{2}\to V_{v}\)；它把六个 Pauli 本征投影映为伙伴线受导态，是单射，但其余密度矩阵的像是态需到第五步才证。</td></tr><tr><td>有效算符</td><td>Effective operator</td><td>对线 \(v_{1},\ldots,v_{r}\) 上效应的实线性组合 \(f\)，唯一满足 \(f(\eta_{v_{1}\cdots v_{r}}(X))=\mathrm{Tr}(FX)\) 的 \(F\in\mathrm{Herm}_{2^{r}}\)。表中网络器件的有效算符等于量子策略的理想投影 \(\Pi_{j}\)；是否为 POVM 元由第五步正性最终保证。</td></tr><tr><td>编码 Bell 链接 \(\lambda\)</td><td>Clean link / encoded Bell pair</td><td>沿一个环的三次 Bell 测量皆得结果 0 时，在枢纽两线 \(w_{1},\bar{w}_{4}\) 上留下的编码 Bell 对：\(\lambda=(\eta_{w_{1}}\otimes\eta_{\bar{w}_{4}})(\beta)\)，其中 \(\beta=|\Omega_{2}\rangle\langle\Omega_{2}|\)；全零结果概率为 \(1/64\)。链接让传态输出回到枢纽线，从而可重复。</td></tr><tr><td>门隐形传态</td><td>Gate teleportation</td><td>枢纽设置 \(U\) 对输入与两条新鲜链接共同测量；在编码输入 \(\rho\) 上，结果 \(j\) 以概率 \(1/16\) 留下带 Pauli 修正的输出 \(\tau_{j}U\rho U^{\dagger}\tau_{j}\)。门由测量基 \(|B^{U}_{j}\rangle\) 实现，\(U\in\{I,H\otimes I,T\otimes I,\mathrm{CZ},\mathrm{SWAP}\}\)。</td></tr><tr><td>重复至成功</td><td>Repeat until success</td><td>首轮用设置 \(U\) 后，只用恒等设置继续隐形传态，并把新 Pauli 标签按 \(\oplus\) 加入累计记录 \(w\)；到 \(w=0\) 时 Pauli 修正相消。对任意输入 \(t\) 轮后失败概率至多 \((15/16)^{t-1}\)，有限轮不保证成功，闭包（F7）使极限成为精确通道 \(\Lambda_{U}\)。</td></tr><tr><td>选择子 \(S\)</td><td>Selector</td><td>块 \(A^{k}\) 上满足 \(S^{2}=S\)（在任意参照旁亦然）的确定性通道，其值域是码。证明中 \(S=\Lambda_{I}^{\flat}\)：先用恒等设置重复传态，再丢弃第二环辅助；它把块的任意态送入码并保持码态不变，负责 \(n\) 块上的张量积码。</td></tr><tr><td>参照系统 \(A_{s}\)</td><td>Reference system</td><td>与待研究系统并置、保持不被触碰的额外 \(s\) 个载体；映射在参照旁按 \(\Lambda\boxtimes\mathrm{id}\) 作用。不假设局域层析时，仅知道映射在输入系统上的作用不足以推出其完全正性，故定理的所有结论都要求在任意参照旁成立。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>定理 1 证明的是“理论包含一个码内的量子子理论”。如果有人据此声称它已证明基本载体 \(A\) 本身必是量子系统，或理论在码外不可能有非量子物理，你会怎样依据第 5 页与 S9 的讨论回应？请指出 \(k\)、码外态与效应的地位。</li><li>信息因果性在整套证明中只出现一次。请概述引理 2、引理 3 到引理 4 的逻辑链：为什么仅有无信号或只有网络内测量的统计不足以确定 Bell 测量在伙伴线上留下的态？若把 IC 换成仅无信号，Popescu–Rohrlich 盒如何提供反例？</li><li>要让定理从理想关联变成可操作的实验认证，需要哪些推广或新想法？请从近似达到 \(P^{\star}\) 的噪声容忍、独立源与实验室隔离的验证、最小实验规模，以及实数量子理论在两种独立性定义下的不同结论等角度设计一个后续研究方案。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Streltsov asks whether correlations from a single experiment can certify not merely quantum devices but quantum theory itself. Theorem 1 states that, in a finite-dimensional operational framework without local tomography, information causality plus exact attainment of a quantum network table with seven laboratories and eight independent sources implies a full quantum subtheory. The proof constructs it from the tested devices: a selector projects carrier blocks onto a reusable code whose states, measurements and post-selected transformations on any number of blocks match qubits. It derives an encoder from steered states, uses information causality once to fix post-Bell states, implements gates by repeated teleportation, and obtains all unitaries, POVMs and instruments through dilations and positivity. The theory therefore reproduces all finite-dimensional quantum correlations. Noise tolerance, minimal experiments and applications remain open; this preprint is not peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p14.json" data-img="../assets/papers/issue11/p14/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p14-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p14-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 52 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p14-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p13.html">← 上一篇：学出来的量子编译器：自动补偿相干误差</a><a class="btn ghost" href="issue11-p15.html">下一篇：NISQ 时代：量子计算的潜力与边界 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

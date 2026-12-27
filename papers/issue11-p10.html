@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 10 · 打破子集和的高斯壁垒：从重叠到曲率 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 10</div>
+<section class="paper-hero">
+  <div class="kicker">论文 10 · 数学 · 加性组合/概率方法</div>
+  <h1>打破子集和的高斯壁垒：从重叠到曲率</h1>
+  <p class="en">Breaking the Gaussian barrier for subset sums</p>
+  <div class="badges"><span class="badge area">数学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">数学 · 加性组合/概率方法</span> <span class="badge arxiv">arXiv 分区：math.CO · math.NT · math.PR</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Suman Chakraborty<br>arXiv preprint arXiv:2612.41269 (2026)<br>arXiv:2612.41269 ｜ 主分区 math.CO ｜ 交叉 math.NT、math.PR</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.41269" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.41269" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本要突破的不是一个估计常数，而是<strong>高斯逼近本身设下的屏障</strong>。作者把“中间和能否装进 \(N\) 个连续整数”和 Erdős 的不同子集和问题统一为带群标签的单位区间重叠问题：若平均重叠 \(\alpha\) 很小、单个区间的密度峰值又不超过高斯峰值 \(c=\sqrt{2/\pi}\)，就证明必然存在一个正的强制重叠量。</p>
+<p><strong>真正精彩的是证明的几何—分析闭环。</strong>在傅里叶侧只保留一个坐标的符号，把余弦换成在零点处不消失的正弦；再随机平移原点，把零点变成随机整函数的零点，最终把高斯峰值的“不可改进”转化为一个曲率系数必须至少为 \(2\) 又严格小于 \(2\) 的矛盾。附录还给出极其微小但完全显式的首项常数改进，适合想了解加性组合、随机整函数与傅里叶分析如何交汇的读者。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>作者把中间和装填、Erdős 不同子集和与三进制三项等差数列问题统一为带标签的单位区间重叠；证明在临界情形 \(\alpha\to0\)、\(D\le c\) 下，极限整函数的核曲率既必须至少为 \(2\) 又严格小于 \(2\)，从而把高斯首项常数 \(\sqrt{2/\pi}\) 提高一个绝对正比例。</p>
+<p><strong>【English】</strong>The paper proves a single overlap theorem for labelled unit intervals centred at subset sums: in the critical Gaussian regime its limiting kernel would have curvature at least \(2\) and strictly less than \(2\), giving fixed proportional improvements to the Gaussian leading constants for middle-sum packing, the Erdős distinct-subset-sums problem, and the ternary three-term Erdős–Sárközy problem; Appendix A makes the gains explicit.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>中间和问题：从 \(n\) 个整数中每次取 \(m=\lfloor n/2\rfloor\) 个，共 \(N=\binom nm\) 个和。若它们互不相同，显然至少需 \(N\) 个连续整数；Dubroff–Fox–Xu 的中央二项式下界与方差为 \(1/4\) 的高斯密度峰值 \(c=\sqrt{2/\pi}\) 相符，却未给出严格大于 \(c\) 的首项。</li><li>Erdős 不同子集和问题：\(f(n)\) 是 \(n\) 个正整数在全部子集和互异时最大元素的最小可能值。高斯型计数和带宽方法给出的主项同为 \(c\,2^n/\sqrt n\)；把前 \(n\) 个二进制位视为独立公平比特，是证明中心的直觉来源。</li><li>三项 Erdős–Sárközy 问题：要求子集和集合不含非平凡三项等差数列。取 \(A=\{a_1,\ldots,a_n\}\)，碰撞 \(x+z=2y\) 等价于同一个整数有两种不同系数 \(\{0,1,2\}\) 的三进制表示，因此问题归约为三进制加权和互异；Korsky 的带宽法给出的首项为 \(\sqrt3/(2\sqrt\pi)\)。</li><li>\(S_h\)-集、Sidon 问题与常数权码：任意 \(h\) 个不同群元素之和互异，当 \(h=m=\lfloor n/2\rfloor\) 随 \(n\) 增长时，已有 \(S_h\)-集界中的误差项会盖过主项。中间秩还等价于每个秩内均无碰撞：消去公共指标再补齐到 \(m\) 个即可。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>统一重叠模型：给每个指标配权重 \(a_i&gt;0\) 与群标签 \(y_i\in G\)，在每条标签线上以 \(s_A=\sum_{i\in A}a_i\) 为中心放单位区间。均匀选子集 \(A\) 再在区间中均匀取点，记 \(\alpha\) 为该点还被其他区间覆盖的期望数。由 \(L^2=\sum_i a_i^2+1/3\)、\(d=\max(1/2,\max_i a_i)/L\)、\(D=qL/2^n\)，定理 C 断言：\(d\to0\)、\(D\le c+o(1)\) 与 \(\alpha\to0\) 不可能同时成立。</li><li>采样与标记：把 \(U+1/2\) 写成二进制尾，使区间的均匀取点也成为独立符号；因此 \(X=\frac12\sum_i h_i\epsilon_i\) 的方差为 \(1/4\)。按 \(f^2\) 的第二种采样得到二阶矩界 \(\mathbb E\widetilde X^2\in[1/(4(1+\alpha)),1/4]\)。给第 \(i\) 个坐标带上符号 \(\epsilon_i\)，得到带符号密度 \(f_i\)，并在傅里叶乘积中把 \(\cos(th_i/2)\) 替换为 \(i\sin(th_i/2)\)，使第 \(i\) 个余弦的零点处不再相消。</li><li>零点局部平均与随机平移：对第 \(i\) 个余弦的零点 \(\rho\) 取局部平均 \(W_{\chi i,\rho}^{\varphi}\)，Parseval 与折叠给出恒等式 (3.5)，把零点处的二次型化成空间平移的交替和。随后按 \(P_\chi(t)^2\,dt/(2\pi Z)\) 随机选取原点并令 \(F_n(z)=P_\chi(t+z)/P_\chi(t)\)；极限整函数具有 Hadamard 形式 \(F(z)=e^{-\gamma z^2/8+\lambda z}\prod_b(1-z/b)e^{z/b}\)，其中逃逸零点凝聚为参数 \(\gamma\in[1,2]\)，在去掉纯高斯子测度的余项上严格有 \(\gamma&lt;2\)。</li><li>曲率矛盾与显式化：用双中心定位引理把 \(g\) 与全部 \(q_b(s)=g(s)/(s-b)\) 的绝对和控制在 \(B+|J|\)，其中 \(J=\int sg(s)\,ds\)。由 \(|C(x,0)|\le e^{-2x^2}\) 得原点处曲率下界 \(2\)，而零点计算把它写成 \(\mathbb E^{*}[\gamma J^2]/(4\pi c)&lt;2\)，矛盾完成定理 C。附录 A 再用有限二进尺度 \(r_i\)、统一的随机误差 \(W\) 和高度 \(v=H^2\) 的竖直平移控制，替代紧性论证，给出 \(\kappa=2^{-23074}\)。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>定理 A：存在绝对 \(\varepsilon&gt;0,n_0\)，使 \(n\ge n_0\) 且任意有限阿贝尔群满足 \(|G|\le(1+\varepsilon)\binom nm\) 时，任意序列的中间秩有序碰撞数 \(E_m\ge\varepsilon\binom nm\)。这排除了用 \(N\) 个连续整数装下全部互异中间和，并把所需连续整数个数改进为至少 \((1+\delta)N\)。</li><li>定理 B 与 A.1：对任意 \(1\)-分离的实序列，\(\max_i|a_i|\ge(\sqrt{2/\pi}+\eta)2^n/\sqrt n\)，可取 \(\eta=\kappa=2^{-23074}\) 得显式界。对 \(f(n)\) 及三进制无三项等差数列的 \(g_3(n)\)，分别有显式下界 \((\sqrt{2/\pi}+\kappa)2^n/\sqrt n\) 与 \((\sqrt3/(2\sqrt\pi)+\sqrt{3/8}\,\kappa)3^n/\sqrt n\)。</li><li>整数装填（推论 1.1）：存在绝对 \(\delta&gt;0\)，使充分大 \(n\) 的互异中间和满足 \(\sup_{t\in\mathbb Z}\mathbb P(t\le S&lt;t+N)\le1-\delta\)，且 \(\operatorname{Var}(S)\ge((1+\delta)N^2-1)/12\)，对秩 \(n-m\) 也成立。配套定理 7.1 给出 \(W\ge(1+1/N)^2E^2/12\)，等号分别为步长 \(N\) 的等差数列或连续整数。</li><li>严格改进的核心：在定理 C 的证明中，\(\lim_{x\to0}(1-C(x,0))/x^2=\mathbb E^{<em>}[\gamma J^2]/(4\pi c)&lt;2\)，因为 \(\mathbb E^{</em>}J^2=4\pi c\) 使 \(J^2/(4\pi c)\) 成为余项上的概率权重，而那里 \(\gamma&lt;2\)；与此同时 \(|C(x,0)|\le e^{-2x^2}\) 强制该极限至少为 \(2\)。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>中间和</td><td>Middle sums</td><td>从 \(n\) 个整数中取出 \(m=\lfloor n/2\rfloor\) 个求和所得的 \(N=\binom nm\) 个和 \(s_b(A)\)（\(|A|=m\)）。论文要求它们互异时估计所需连续整数的个数。</td></tr><tr><td>有限阿贝尔群</td><td>Finite abelian group</td><td>加法交换的有限群，阶记为 \(q=|G|\)。定理 A 允许任意这类群而不仅是循环群；标签 \(y_i\) 与和 \(y_A\) 都在其中取值。</td></tr><tr><td>重叠数</td><td>Expected overlap count</td><td>先均匀选子集 \(A\) 再在其单位区间中均匀取点，该点还被其他区间覆盖的期望个数 \(\alpha\)。它是全文把碰撞、装填与高斯密度联系起来的几何量。</td></tr><tr><td>\(1\)-分离</td><td>\(1\)-separated</td><td>实序列的子集和满足任意两个不同子集 \(A\ne B\) 都有 \(|s_a(A)-s_a(B)|\ge1\)。对整数序列这恰是子集和互异；此时单位区间只在零长度相交，故 \(\alpha=0\)。</td></tr><tr><td>带宽</td><td>Bandwidth</td><td>图顶点按实数标号排序后，每条边两端位置之差的最大值。按子集和给离散立方体顶点排序，边对应的和被最大元素 \(M\) 界住，因而带宽给 \(f(n)\) 与 \(g_3(n)\) 的组合下界；本文用分析加强其首项常数。</td></tr><tr><td>随机平移</td><td>Random translate</td><td>按权重 \(P_\chi(t)^2\,dt/(2\pi Z)\) 选频率原点 \(t\)，研究整函数 \(F_n(z)=P_\chi(t+z)/P_\chi(t)\)。其子列极限由随机整函数 \(F\) 表示，逃逸零点贡献高斯因子 \(e^{-\gamma z^2/8}\)。</td></tr><tr><td>逃逸零点</td><td>Escaping zeros</td><td>沿收敛子列，那些对每个固定圆盘最终都跑到外面的零点。它们不再逐个保留，而在 Hadamard 乘积中留下二次指数因子；\(A(F)=\sum_b b^{-2}+\gamma/4\)，且 \(1\le\gamma\le2\)，余项上 \(\gamma&lt;2\)。</td></tr><tr><td>带符号密度与标记</td><td>Signed density and marking</td><td>给子集赋权 \(\epsilon_i=1\)（若含 \(i\)）或 \(-1\)，得到 \(f_i\)，满足 \(\int|f_i|\,d\mu\ge1-\alpha\) 且 \(|f_i|\le f\)。在傅里叶侧，标记把相应余弦换成正弦，使零点处不再相消。</td></tr><tr><td>核与曲率</td><td>Kernel and curvature</td><td>极限核 \(C(x,y)=\frac{4}{2\pi c}\mathbb E\sum_bM_b(x)M_b(y)\)，其中 \(M_b(x)=\int e^{-ix(s-b)}q_b(s)\,ds\) 且 \(M_b&#x27;(x)=-ie^{ixb}\widehat g(x)\)。\(C(0,0)=1\)，一阶导数消失，二阶系数为 \(\mathbb E^{*}[\gamma J^2]/(4\pi c)\)，同时受上下估计夹逼。</td></tr><tr><td>三进制三项等差数列问题</td><td>Ternary three-term Erdős–Sárközy problem</td><td>要求 \(n\) 元正整数的子集和集合不含非平凡三项等差数列，其最大元素最小值记为 \(g_3(n)\)。碰撞 \(x+z=2y\) 等价于三进制 \(\{0,1,2\}\) 系数表示不唯一；显式下界首项为 \(\sqrt3/(2\sqrt\pi)\) 加增量。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>将标记推广到同时标记两个坐标（保留二维符号信息）会在傅里叶侧产生什么因子？能否由此把曲率比较推进到四阶系数，或者改进附录 A 中 \(2^{-23074}\) 这类显式常数？</li><li>定理 A 的证明把任意有限阿贝尔群化为标号区间重叠，但并未给出 \(\varepsilon\) 的大小。若允许群阶扩张到 \((1+o(1))N\) 而非常数因子 \(1+\varepsilon\)，中间秩碰撞下界能否仍然成立？应如何改造双中心与紧性论证？</li><li>在 \(b_i=2^{i-1}\) 的例子中，均匀极限发生在 \(2^n\) 尺度上，而装填问题关心 \(N=\binom nm\) 尺度。能否把推论 1.1 的方差超额估计定量化到显式 \(\delta\)，并将四阶矩论证用于非均匀权重或其他系数域（如三进制）的装填问题？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>The paper proves a new overlap theorem for labelled unit intervals centred at weighted subset sums and uses it to improve, by a fixed positive proportion, the Gaussian leading constants in three classical problems: packing middle subset sums into consecutive integers, the Erdős distinct-subset-sums problem, and the three-term Erdős–Sárközy problem for ternary sums. A Fourier argument marks one coordinate, replacing cosines by sines that survive at their zeros, then randomizes the frequency origin to obtain limits that are entire functions with real zeros. Zero localization yields a limiting Hermitian kernel C. Gaussian-weight comparison gives a pointwise Gaussian bound on that kernel, forcing curvature at least two, while summing over zeros expresses the same curvature as an average of the escaping-zero parameter gamma, which is strictly below two on the non-Gaussian part. Appendix A makes the gains explicit with a tiny computable constant. This is an arXiv preprint not yet peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p10.json" data-img="../assets/papers/issue11/p10/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p10-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p10-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 53 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p10-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p9.html">← 上一篇：一个111顶点反例推翻Tuza饱和猜想</a><a class="btn ghost" href="issue11-p11.html">下一篇：GKZ 定理：从谱选择到乘性 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

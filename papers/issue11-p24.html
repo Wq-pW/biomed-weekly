@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 24 · 从结构方程模型到靶向学习：TMLE 教程 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 24</div>
+<section class="paper-hero">
+  <div class="kicker">论文 24 · 统计学 · 因果推断与靶向学习</div>
+  <h1>从结构方程模型到靶向学习：TMLE 教程</h1>
+  <p class="en">From Structural Equation Modeling to Targeted Learning: A Tutorial Introduction to Targeted Maximum Likelihood Estimation for SEM Researchers</p>
+  <div class="badges"><span class="badge area">统计学</span> <span class="badge gold">适合新手 · 2025</span> <span class="badge">统计学 · 因果推断与靶向学习</span> <span class="badge arxiv">arXiv 分区：stat.OT · stat.AP · stat.CO</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Junjie Ma, Xiaoya Zhang, Guangye He, Yuting Han, Ting Ge, Feng Ji<br>arXiv preprint arXiv:2511.01040 (2025)<br>arXiv:2511.01040 ｜ 主分区 stat.OT ｜ 交叉 stat.AP、stat.CO</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2511.01040" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2511.01040" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇教程关心的问题很具体：<strong>当参数 SEM 的工作模型写错时，路径系数还能否被当作因果效应？</strong> 作者从 SEM 的结构子模型与测量子模型讲起，把路径分析定位为只含观测变量的特例，再引入 NPSEM、g 公式与 TMLE，展示如何用 Super Learner 灵活拟合干扰成分，并通过有效影响函数（EIF）的靶向更新得到双重稳健估计。</p>
+<p><strong>值得读的是它的对照设计。</strong> 模拟同时覆盖 ATE、CATE 与中介效应，系统比较遗漏交互、非线性、非正态三类误设；CFPS 实证则呈现了一个有实际后果的分歧：路径分析给出显著直接效应，TMLE 的直接效应区间却包含零。适合熟悉 SEM、希望进入因果机器学习而又不想跳过识别与推断细节的研究者。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>本文把路径分析与 TMLE 置于同一因果识别框架下：正确参数设定时二者渐近等价；模型误设时 TMLE 借助 NPSEM、Super Learner 与 EIF 靶向更新，在偏差、均方误差与置信区间覆盖上更稳健。</p>
+<p><strong>【English】</strong>This tutorial connects structural equation modeling (SEM) and path analysis to targeted maximum likelihood estimation (TMLE). Under a correctly specified parametric model, path-analysis and TMLE estimators are asymptotically equivalent; under misspecification, TMLE targets causal functionals directly through efficient influence-function updates and flexible Super Learner nuisance estimation, yielding lower bias and better-calibrated inference in simulations and a CFPS mediation example.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>SEM 与路径分析广泛用于社会与行为科学：结构子模型描述潜变量之间的关系，测量子模型连接潜变量构念与观测指标；仅含观测变量时，SEM 退化为联立线性回归的路径分析。</li><li>参数 SEM 的似然推断依赖线性、分布与函数形式等假设。模型误设时，路径系数估计可能收敛到伪真参数，一致性、标准误校准与置信区间覆盖都会受损。</li><li>NPSEM 用有向无环图编码因果结构，把因果效应识别为观测数据分布的泛函，而不是特定路径系数；TMLE 在此框架下把灵活的机器学习初始估计与 EIF 靶向更新结合起来。</li><li>因果中介分析把总效应分解为自然直接效应与自然间接效应，识别时需要顺序可忽略性、无处理–中介混杂与交叉世界独立性等更强假设；教育支出等中介变量往往还带有测量误差。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>SEM/路径分析：结构方程 \(\eta=\mu+\beta\eta+\zeta\) 与测量方程 \(y=\nu+\Lambda\eta+\epsilon\)；仅观测变量时化为路径分析，参数由多元正态似然估计，间接效应用 Delta 方法或 bootstrap 推断。</li><li>ATE/CATE 识别：在一致性/SUTVA、条件可交换性 \((Y(1),Y(0))\perp A\mid X\) 与正性下，\(\psi_{\mathrm{ATE}}=E_{X}[E(Y\mid A=1,X)-E(Y\mid A=0,X)]\)；线性模型中 ATE 可写为路径系数 \(\gamma\)，加入 \(A X_{k}\) 交互可刻画 CATE。</li><li>TMLE：以 Super Learner 等得到初始 \(Q_{n}^{0}\) 与 \(g_{n}\)，构造聪明协变量 \(H(g_{n},A,X)\)，用 logistic 波动子模型把 \(Q_{n}^{0}\) 更新为 \(Q_{n}^{<em>}\)，再以代入估计 \(\hat{\psi}_{\mathrm{ATE}}^{\mathrm{TMLE}}=\frac{1}{n}\sum_{i=1}^{n}\{Q_{n}^{</em>}(1,X_{i})-Q_{n}^{*}(0,X_{i})\}\) 与 EIF 方差作推断。</li><li>中介 TMLE：在 NPSEM 下估计 \(\bar{Q}_{Y}\)、\(Q_{M}\) 与 \(g\)，用含中介密度比的聪明协变量靶向结果回归，再以 \(C_{M}(\hat{g})=1/\hat{g}(0\mid W)\) 靶向 \(A=0\) 下的中介均值泛函并代入得到 NDE；NIE 可类似获得。</li><li>模拟与实证：开展 1000 次重复的 ATE/CATE 模拟与 200 次重复的中介模拟，比较 Correct、NoInteraction、NonLinear、NonNormal 以及 MisspecYW、MisspecMWYW 等设定；再用 CFPS 六轮数据估计总体 ATE、性别分层 CATE 与教育支出中介效应。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>正确线性设定下，路径分析与 TMLE 在 ATE、CATE 与中介模拟中给出相近的点估计，偏差近零、覆盖率约 0.95、功效随样本量趋近 1，体现二者的渐近等价。</li><li>NoInteraction 与 NonLinear 下，基于线性回归的路径估计即使 \(n=3000\) 仍持续有偏，标准化 RMSE 高、覆盖率下降；TMLE 近似无偏且覆盖率接近 0.95。NonNormal（\(t_{2}\) 噪声）下二者均较稳定，TMLE 略好但差异温和。</li><li>中介模拟：正确线性设定下两者对 NDE、NIE 均表现良好；MisspecYW 下 SEM 的 NDE 出现偏差、覆盖率退化，MisspecMWYW 下 SEM 对 NDE、NIE 都严重有偏且覆盖率接近零，而 TMLE 保持近零偏差、名义覆盖与随样本量上升的功效。</li><li>CFPS 总体 ATE：TMLE 为 −0.106（95% CI −0.164 至 −0.048），logistic 回归为 −0.140（−0.230 至 −0.051），均为负且显著；性别分层中两种方法都提示男性负效应大于女性，TMLE 显示的性别对比更明显。</li><li>以对数教育支出为中介：SEM 的 NDE 为 −0.097（−0.187 至 −0.007）、NIE 为 −0.023（−0.037 至 −0.009），均显著；TMLE 的 NIE 为 −0.110（−0.216 至 −0.003），显著，但 NDE 为 −0.150（−0.302 至 0.002），区间包含 0。作者提示这或反映线性工作模型误设，但不能解读为已证明直接效应为零。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>结构方程模型</td><td>Structural equation modeling (SEM)</td><td>用结构子模型与测量子模型刻画潜变量及观测指标间关系的参数框架；本文主要讨论仅含观测变量的路径分析特例。</td></tr><tr><td>路径分析</td><td>Path analysis</td><td>仅由观测变量构成的联立线性回归/SEM 特例，用路径系数描述直接与间接效应；其因果解释依赖线性、函数形式正确等假设。</td></tr><tr><td>非参数结构方程模型</td><td>Nonparametric structural equation modeling (NPSEM)</td><td>用有向无环图和不受限制的结构函数表示变量间的因果关系，把因果效应识别为观测数据分布的泛函，而非特定路径系数。</td></tr><tr><td>靶向最大似然估计</td><td>Targeted maximum likelihood estimation (TMLE)</td><td>以灵活初始拟合为起点，通过波动子模型和有效影响函数作靶向更新，求解估计方程，得到对目标因果参数稳健的代入估计。</td></tr><tr><td>有效影响函数</td><td>Efficient influence function (EIF)</td><td>半参数模型中目标泛函的一阶影响函数，用于确定 TMLE 的靶向方向，并构造渐近方差估计与置信区间。</td></tr><tr><td>双重稳健性</td><td>Double robustness</td><td>只要结果回归或倾向评分之一一致估计，TMLE 的点估计即一致；两者都一致时达到半参数效率界。</td></tr><tr><td>Super Learner</td><td>Super Learner</td><td>用 V 折交叉验证生成候选学习器的折外预测，再学习权重非负且和为一的加权集成；常作为 TMLE 的灵活初始估计方法。</td></tr><tr><td>聪明协变量</td><td>Clever covariate</td><td>TMLE 波动子模型中与有效影响函数对应的更新变量；ATE 情形为 \(H = A/g(1\mid X) - (1-A)/g(0\mid X)\)，中介情形还包含中介密度比。</td></tr><tr><td>自然直接效应</td><td>Natural direct effect (NDE)</td><td>固定中介取对照处理下的潜在分布、比较处理从 0 到 1 的反事实结果差异；识别需额外的交叉世界独立性等假设。</td></tr><tr><td>自然间接效应</td><td>Natural indirect effect (NIE)</td><td>固定处理为 1、比较中介取处理与对照潜在分布时的反事实结果差异；在线性无交互模型下等于两段路径系数的乘积。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>若真实结果与协变量存在非线性关系，你会如何比较 SEM 的路径系数与 TMLE 的 ATE？结合 NoInteraction/NonLinear 模拟，讨论为什么仅报告点估计与 p 值不足以支撑因果结论。</li><li>中介分析识别自然效应需要交叉世界独立性等较强假设。请结合本文 CFPS 应用，讨论直接效应在 TMLE 下不显著、在 SEM 下显著的可能来源，以及你会补充哪些敏感性分析来区分“模型无关的零效应”与“区间过宽导致的不显著”。</li><li>本文明确未处理潜变量 SEM 与测量误差。若你的研究使用多指标量表测量贫困、教育支出或学业结果，你会如何把测量模型与靶向学习结合？请说明测量误差可能对 ATE、NDE 产生何种偏差，并提出可比较的设计或估计策略。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This tutorial bridges structural equation modeling (SEM) and targeted maximum likelihood estimation (TMLE) for social and behavioral scientists. Path analysis is presented as the observed-variable special case of SEM, whereas TMLE is built on nonparametric structural equation models and targets causal functionals directly. The authors review average and conditional treatment effects and natural direct and indirect effects. TMLE combines Super Learner nuisance estimation with an efficient influence-function targeting update, giving double robustness and valid inference. Simulations show that path analysis and TMLE agree under correct linear specification, but under omitted interactions, nonlinearity, or non-normal errors TMLE has less bias, lower mean squared error, and better confidence-interval coverage. In a CFPS mediation study, both methods find negative poverty effects on high school enrollment, yet only SEM reports a significant direct effect. Limitations include observed-variable SEM only and strong mediation assumptions. This arXiv preprint has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p24.json" data-img="../assets/papers/issue11/p24/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p24-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p24-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 45 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p24-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p23.html">← 上一篇：共形预测入门：无分布不确定性量化</a><a class="btn ghost" href="issue11-p25.html">下一篇：小红点住在低质量暗物质晕中 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

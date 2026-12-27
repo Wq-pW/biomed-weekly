@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 12 · BSD 猜想入门：两种秩为何相等 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 12</div>
+<section class="paper-hero">
+  <div class="kicker">论文 12 · 数学 · 数论（新手入门）</div>
+  <h1>BSD 猜想入门：两种秩为何相等</h1>
+  <p class="en">Introduction to the Birch and Swinnerton-Dyer Conjecture</p>
+  <div class="badges"><span class="badge area">数学</span> <span class="badge gold">适合新手 · 2026</span> <span class="badge">数学 · 数论（新手入门）</span> <span class="badge arxiv">arXiv 分区：math.NT</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Fabio Ferrari Ruffino<br>arXiv preprint arXiv:2608.25975 (2026)<br>arXiv:2608.25975 ｜ 主分区 math.NT ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2608.25975" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2608.25975" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇不足二十页的讲义式预印本，把 BSD 猜想拆成两条可以分别把握的线索：一边是光滑三次曲线上有理点构成的阿贝尔群，其有限生成秩就是<strong>代数秩</strong>；另一边是模 \(p\) 数点得到的误差项 \(\epsilon_{p}\) 所组装的 \(L\)-函数，其在 \(s=1\) 处的零点阶就是<strong>解析秩</strong>。作者从一次、二次丢番图方程讲起，用射影几何直接推出弦—切线群律和 Weierstrass 正规形，再一路引到两个秩相等的猜想陈述。</p>
+<p><strong>值得读的是它没有把启发式包装成证明。</strong>作者明确承认，用欧拉乘积在 \(s=1\) 附近“假装”计算只是粗糙的直觉，并如实交代当前结果（解析秩为 \(0\) 或 \(1\) 的情形、正测度结果）与同余数问题的应用。适合数论新手作为第一份 BSD 导读，也适合作为复习曲线群律、\(L\)-函数的路线图。原文个别公式有笔误，阅读时可对照逐页批注。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>该预印本从丢番图方程出发，先以射影三次曲线的弦—切线法则构造有理点群并定义代数秩，再用模 \(p\) 约化与欧拉乘积定义椭圆曲线的 \(L\)-函数及其在 \(s=1\) 处的零点阶（解析秩），最后陈述并启发式地论证 BSD 猜想：两者相等。</p>
+<p><strong>【English】</strong>This expository preprint introduces the Birch and Swinnerton-Dyer conjecture by constructing the rational-point group law on a smooth projective cubic (giving the algebraic rank) and the L-function of an elliptic curve (whose order of vanishing at \(s=1\) gives the analytic rank). It states the conjecture that these two ranks coincide, motivates it heuristically through reduction modulo primes, and surveys partial results and applications.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>丢番图方程要求整数或有理数解；一次方程可由 Bézout 恒等式通解，二次曲线若有一个有理点就可用割线参数化，而三次曲线的有理点集没有这样的初等参数化，需要新的结构。</li><li>椭圆曲线可以看作带一个固定有理点的光滑射影三次曲线（更一般地，与它双有理等价的亏格 \(1\) 曲线），Weierstrass 正规形 \(y^{2}=x^{3}+bx+c\) 把几何对象化为简单方程。</li><li>光滑三次曲线上的有理点构成有限生成阿贝尔群（Mordell 定理），其自由部分秩 \(r\) 是代数秩；但一般如何计算 \(r\)，甚至可能的秩是否有上界，都还是未知。</li><li>对每个素数 \(p\) 把曲线模 \(p\) 约化，令 \(\epsilon_{p}=p+1-|\bar{\mathcal{C}}_{p}|\) 记录点数偏差；Hasse–Weyl 界说明偏差受 \(2\sqrt{p}\) 控制，这些局部数据可以编码成欧拉乘积 \(L_{\mathcal{C}}(s)\)。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>先把二次曲线齐次化并配方为对角二次型 \(ax^{2}+by^{2}+cu^{2}=0\)，再用 Legendre 定理的二次剩余条件判断有解性；对已有理点的二次曲线，用过该点的割线把曲线投影到直线，得到全部有理参数。</li><li>把一般三次曲线化为 Weierstrass 正规形：用射影变换选取无穷远线、\(O\) 处切线与第三交点 \(P\)，由光滑性得到 \(y^{2}=x^{3}+bx+c\)；再按固定点 \(O\) 定义弦—切线群律 \(P+Q:=O\ast(P\ast Q)\)，证明有理性封闭，并引用 Mordell 定理定义代数秩。</li><li>对每个素数 \(p\) 考虑模 \(p\) 约化，统计 \(\bar{\mathcal{C}}_{p}\) 的点数并用 \(\epsilon_{p}=p+1-|\bar{\mathcal{C}}_{p}|\) 衡量偏差；定义 \(L_{\mathcal{C}}(s)=\prod_{p\nmid\Delta}\left(1-\frac{\epsilon_{p}}{p^{s}}+\frac{1}{p^{2s-1}}\right)^{-1}\prod_{p\mid\Delta}\left(1-\frac{\epsilon_{p}}{p^{s}}\right)^{-1}\)，借递推与乘性延拓系数。</li><li>用导子 \(N_{\mathcal{C}}\) 写出完备化 \(L\)-函数 \(\Lambda_{\mathcal{C}}(s)=N_{\mathcal{C}}^{s/2}(2\pi)^{-s}\Gamma(s)L_{\mathcal{C}}(s)\)，由函数方程得到 \(L_{\mathcal{C}}\) 的整函数延拓；解析秩定义为 \(L_{\mathcal{C}}\) 在 \(s=1\) 处的零点阶，再以欧拉乘积在 \(s=1\) 处的形式代换作启发式论证。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>给出 BSD 猜想的明确陈述：每条带至少一个有理点的光滑有理平面三次曲线，其代数秩与解析秩相等；这也是 Clay 数学研究所 2000 年列入的千禧年难题之一。</li><li>建立从代数到分析的对应：代数秩是 \(\bar{\mathcal{C}}_{\mathbb{Q}}\simeq\mathbb{Z}^{\oplus r}\oplus\operatorname{Tor}\bar{\mathcal{C}}_{\mathbb{Q}}\) 中的 \(r\)，解析秩是整函数 \(L_{\mathcal{C}}(s)\) 在 \(s=1\) 处的零点阶；解析秩为 \(0\) 当且仅当 \(L_{\mathcal{C}}(1)\neq0\)。</li><li>已知当解析秩为 \(0\) 或 \(1\) 时，代数秩分别为 \(0\) 或 \(1\)；Bhargava 与 Shankar 证明解析秩为 \(0\) 的曲线子集具有正测度（文中还称平均代数秩小于 \(1.17\)，至少 \(62.5\%\) 的曲线代数秩为 \(0\) 或 \(1\)），但猜想整体仍远未解决。</li><li>若 BSD 成立，解析秩不超过 \(3\) 的曲线可用有效算法得到代数秩；在同余数问题中，\(n\) 为同余数等价于 \(C_{n}:y^{2}=x^{3}-n^{2}x\) 有无穷多个有理点，在 BSD 假设下等价于其解析秩为正。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>丢番图方程</td><td>Diophantine equation</td><td>整系数多项式方程，通常要求整数解或有理数解；文中把研究目标分成 (P1)–(P4)：有理/整数解的存在性与求出全部解。</td></tr><tr><td>椭圆曲线</td><td>Elliptic curve</td><td>在本文中指与射影平面中的光滑三次曲线在 \(\mathbb{Q}\) 上双有理等价的有理射影曲线，并配一个固定有理点 \(O\)；也可用 Weierstrass 方程 \(y^{2}=x^{3}+bx+c\) 表示。</td></tr><tr><td>Weierstrass 正规形</td><td>Weierstrass normal form</td><td>光滑有理平面三次曲线在选定有理点后的标准方程 \(y^{2}=x^{3}+bx+c\)，其中 \(b,c\in\mathbb{Z}\)，且 \(4b^{3}+27c^{2}\neq0\) 保证无重根。</td></tr><tr><td>弦—切线群律</td><td>Chord-and-tangent group law</td><td>在光滑三次闭包上，过 \(P,Q\) 的直线（\(P=Q\) 时取切线）交曲线于第三点 \(P\ast Q\)；固定 \(O\) 后令 \(P+Q:=O\ast(P\ast Q)\)，得到以 \(O\) 为零元的阿贝尔群。</td></tr><tr><td>Mordell 定理</td><td>Mordell&#x27;s theorem</td><td>若光滑有理平面三次曲线至少有一个有理点，则有理由点构成的阿贝尔群 \((\bar{\mathcal{C}}_{\mathbb{Q}},+)\) 是有限生成的。</td></tr><tr><td>代数秩</td><td>Algebraic rank</td><td>有理点群分解为 \(\bar{\mathcal{C}}_{\mathbb{Q}}\simeq\mathbb{Z}^{\oplus r}\oplus\operatorname{Tor}\bar{\mathcal{C}}_{\mathbb{Q}}\) 时的自由秩 \(r\)，也是 BSD 猜想等式左边的量。</td></tr><tr><td>L-函数</td><td>L-function</td><td>由各素数处约化点数误差 \(\epsilon_{p}=p+1-|\bar{\mathcal{C}}_{p}|\) 组装的欧拉乘积及其解析延拓；文中用导子与 Gamma 因子完备化，得到整函数 \(L_{\mathcal{C}}(s)\)。</td></tr><tr><td>解析秩</td><td>Analytic rank</td><td>全纯函数 \(L_{\mathcal{C}}(s)\) 在 \(s=1\) 处的零点阶；解析秩为 \(0\) 当且仅当 \(L_{\mathcal{C}}(1)\neq0\)，是 BSD 猜想等式右边的量。</td></tr><tr><td>导子</td><td>Conductor</td><td>数 \(N_{\mathcal{C}}=\prod_{p}p^{\varphi(p)}\)，其中 \(\varphi(p)=0,1,2\) 分别对应模 \(p\) 约化光滑、结点、尖点；它编码各坏素数处的奇异约化类型。</td></tr><tr><td>同余数问题</td><td>Congruent number problem</td><td>问哪些整数 \(n\) 能成为三边均为有理数、面积为 \(n\) 的直角三角形面积；它等价于 \(C_{n}:y^{2}=x^{3}-n^{2}x\) 有无穷多个有理点，在 BSD 猜想下等价于 \(C_{n}\) 的解析秩为正。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>为什么在光滑三次曲线上“过两点的直线第三交点”能改造成群律，而在二次曲线上只能得到有理参数化？若去掉固定点 \(O\)、去掉无穷远点或允许奇点，群律会在哪一步失效？</li><li>正文用“假装欧拉乘积在 \(s=1\) 附近也成立”得到启发式 (16)。请指出这一步为何不是证明，并解释 \(\epsilon_{p}\) 的大小、\(L_{\mathcal{C}}\) 在 \(1\) 处的阶与代数秩之间各自应如何直观对应。</li><li>同余数问题如何与椭圆曲线 \(C_{n}:y^{2}=x^{3}-n^{2}x\) 的解析秩联系起来？若要用数值计算检验 BSD 猜想，你会如何选择曲线、计算 \(L_{\mathcal{C}}\) 在 \(1\) 处的消失阶，并区分“数值证据”与“证明”？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This short arXiv preprint by Fabio Ferrari Ruffino introduces the Birch and Swinnerton-Dyer conjecture for beginners. Starting from Diophantine equations, it reviews lines, conics and cubic curves, then uses the chord-and-tangent law to equip a smooth projective cubic with a finitely generated abelian group. The rank of this group is the algebraic rank. For each prime, the author counts points on the reduced curve modulo p, packages the errors into the L-function of the curve, and defines the analytic rank as the order of vanishing of this entire function at s=1. The BSD conjecture asserts that the two ranks agree. The article explains the historical heuristic, its limitations, partial results and the congruent number application. It is an expository preprint, not peer reviewed, and some displayed formulas contain minor typographical errors.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p12.json" data-img="../assets/papers/issue11/p12/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p12-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p12-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 18 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p12-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p11.html">← 上一篇：GKZ 定理：从谱选择到乘性</a><a class="btn ghost" href="issue11-p13.html">下一篇：学出来的量子编译器：自动补偿相干误差 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 11 · GKZ 定理：从谱选择到乘性 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 11</div>
+<section class="paper-hero">
+  <div class="kicker">论文 11 · 数学 · 泛函分析</div>
+  <h1>GKZ 定理：从谱选择到乘性</h1>
+  <p class="en">The Gleason--Kahane--Zelazko theorem: a gentle introduction</p>
+  <div class="badges"><span class="badge area">数学</span> <span class="badge gold">适合新手 · 2026</span> <span class="badge">数学 · 泛函分析</span> <span class="badge arxiv">arXiv 分区：math.FA · math.HO · math.NT</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Catalin Badea<br>arXiv preprint arXiv:2610.39769 (2026)<br>arXiv:2610.39769 ｜ 主分区 math.FA ｜ 交叉 math.HO、math.NT</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2610.39769" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2610.39769" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这不是一篇以新数值实验取胜的预印本，而是一份难得耐心的数学导引：作者从与 Jean-Pierre Kahane 的私人回忆写起，把 Gleason–Kahane–Żelazko（GKZ）定理放回“谱值能否被线性地选出”的问题中，再用三条风格迥异的证明说明：为什么一个只检查可逆元的条件，竟足以控制代数中的每个乘积。</p>
+<p><strong>最值得读的是它的层次。</strong> 第一种证明把复分析拆成可逐行核验的整函数引理；第二种只用多项式根、Newton 关系与有界谱；第三种借 Pólya–Saxer 定理从无零点导数获得刚性。第 4 节先把三种路线统一到“平方缺陷”与一个非交换代数引理，第 8–10 节再谈应用、反例和到 Ransford 广义谱的推广。无论你是第一次接触 Banach 代数，还是想重新梳理 GKZ 的证明脉络，都能沿着这份温和的导引读下去。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>GKZ 定理断言：复 Banach 代数上的复线性泛函若满足 \(\varphi(1)=1\) 且在所有可逆元上非零，就自动连续、满足 \(\|\varphi\|=1\) 并且是乘性的。文章给出三种证明，解释各自的复分析工具，并把多项式论证推广到 Ransford 的广义谱。</p>
+<p><strong>【English】</strong>The Gleason–Kahane–Żelazko theorem asserts that a complex-linear functional on a unital complex Banach algebra which is normalised at the identity and nowhere zero on invertible elements is automatically continuous, norm one and multiplicative. This gentle survey compares three proofs and extends the polynomial argument to Ransford&#x27;s generalised spectra.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>在交换 Banach 代数中，特征（非零乘性线性泛函）对应极大理想，Gelfand 理论用它们描述谱；每个特征自动满足 \(\varphi(1)=1\)，且由 \(\varphi(u)\varphi(u^{-1})=1\) 可知它在每个可逆元上非零。</li><li>GKZ 定理的惊人之处在于逆命题：不预先假设乘性、连续性或代数交换性，只要求一个归一化复线性泛函在所有可逆元上非零，就足以迫使它成为特征。</li><li>三条证明依赖不同的复分析刚性：整函数的指数型增长、首一多项式根的位置与有界谱、以及整函数及其导数的无零点性；共同问题是如何从平方保持推出乘性。</li><li>在非交换代数中，\((a+b)^{2}\) 的展开只控制对称乘积 \(ab+ba\)，不能直接得到 \(ab\) 的乘性；Ransford 的广义谱则用满足公理的集合 \(\Omega\) 取代可逆元，使谱理论可在缺少乘法或完备性时使用。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>证明 I（无零点整函数）：先由 Neumann 级数给出谱界，推出自动连续与 \(\|\varphi\|=1\)；再对 \(F_a(z)=\varphi(e^{za})\) 证明其无零点且满足 \(|F_a(z)|\le e^{|z|\|a\|}\)。构造全局对数 \(h\) 并利用实部上界和 Carathéodory 系数估计，得到 \(h\) 为一次式，比较二阶导数即得 \(\varphi(a^{2})=\varphi(a)^{2}\)。</li><li>证明 II（有界谱与多项式根）：对 \(x\in\ker\varphi\) 考察首一多项式 \(P_n(\lambda)=\varphi((\lambda1-x)^n)\)。其根必在 \(\sigma_A(x)\)；比较前两条系数并用 Newton 关系得到 \(\sum_j\lambda_{n,j}^{2}=-n(n-1)\varphi(x^{2})\)。若谱有界，令 \(n\to\infty\) 得 \(\varphi(x^{2})=0\)，全程不需要连续性或交换性。</li><li>证明 III（无零点导数）：对可逆 \(x\)，函数 \(F_x(z)=\varphi(e^{zx})\) 的每一阶导数都是可逆元的像，故无零点；Pólya–Saxer 定理给出 \(F_x(z)=e^{\alpha z}\)，进而 \(\varphi(x^{2})=\varphi(x)^{2}\)。对任意 \(a\)，取 \(|\lambda|&gt;\|a\|\)，对可逆元 \(a-\lambda1\) 应用该式并消去标量项即可推广。</li><li>共同的代数结论：定义平方缺陷 \(d_{\varphi}(a)=\varphi(a^{2})-\varphi(a)^{2}\)。三种证明都表明它恒为零；对非交换代数，由极化恒等式与非交换平行四边形恒等式 \((xy+yx)^{2}+(xy-yx)^{2}=2(x(yxy)+(yxy)x)\) 可把“保持平方”提升为乘性，其中标量目标域“平方为零即自身为零”的性质不可或缺。</li><li>推广到广义谱：设 \(\Omega\) 满足 \(0\notin\Omega\)、\(1\in\Omega\)、数乘不变，并沿递增序列 \(n_j\) 对幂封闭。若每个 \(\sigma_{\Omega}(a)\) 有界，则同样的多项式根论证证明：归一化且在 \(\Omega\) 上非零的复线性泛函必为乘性；若可逆元邻域包含于 \(\Omega\)，还自动有 \(|\varphi(a)|\le\|a\|/\varepsilon\)。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>三种证明最终都得到平方恒等式 \(\varphi(a^{2})=\varphi(a)^{2}\)，再由引理 4.3 推出乘性。证明 II 的假设被加宽为“每个谱有界”的纯代数版本，因此也不需要连续性；证明 I 则只额外证明了一个特殊的无零点整函数引理，而不引用完整 Hadamard 分解定理。</li><li>自动连续不是假设而是结论：在 \(\|1\|=1\) 下，由谱界得到 \(|\varphi(a)|\le\|a\|\) 与 \(\|\varphi\|=1\)。这个结论先于乘性证明，从而保证对 \(F_a(z)=\varphi(e^{za})\) 作幂级数展开与逐项求导是合法的。</li><li>假设是尖锐的：实 Banach 代数 \(C([0,1],\mathbb R)\) 上的积分泛函给出实版本反例；不完备的 \(\mathbb C[t]\) 与平均泛函说明仅有范数和归一化不够；圆盘代数则显示完备化会产生新的可逆元，使非零假设不再自动保持。完备性也可用每个谱有界来替代。</li><li>应用包括：避开可逆元的余维数一超平面恰为特征的核（极大理想刻画）；\(C(X)\) 上在所有无处为零函数上非零的归一化泛函必为点值；保无处为零函数的线性映射是加权复合算子；到交换半单 Banach 代数的保可逆线性映射必为乘性。矩阵代数则说明即使每个矩阵有特征值，也不存在线性的谱选择。</li><li>到 Ransford 广义谱的定理 10.4 表明，只要 \(\Omega\) 满足四条公理且所有 \(\Omega\)-谱有界，归一化的非零复线性泛函仍必为乘性；在赋范情形还得到自动连续性。但对一般的 \(\Omega\)，逆命题未必成立：一个特征可能既不在 \(\Omega\) 上避开零，也不选择 \(\Omega\)-谱。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>单位 Banach 代数</td><td>Unital Banach algebra</td><td>带非零单位元 \(1\) 的复代数，并对次乘性范数完备；文中归一化为 \(\|1\|=1\)。它是 GKZ 定理的主要舞台。</td></tr><tr><td>特征</td><td>Character</td><td>有单位元复代数上的非零复线性映射 \(\varphi\)，满足 \(\varphi(ab)=\varphi(a)\varphi(b)\)。它自动满足 \(\varphi(1)=1\)，且在可逆元上非零；GKZ 的结论正是这样的泛函必为特征。</td></tr><tr><td>谱</td><td>Spectrum</td><td>对 \(a\in A\)，定义 \(\sigma_A(a)=\{\lambda\in\mathbb C:a-\lambda1\notin A^{-1}\}\)。这是纯代数的定义；在 Banach 代数中谱有界，Neumann 级数给出 \(\sigma_A(a)\subseteq\{\lambda:|\lambda|\le\|a\|\}\)。</td></tr><tr><td>线性谱选择</td><td>Linear spectral selection</td><td>对所有 \(a\) 都选到谱值、即满足 \(\varphi(a)\in\sigma_A(a)\) 的线性泛函。引理 3.1 说明它等价于 \(\varphi(1)=1\) 且在可逆元上非零，而 GKZ 定理说这样的选择必为乘性。</td></tr><tr><td>Neumann 级数</td><td>Neumann series</td><td>当 \(\|b\|&lt;1\) 时，\(\sum_{n\ge0}b^{n}\) 绝对收敛并等于 \((1-b)^{-1}\)。它依靠完备性给出谱界与 \(\|(1-b)^{-1}\|\le(1-\|b\|)^{-1}\)，也是自动连续与指数估计的起点。</td></tr><tr><td>平方缺陷</td><td>Square defect</td><td>定义为 \(d_{\varphi}(a)=\varphi(a^{2})-\varphi(a)^{2}\)。三种证明都在证明这个缺陷恒为零；它满足 \(d_{\varphi}(a+\lambda1)=d_{\varphi}(a)\) 与缩放协变性，因此在一个与每个平移陪集相交的集合上消失即可。</td></tr><tr><td>极化恒等式</td><td>Polarisation identity</td><td>若 \(\varphi\) 保持平方，则展开 \((a+b)^{2}\) 得 \(\varphi(ab+ba)=2\varphi(a)\varphi(b)\)。它只确定对称乘积；非交换情形需额外恒等式与标量目标域才能推出 \(\varphi(ab)=\varphi(a)\varphi(b)\)。</td></tr><tr><td>指数型整函数</td><td>Entire function of exponential type</td><td>指满足 \(|F(z)|\le Ce^{T|z|}\) 的整函数。引理 5.1 证明：若还满足 \(F(0)=1\) 且无零点，则 \(F(z)=e^{\alpha z}\)，其中 \(\alpha=F&#x27;(0)\)、\(|\alpha|\le T\)。</td></tr><tr><td>Pólya–Saxer 定理</td><td>Pólya–Saxer theorem</td><td>若整函数 \(F\) 及其前两阶导数 \(F&#x27;,F&#x27;&#x27;\) 在 \(\mathbb C\) 上均无零点，则 \(F(z)=e^{\alpha z+\beta}\) 且 \(\alpha\ne0\)。文中只引用而不证明它，用它把可逆元上的平方恒等式转化为指数形式。</td></tr><tr><td>Ransford 广义谱</td><td>Ransford&#x27;s generalised spectrum</td><td>设 \(\Omega\subset A\) 含 \(1\) 不含 \(0\) 且对数乘不变，定义 \(\sigma_{\Omega}(a)=\{\lambda:a-\lambda1\notin\Omega\}\)。取 \(\Omega=A^{-1}\) 回到通常谱；附加以 \(n_j\) 为指数的幂封闭条件与有界性后，可把 GKZ 推广到 \(\Omega\)。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>作者在命题 3.3 中先证明自动连续性，然后才对 \(F_a(z)=\varphi(e^{za})\) 逐项求导并比较系数。如果颠倒这个顺序，会有什么逻辑风险？请结合“任意代数线性泛函未必与范数极限交换”说明为什么这一步不是多余的。</li><li>在非交换代数中，极化恒等式只能给出 \(\varphi(ab+ba)=2\varphi(a)\varphi(b)\)，不足以直接得到乘性。引理 4.3 如何借助 \((xy+yx)^{2}+(xy-yx)^{2}=2(x(yxy)+(yxy)x)\) 补上缺口？为什么“目标空间是标量域”在这一步至关重要？</li><li>若用一般的 \(\Omega\) 取代可逆元集合、用 \(\Omega\)-谱取代通常谱，定理 10.4 为什么还需要幂条件和有界性？请比较 \(\Omega=A^{-1}\) 与第 10 节的两个 \(\mathbb C^{2}\) 例子，说明哪些条件不可省、逆命题又为何可能失败。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Gleason–Kahane–Żelazko theorem: a gentle introduction is a pedagogical survey of the GKZ theorem: a complex-linear functional on a unital complex Banach algebra that is normalised at the identity and nowhere zero on invertible elements is automatically continuous and multiplicative. Neither continuity nor commutativity is assumed. Catalin Badea presents three proofs, using zero-free entire functions of exponential type, polynomial roots and bounded spectra, and the Pólya–Saxer theorem on zero-free derivatives. A common algebraic lemma deduces multiplicativity from square preservation, including the noncommutative case. The notes also discuss automatic continuity, applications to maximal ideals, point evaluations and weighted composition operators, sharp counterexamples, and an extension to Ransford&#x27;s generalised spectra. Historical recollections of Kahane and Żelazko frame this accessible guide. This is a preprint and has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p11.json" data-img="../assets/papers/issue11/p11/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p11-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p11-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 31 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p11-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p10.html">← 上一篇：打破子集和的高斯壁垒：从重叠到曲率</a><a class="btn ghost" href="issue11-p12.html">下一篇：BSD 猜想入门：两种秩为何相等 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

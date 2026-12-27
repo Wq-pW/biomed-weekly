@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 31 · RADE V2：涌现导频的 HF 语音自编码器 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 31</div>
+<section class="paper-hero">
+  <div class="kicker">论文 31 · 电气工程 · 语音编码/无线通信</div>
+  <h1>RADE V2：涌现导频的 HF 语音自编码器</h1>
+  <p class="en">A Narrowband, Low-Delay Radio Autoencoder for Speech over HF Radio with Emergent Pilots</p>
+  <div class="badges"><span class="badge area">电气工程与系统科学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">电气工程 · 语音编码/无线通信</span> <span class="badge arxiv">arXiv 分区：eess.AS</span></div>
+  <p class="meta-line" style="margin:10px 0 0">David Rowe<br>arXiv preprint arXiv:2612.38097 (2026)<br>arXiv:2612.38097 ｜ 主分区 eess.AS ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.38097" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.38097" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本把“端到端”再推进一步：RADE V1 只学习声码器特征与 QAM 符号之间的映射，RADE V2 还把信道均衡、帧同步以及精细定时与频偏补偿吸收进神经编解码器，并在 OFDM 时频网格上不放任何导频或独特字。训练后的波形自己长出集中于每帧四个位置的类导频相位参考、一个频域扩频码，以及充当预留单音的弱边缘载波；这些不是人为设计的，而是作者从发射符号的统计与消融中读出来的。</p>
+<p>它的工程数字也很硬：820 Hz 的 99% 功率占用带宽、约 3.5 dB 峰值 PAPR、40 ms 帧长；在仿真与业余无线电空中测试中，相对模拟 SSB 与 RADE V1 都有可懂度收益。适合关心神经通信、OFDM/同步 DSP 与“涌现结构”的读者。读时也要保留对评测边界的判断：空中测试未盲、WER 只测可懂度而不能代表语音质量，且论文尚未经同行评审。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>RADE V2 是一种窄带、低时延的 HF 语音无线电自编码器：它用神经网络吸收均衡、帧同步与精细同步等功能，在不插入导频的 OFDM 时频画布上经训练涌现出类导频相位参考、频域扩频码与 PAPR 整形边缘载波，以约 3.5 dB 峰值 PAPR、820 Hz 占用带宽和 40 ms 帧长取得可懂度提升。</p>
+<p><strong>【English】</strong>RADE V2 is a narrowband, low-delay neural radio autoencoder for HF speech that absorbs equalisation, frame synchronisation and fine timing/frequency compensation into the codec, and learns—without inserted pilot or unique-word symbols—emergent pilot-like references, a frequency-domain spreading code for auxiliary data, and tone-reservation-like weak edge carriers; it reports about 3.5 dB peak PAPR, 820 Hz occupied bandwidth, 40 ms frames and improved speech intelligibility.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>HF 短波语音受多径衰落、频偏、采样时钟漂移与低 SNR 困扰。经典 SSB 依靠窄带、语音压缩与手动调谐；数字系统常用导频、独特字与交织，但导频和同步开销吞噬功率与带宽，交织又带来时延。</li><li>RADE V1 已用自编码器把声码器特征映射到连续取值的 QAM 符号并由 OFDM 传输，但相位估计与均衡仍依赖经典 DSP 和导频符号；其估计器只利用单个调制解调器帧，未利用 HF 信道缓慢演化的时间相关性。</li><li>OFDM 的 PAPR 高，传统方法靠削波（引入失真）或预留单音（占用本可传数据的载波）；SSB 功放的自动电平控制会追随峰值，过驱动又产生宽带互调。HF 语音需要的不是更宽，而是足够可靠的低 PAPR 窄带波形。</li><li>端到端学习已能学习星座与 OFDM 映射，但既有工作多面向数字数据或固定带宽。能否把同步与均衡也交给网络，并让“参考信号”从训练中自发形成，是本文的核心问题。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>系统与训练：RADE V2 用 21 维声码器特征（18 个倒谱系数、基音、清浊音与 1 个辅助数据元素），每 40 ms 拼接 4 帧送入 6 级卷积/GRU 编码器得到 56 维 \( \mathbf{z} \)，再经 IDFT 形成 OFDM 波形；接收侧 DFT 后的 QAM 矩阵由对称解码器还原特征，经 FARGAN 声码器合成语音。按 205 小时数据训练 200 个 epoch。</li><li>训练目标与信道模型：损失为 \( \mathcal{L}=D+(1-P_{0})^{2} \)，失真项含倒谱、基音、清浊音相关与辅助 BPSK 数据四项；训练时在频域对每个 4 秒序列施加复数两径衰落、\( \pm 2 \) Hz 频偏与 \( \pm 1 \) ms 定时偏移，并在训练环中插入 SSB 带通滤波器。</li><li>OFDM 画布与接收链：14 个载波、62.5 Hz 间隔、20 ms 符号（含 4 ms CP）、每帧 2 个符号共 28 个 QAM 符号、帧长 40 ms，设计时不分配导频或独特字。帧同步网络用 56 维 \( \hat{\mathbf{z}} \) 判奇偶对齐（\( 56\to 64\to 64\to 1 \)）；经典 DSP 负责基于循环前缀自相关的定时、粗频偏、信号检测与 SNR 估计，以及 AGC、错误载波检测、状态机与 EOO。</li><li>涌现结构分析：用每个载波、每个符号位置的未调制功率占比 \( S_{c,p} \) 定位类导频分量；通过去均值、反相与旋转 \( 90^{\circ} \) 消融，以及比较 \( b \) 与 \( -b \) 编码的差值，识别辅助数据扩频码 \( d_{c,p} \)；再以置零弱载波、替换幅度或相位检验 PAPR 机制。</li><li>评测：以训练损失和 PNR 曲线、LibriSpeech 25 分钟语音经 Whisper 转写的 WER（AWGN/MPP，SSB/V1/V2）、PAPR 与 99% OBW 测量，以及 58 次业余无线电空中非盲排序，综合比较可懂度、频谱与主观偏好。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>可懂度：相同峰值功率与噪声下，RADE V2 在低 SNR 相对 RADE V1 约有 2.5–3 dB 增益；相对 SSB 的 SNR3k 增益在 AWGN/MPP、10%/30% WER 四个点为 8.0–13.6 dB。例如 MPP、30% WER 下 V2 为 \( -2.3 \) dB，SSB 为 7.3 dB，增益 9.6 dB。</li><li>PAPR 与带宽：峰值 PAPR 3.48 dB（V1 4.20 dB），0.1% CCDF 的 PAPR 3.06 dB（V1 3.28 dB）；99% 功率 OBW 822 Hz（V1 2110 Hz）。真实发射机测得 OBW 806/857 Hz（10/100 Hz RBW），IC-7300 上 V2 平均功率 54 W，高于 SSB 的 12.5 W。</li><li>涌现结构：每帧第二个符号的载波 3、6、9、12 未调制功率占比 0.57–0.81，其余不超过 0.41；未调制分量占总功率 27%，类导频位置的功率开销与 V1 的 1 dB 导频开销相当。辅助数据在第一个符号的 14 个载波上形成固定模式，\( D=0.96 \)，仅占 2.7% 发射功率。</li><li>消融：对类导频位置去除、反相、旋转 \( 90^{\circ} \) 使损失从 0.099 升到 3.18、11.3、3.38，而对照位置仅升到 0.22、1.37、1.02；置零载波 0、1 使峰值 PAPR 从 3.3 升到 5.2 dB 而损失几乎不变；相位或幅度单独替换也抬高 PAPR，说明低 PAPR 来自联合整形。</li><li>主观测试：58 次测试、英/日/西三语、最远 14,000 km。V1 与 V2 相对 SSB 的偏好均 \( p&lt;0.001 \)，但 V2 对 V1 为 28 胜、19 负、11 平（\( p=0.12 \)），不显著。作者承认空中测试未盲、WER 仅测可懂度、正式听音测试未做，且部分 ASR 与损失评测使用 genie 理想同步。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>RADE V2</td><td>Radio Autoencoder version 2</td><td>本文的 HF 语音无线电自编码器：编码器把 21 维声码器特征变换为 QAM 符号，解码器把接收 QAM 还原为特征，再由 FARGAN 声码器合成语音；相对 V1，它还把均衡、帧同步与精细同步等吸收进网络。</td></tr><tr><td>OFDM</td><td>Orthogonal Frequency Division Multiplexing</td><td>正交频分复用；RADE V2 用 14 个间隔 62.5 Hz 的载波、20 ms 符号（含 4 ms CP）承载 QAM 符号，两个符号组成一帧共 40 ms。</td></tr><tr><td>QAM</td><td>Quadrature Amplitude Modulation</td><td>正交幅度调制；RADE 编码器输出连续取值的 QAM 符号，把它们放在每帧的时频画布上；训练决定每个位置承载相位参考、信息数据还是 PAPR 整形。</td></tr><tr><td>PAPR</td><td>Peak-to-Average Power Ratio</td><td>峰均功率比；本文以峰值 \( \mathrm{PAPR}(0) \) 为主指标，V2 约 3.48 dB，低于压缩 SSB 的 6–8 dB，让同一峰值功率的发射机给出更高的平均功率。</td></tr><tr><td>OBW</td><td>Occupied Bandwidth</td><td>占用带宽；按 ITU 定义取包含 99% 功率、两端各排除 0.5% 的频带，RADE V2 为 822 Hz（正文常写约 820 Hz），不到 RADE V1 的 2110 Hz 的一半。</td></tr><tr><td>循环前缀</td><td>Cyclic Prefix (CP)</td><td>把 OFDM 符号末尾的 \( N_{cp}=32 \) 个采样复制到开头作保护间隔；RADE V2 还用它相隔 \( M=128 \) 个采样的自相关来估计定时、频偏与 SNR，并进行信号检测。</td></tr><tr><td>涌现导频</td><td>Emergent pilot-like components</td><td>设计时未插入、训练后出现的结构：每帧第二个 OFDM 符号的载波 3、6、9、12 有 0.57–0.81 的未调制功率占比，同时保留调制；消融提示它们被解码器用作相位参考。</td></tr><tr><td>Watterson 信道</td><td>Watterson HF channel model</td><td>用带随机复增益 \( G_{1} \)、\( G_{2} \) 的两条时延路径模拟 HF 多径衰落的模型；本文区分多径良好（MPG）与多径较差（MPP）等条件，用于训练与评测。</td></tr><tr><td>辅助数据扩频码</td><td>Learned frequency-domain spreading code</td><td>每帧在第一个 OFDM 符号的全部 14 个载波上，按固定模式 \( d_{c,p} \) 双极性编码辅助 BPSK 数据 \( b \)；该模式由训练涌现，\( D=0.96 \)，使用 2.7% 发射功率，与第二个符号的相位参考在时间上分开。</td></tr><tr><td>预留单音</td><td>Tone reservation</td><td>经典 OFDM 降低 PAPR 的办法：保留一些不传数据的载波来调整时域波形；RADE V2 中弱边缘载波被发现像预留单音一样参与 PAPR 整形。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>“无导频设计”与“涌现导频”是否矛盾？请结合 RADE V2 的损失函数、信道训练条件与消融结果，讨论应如何区分“设计目标”与“训练后测量到的结构”。</li><li>如果实际 HF 信道中的频偏或采样时钟漂移在 4 秒序列内持续变化，而不是像训练时那样恒定，RADE V2 的 CP 自相关估计器与神经网络职责应如何调整？你认为最可能先失效的是哪一环？</li><li>RADE V2 以 WER 和未盲主观排序评估，并承认尚未做正式听音测试。若让你设计一个更有说服力的评测，你会怎样控制 SSB 与 RADE 的峰值功率、平均功率、信道条件、说话人与听音环境，并区分可懂度与语音质量？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>RADE V2 is a narrowband, low-delay neural radio autoencoder for speech over HF channels. Its encoder maps 21-dimensional vocoder features to QAM symbols, which OFDM sends over the air; the decoder reconstructs features for synthesis. Unlike RADE V1, the network absorbs fine timing and frequency compensation, channel equalisation and frame synchronisation, while no pilot or unique-word symbols are inserted at design time. Analysis of the trained waveform reveals emergent pilot-like components on four carriers of each frame, a learned frequency-domain spreading code for the auxiliary channel, and weak edge carriers that act like reserved tones for PAPR reduction. With 14 carriers and 40 ms frames, the system reports about 820 Hz occupied bandwidth and 3.5 dB peak PAPR. Simulations and amateur-radio over-the-air tests indicate better intelligibility than SSB and RADE V1, though the preprint is not peer reviewed and subjective tests remain limited.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p31.json" data-img="../assets/papers/issue11/p31/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p31-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p31-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 15 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p31-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p30.html">← 上一篇：缺失的第一级台阶：AI暴露与年轻劳动者</a><a class="btn ghost" href="../issues/issue-11.html">回到第 11 期导读 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

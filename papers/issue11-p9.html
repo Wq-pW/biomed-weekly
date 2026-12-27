@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 9 · 一个111顶点反例推翻Tuza饱和猜想 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 9</div>
+<section class="paper-hero">
+  <div class="kicker">论文 9 · 数学 · 图论/饱和问题</div>
+  <h1>一个111顶点反例推翻Tuza饱和猜想</h1>
+  <p class="en">A counterexample to Tuza&#x27;s saturation conjecture</p>
+  <div class="badges"><span class="badge area">数学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">数学 · 图论/饱和问题</span> <span class="badge arxiv">arXiv 分区：math.CO</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Mei Lu, Yilin Pan, Haixiang Zhang<br>arXiv preprint arXiv:2612.41430 (2026)<br>arXiv:2612.41430 ｜ 主分区 math.CO ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.41430" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.41430" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本正面处理 Tuza 的饱和猜想：对每个至少含一条边的禁图 \(H\)，极大 \(H\)-自由图的最少边数 \(\operatorname{sat}(n,H)\) 除以顶点数是否总有极限。此前已知反例需要禁图族，本文则构造单个 \(111\) 个顶点、3-连通的图 \(H\)，使下极限为 \(47/2\)、上极限至少再多出 \(1/58\)。</p>
+<p><strong>值得读的是构造与取等条件的配合。</strong> 一边用十个全邻点连接 \(m\) 个 \(K_{28}\)，在 \(n=10+28m\) 上逼近下界；另一边用删去十个顶点的三种嵌入排除相交或有边相连的 \(28\)-团，再对局部权重不等式取等分类，在其余同余类上得到线性改进。全文仅 7 页，且是 arXiv 预印本、未经同行评审；若结论成立，它将把“单禁图饱和数必收敛”这一猜想彻底否定。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>对每个至少含一条边的禁图 \(H\)，饱和数 \(\operatorname{sat}(n,H)\) 是 \(n\) 顶点极大 \(H\)-自由图的最少边数。本文构造一个 \(111\) 顶点的 3-连通禁图 \(H\)，证明 \(\liminf_{n\to\infty}\operatorname{sat}(n,H)/n=47/2\)，而 \(\limsup_{n\to\infty}\operatorname{sat}(n,H)/n\ge47/2+1/58\)，从而否定 Tuza 猜想。</p>
+<p><strong>【English】</strong>The saturation number \(\operatorname{sat}(n,H)\) is the minimum number of edges in a maximal \(H\)-free graph on \(n\) vertices. The authors construct a 3-connected forbidden graph \(H\) on 111 vertices and prove \(\liminf_{n\to\infty}\operatorname{sat}(n,H)/n=47/2\), while \(\limsup_{n\to\infty}\operatorname{sat}(n,H)/n\ge47/2+1/58\). This disproves Tuza&#x27;s conjecture that the normalized saturation number must converge for every graph \(H\) with at least one edge.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>对固定的、至少含一条边的图 \(H\)，Turán 数 \(\operatorname{ex}(n,H)\) 是 \(H\)-自由图的最大边数，且 \(\operatorname{ex}(n,H)/\binom{n}{2}\) 当 \(n\to\infty\) 时总有极限。饱和数 \(\operatorname{sat}(n,H)\) 则是在极大 \(H\)-自由图（等价于 \(H\)-饱和图）中取最少边数；两者一个是极值问题的最大侧，一个是最小侧。Tuza 猜想断言后者除以 \(n\) 也总收敛。</li><li>早期进展给出许多肯定证据：Erdős、Hajnal 与 Moon 证明 \(\operatorname{sat}(n,K_{r})=(r-2)n-\binom{r-1}{2}\)；Kászonyi 与 Tuza 证明每个固定禁图都有 \(\operatorname{sat}(n,H)=O_{H}(n)\)；Calbet 与 Freschi 以及 Truszczyński 与 Tuza 的结果说明只要下极限小于 \(1\) 就收敛，圈 \(C_{5}\)、\(C_{6}\) 等也有精确或渐近结果。</li><li>但禁图族已有反例：四个图、三个图乃至无穷多个由参数 \(r\ge4\) 给出的三图族都可能使比值不收敛；当 \(r\mid n\) 与 \(r\nmid n\) 时，\(K_{r}\) 的不交副本所成饱和图的边数相差 \(n/r-O(1)\) 量级。问题在于，此前没有已知的单个禁图反例。</li><li>技术起点来自两条线：Cameron 与 Puleo 用端点最大度与余度定义边权，从最小度顶点的闭邻域推出局部下界；Chakraborti 与 Loh 的三图族构造及删点思想则启发了本文用三种方式从 \(H\) 删去十个顶点。本文把二者与十个全邻点的联图构造结合，并在下界几乎取等处做稳定性分析。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li><strong>构造 111 顶点禁图 \(H\)。</strong> 取五个两两不交的团 \(A,B,C,D,S\)，阶为 \(28,28,23,22,10\)。取 \(X\subset A\)、\(Y\subset B\)，各含三个顶点，并取 \(a\in X\)、\(b\in Y\)。把 \(S\) 分成 \(U\sqcup V\sqcup\{z\}\)，其中 \(|U|=5,|V|=4\)。加入边 \(ab\)，把 \(S\) 与 \(X\cup Y\) 完全连接，把 \(U\) 与 \(C\)、\(V\) 与 \(D\) 完全连接；\(H\) 是 3-连通的。另记 \(J_m=K_{10}\vee mK_{28}\)。</li><li><strong>嵌入转化与结构引理。</strong> 若 \(P\) 是 \(G\) 中十个全邻点，则 \(H\subseteq G\) 当且仅当存在十元集 \(T\subseteq V(H)\) 使 \(H-T\subseteq G-P\)（式 (2.1)）。引理 2.1 证明任意删去十个顶点后 \(H-T\) 仍有大于 \(28\) 阶的连通分量，因此 \(J_m\) 是 \(H\)-自由的。引理 2.2 则对 \(G-P\) 中两个相交或有边相连的 \(28\)-团 \(M,N\)，按 \(j=|M\cap N|=0\)、\(1\le j\le4\)、\(5\le j\le27\) 三档，借助三个未动的 \(K_{28}\) 分量构造 \(H-T\) 的嵌入，推出矛盾；于是满足假设的图若被 \(28\)-团覆盖并含三个 \(K_{28}\) 分量，就必定同构于某个 \(J_m\)。</li><li><strong>边权门槛与局部计数。</strong> 对边 \(ij\in E(H)\) 定义 \(\operatorname{wt}(ij)=\max\{d_H(i),d_H(j)\}+|N_H(i)\cap N_H(j)|\)。引理 3.1 证明每条边余度至少 \(10\)、权重至少 \(48\)；唯一余度 \(10\) 的边是 \(ab\)，恰有 \(21\) 条权 \(48\) 边（\(ab\) 加 \(20\) 条 \(st\)）。在 \(H\)-饱和图 \(G\) 中取最小度点 \(u\)，令 \(W=N_G[u]\)、\(R=V(G)\setminus W\)，对 \(v\in R\) 记 \(b_v=|N_G(v)\cap W|\)、\(c_v=d_G(v)+b_v\)。在每个 \(G+uv\) 的 \(H\)-副本中考察映到 \(uv\) 的边，得 \(b_v\ge10\)、\(48\le\operatorname{wt}(ij)\le c_v+1\)，从而 \(c_v\ge47\)，并有恒等式 \(2e(G)=2e(G[W])+\sum_{v\in R}c_v\)。</li><li><strong>紧点、良好点与两型结构。</strong> 称 \(c_v=47\) 的 \(v\) 为紧点，称自身及 \(R\) 中所有邻点都紧的 \(v\) 为良好点。引理 3.2 证明所有紧点分为两型：类型（I）把 \(ab\) 映到 \(uv\)，有 \(d_G(v)=37,b_v=10,d=37\)，且 \(W\)-邻域与 \(R\)-邻域分别诱导 \(K_{10},K_{27}\)；类型（II）把权 \(48\) 的边 \(st\) 映到 \(uv\)，有 \(d_G(v)=36,b_v=11\)。类型（II）下，每个良好点产生 \(G[R]\) 中一个孤立 \(K_{26}\) 分量，且至多有一个这种分量，故良好点至多 \(26\) 个；类型（I）下，良好点形成孤立的 \(K_{28}\) 分量，若多于 \(56\) 个则推出 \(G\cong J_m\)。</li><li><strong>上下极限的收尾。</strong> 任意 \(n\) 阶 \(H\)-饱和图满足 \(2e(G)\ge47(n-48)\)，给出 \(\liminf\operatorname{sat}(n,H)/n\ge47/2\)；\(J_m\) 在 \(n=10+28m\) 时给出 \(2\operatorname{sat}(n,H)\le2e(J_m)=47n-380\)，故下极限等于 \(47/2\)。若 \(n\not\equiv10\pmod{28}\)，则 \(G\not\cong J_m\)，良好点至多 \(56\)。令 \(E=\sum_{v\in R}(c_v-47)\)，非紧点在 \(G[R]\) 中的闭邻域覆盖全部非良好点，且 \(1+d_{G[R]}(v)\le29(c_v-47)\)，故 \(|R|-56\le29E\)。代入 (3.3) 得 \(2e(G)\ge(47+1/29)n-O(1)\)，于是 \(\operatorname{sat}(n,H)/n\ge47/2+1/58-O(1/n)\)；具有该同余条件的阶无穷多，故 \(\limsup\ge47/2+1/58\)。对充分大的 \(m\)，不与 \(J_m\) 同构的同阶图严格更差，故 \(J_m\) 还是唯一极值图。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>存在一个 \(111\) 个顶点的 3-连通禁图 \(H\)，使 \(\liminf_{n\to\infty}\operatorname{sat}(n,H)/n=47/2\)，而 \(\limsup_{n\to\infty}\operatorname{sat}(n,H)/n\ge47/2+1/58\)。因此 \(\operatorname{sat}(n,H)/n\) 不收敛，Tuza 猜想被单个禁图否定。</li><li>对 \(n=10+28m\)（\(m\ge4\)），\(J_m=K_{10}\vee mK_{28}\) 是 \(H\)-饱和的，且 \(2e(J_m)=47n-380\)。对充分大的 \(m\)，\(\operatorname{sat}(n,H)=(47n-380)/2\)，并且 \(J_m\) 在同构意义下是唯一极值图。</li><li>对任意 \(n\) 阶 \(H\)-饱和图，\(2e(G)\ge47(n-48)\)，故下极限至少为 \(47/2\)；当 \(n\not\equiv10\pmod{28}\) 时更强地有 \(2e(G)\ge(47+1/29)n-O(1)\)，等价于 \(\operatorname{sat}(n,H)/n\ge47/2+1/58-O(1/n)\)。这给出无穷多个阶上的上极限下界。</li><li>结构结论：每条 \(H\)-边余度至少 \(10\)、权至少 \(48\)，取等的 \(21\) 条边驱动紧点分类。类型（II）时良好点至多 \(26\) 个；类型（I）时若良好点多于 \(56\) 个就迫使 \(G\cong J_m\)。这些有限性与同构二分是提高下界的关键。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>饱和数</td><td>Saturation number</td><td>\(\operatorname{sat}(n,H)\)：\(n\) 个顶点的极大 \(H\)-自由图（等价于 \(H\)-饱和图）中边数的最小值；对应地，Turán 数取 \(H\)-自由图边数的最大值。</td></tr><tr><td>极大 \(H\)-自由图／\(H\)-饱和图</td><td>Maximal H-free graph / H-saturated graph</td><td>\(H\)-自由指不含 \(H\) 的副本；极大指不能再添加任何一条非边。等价地，对每条非边 \(uv\)，\(G+uv\) 都出现 \(H\) 的副本，即 \(H\)-饱和。</td></tr><tr><td>Tuza 饱和猜想</td><td>Tuza&#x27;s saturation conjecture</td><td>猜想断言：对每个至少含一条边的图 \(H\)，极限 \(\lim_{n\to\infty}\operatorname{sat}(n,H)/n\) 存在。本文构造单个 \(H\) 使该极限不存在，从而给出反例。</td></tr><tr><td>完全连接（联图）</td><td>Complete join</td><td>把两个图的所有跨图顶点对都连边，记作 \(\vee\)。\(J_m=K_{10}\vee mK_{28}\) 就是把十个全邻点组成的团与 \(m\) 个不交的 \(K_{28}\) 完全连接。</td></tr><tr><td>全邻点</td><td>Universal vertex</td><td>与图中其余每个顶点都相邻的顶点。\(J_m=K_{10}\vee mK_{28}\) 恰有十个全邻点，它们组成 \(K_{10}\)；式 (2.1) 正是利用这些顶点删去后嵌入 \(H-T\)。</td></tr><tr><td>3-连通图</td><td>3-connected graph</td><td>删去任意至多两个顶点后仍连通的图。反例 \(H\) 有 \(111\) 个顶点，五个团的总阶为 \(28+28+23+22+10=111\)，并具有此连通性。</td></tr><tr><td>余度</td><td>Codegree</td><td>两个顶点共同邻点的个数，即 \(|N_{H}(i)\cap N_{H}(j)|\)。它是边权 \(\operatorname{wt}(ij)\) 的第二项；引理 3.1 证明 \(H\) 的每条边余度至少为 \(10\)，且只有 \(ab\) 的余度等于 \(10\)。</td></tr><tr><td>边权</td><td>Edge weight</td><td>对 \(ij\in E(H)\) 定义 \(\operatorname{wt}(ij)=\max\{d_H(i),d_H(j)\}+|N_H(i)\cap N_H(j)|\)。它把最大端点度与余度相加；所有边权至少 \(48\)，权 \(48\) 的边是后续取等分类的入口。</td></tr><tr><td>紧顶点</td><td>Tight vertex</td><td>沿用最小度顶点 \(u\)、\(W=N_G[u]\) 与 \(R=V(G)\setminus W\) 的记号，对 \(v\in R\) 令 \(c_v=d_G(v)+|N_G(v)\cap W|\)。若 \(c_v=47\)，称 \(v\) 为紧顶点；此时局部权重链 \(48\le\operatorname{wt}(ij)\le c_v+1=48\) 处处取等。</td></tr><tr><td>良好顶点</td><td>Good vertex</td><td>若 \(v\in R\) 自身紧，并且它在 \(R\) 中的所有邻点也都紧，则称 \(v\) 良好。良好性把局部取等沿 \(R\)-邻边传播，从而产生孤立的 \(K_{26}\) 或 \(K_{28}\) 分量；这是上界 \(26\) 与 \(56\) 的来源。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>论文的关键一步是引理 2.2：若 \(G-P\) 中两个 \(28\)-团相交或有边相连，就按 \(j=|M\cap N|\) 分三档构造嵌入。请选择其中一档，说明如何选取十元集 \(T\)、把哪些结构映到哪，以及为什么三个备用 \(K_{28}\) 分量足够容纳其余团。</li><li>为什么下极限 \(47/2\) 可由 \(J_m\) 在 \(n=10+28m\) 上达到，而上极限的 \(1/58\) 改进却要求 \(n\not\equiv10\pmod{28}\)？同余条件在证明中究竟排除了什么？如果去掉它，哪一步会失效？</li><li>论文的结论尚未经过同行评审。若你要复核这个反例，除逐行检查引理 2.2 的嵌入与式 (3.3) 的求和恒等式外，还应重点核验哪些取等条件、余项或边界情形？请列出一个最小核查清单。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Tuza&#x27;s saturation conjecture asked whether \(\operatorname{sat}(n,H)/n\) must converge for every fixed graph \(H\) with at least one edge, where \(\operatorname{sat}(n,H)\) is the minimum number of edges in a maximal \(H\)-free graph on \(n\) vertices. This preprint claims a counterexample given by a single 3-connected graph \(H\) on 111 vertices. The authors prove \(\liminf_{n\to\infty}\operatorname{sat}(n,H)/n=47/2\), while \(\limsup_{n\to\infty}\operatorname{sat}(n,H)/n\ge47/2+1/58\). The lower-limit value comes from graphs \(J_m=K_{10}\vee mK_{28}\) at orders \(10+28m\). The gap for other congruence classes follows from a local weight inequality and a structural analysis of vertices where it is tight. The authors also prove that for sufficiently large \(m\), \(\operatorname{sat}(n,H)=(47n-380)/2\) at orders \(n=10+28m\), with \(J_m\) the unique extremal graph up to isomorphism. The paper is an arXiv preprint that has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p9.json" data-img="../assets/papers/issue11/p9/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p9-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p9-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 7 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p9-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p8.html">← 上一篇：生成对抗网络 GAN：用两人博弈估计生成模型</a><a class="btn ghost" href="issue11-p10.html">下一篇：打破子集和的高斯壁垒：从重叠到曲率 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

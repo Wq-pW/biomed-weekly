@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 22 · 一个置信区间需要多少观测？崩溃点给出精确门槛 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 22</div>
+<section class="paper-hero">
+  <div class="kicker">论文 22 · 统计学 · 置信区间与统计理论</div>
+  <h1>一个置信区间需要多少观测？崩溃点给出精确门槛</h1>
+  <p class="en">How many observations does a confidence interval need?</p>
+  <div class="badges"><span class="badge area">统计学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">统计学 · 置信区间与统计理论</span> <span class="badge arxiv">arXiv 分区：stat.ME · math.ST</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Even He<br>arXiv preprint arXiv:2612.40279 (2026)<br>arXiv:2612.40279 ｜ 主分区 stat.ME ｜ 交叉 math.ST</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.40279" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.40279" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>一篇把“需要多少观测”从经验法则变成精确门槛的统计理论预印本。作者证明，均值、中位数、截尾均值乃至更高阶矩约束下的参数，其有界置信区间能否存在、需要多少样本，都由同一个量——崩溃点——控制：它既是稳健统计中“多少污染会让参数失控”的度量，也是有限样本可能漏掉的总体比例。</p>
+<p><strong>最值得读的是结论的锋利。</strong>一次正态观测就够，峰度至多 9 时 95% 却至少要 32 个观测而非 30；“有限方差”“单峰性”对任意均值毫无帮助，对称性却把 95% 水平的所需样本量降到 5。作者用定理 1 证明并推广了中位数猜想，用定理 2 处理一般参数与受限制的分布族，用定理 3 和附录 A 给出峰度约束下的精确门槛与 \(t\) 区间所需的临界值。它也提醒读者：当样本量低于门槛，讨论“哪个区间更好”之前，先要问有效区间是否还存在。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>对崩溃点为 \(\varepsilon\) 的位置参数，样本极差区间的覆盖至少为 \(1-\alpha_{n}\)，其中 \(\alpha_{n}=(1-\varepsilon)^{n}+\varepsilon^{n}\)；当且仅当 \(\alpha_{n}\le\alpha\) 时存在有界且平移等变的 \(1-\alpha\) 置信区间，否则任何此类有效区间都以正概率无界。</p>
+<p><strong>【English】</strong>A parameter’s breakdown point \(\varepsilon\)—the fraction of the population that must be moved to send it to infinity—determines exactly how many observations a bounded confidence interval needs: for a location parameter the sample range achieves the sharp uniform coverage \(1-\alpha_{n}\) with \(\alpha_{n}=(1-\varepsilon)^{n}+\varepsilon^{n}\), and below the threshold every valid translation-equivariant interval is unbounded with positive probability.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>一次观测就足以给方差未知的正态均值构造置信区间，而任意总体的均值却不存在一致有效的有界置信区间（Bahadur–Savage, 1956）；这些看似零散的事实此前各有证明。</li><li>Hampel (1971) 的崩溃点度量总体污染对参数的影响；Hanley 与 Lippman-Hand (1983) 的“三倍法则”指出，\(n\) 次观测中未出现的事件在 95% 水平上概率仍可达约 \(3/n\)。</li><li>对中位数，Paul 与 Kuchibhotla (2026) 猜想：若样本量低于由式 (1) 确定的门槛，则不存在局部有界且随数据平移的有效中位数区间；同期 Zinovev (2026) 独立证明了非随机化情形。</li><li>常用经验法则认为 \(n\ge30\) 时 \(t\) 区间可靠，Hesterberg (2008) 等则指出重尾数据下收敛很慢；问题在于这是否只是 \(t\) 区间的缺陷，还是存在更根本的样本量门槛。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>位置参数与崩溃点：按 Bickel–Lehmann 的随机序、正仿射等变与对称性定义位置参数；用任意满足 \(P(|X|\le1)\ge1-\lambda\) 的总体上的有界性定义崩溃点 \(\varepsilon\)，并证明 \(\varepsilon=\inf_{F}P_{F}\{X\le T(F)\}=\inf_{F}P_{F}\{X\ge T(F)\}\le1/2\)（命题 1）。</li><li>定理 1：令 \(\alpha_{n}=(1-\varepsilon)^{n}+\varepsilon^{n}\)。极差区间 \([X_{(1)},X_{(n)}]\) 的覆盖至少为 \(1-\alpha_{n}\)，由在 \(T(F)\) 两侧尾部质量 \((p,q)\) 的可行域上最大化 \(p^{n}+q^{n}\) 得到。对任何平移等变的有效区域，用 \(X+KJ\) 与 \(X-KJ\) 的混合构造，把失效概率与 \(P(\sup C&lt;\infty)\)、\(P(\inf C&gt;-\infty)\) 联系起来，得到无界概率下界并证明其尖锐。</li><li>定理 2：对一般取值于 \(\mathbb{R}^{k}\) 的参数 \(T\) 与分布族 \(\mathcal{F}\)，定义局部有界区域，证明最优一致覆盖率正是 \(1-(1-\varepsilon)^{n}\)；当门槛满足时，构造由 \(h(M)=\sup\{|T(F)|:F\in\mathcal{F},\ F(B_{M})&gt;\alpha^{1/n}\}\) 给出的区域 \(C=\{t:|t|\le h(\max_{i\le n}|X_{i}|)\}\)，并说明它不可再缩小。</li><li>定理 3：对满足 \(E(|X-\mu|^{r})\le\kappa\sigma^{r}\)（\(r&gt;2\)）的总体族，均值的崩溃点是方程 \(\kappa_{r}(\varepsilon)=\kappa\) 在 \((0,1/2)\) 中的唯一解；用事件—矩不等式 \(g_{p}(w)\)（引理 A.1）证下界，用 \(X+KJ\) 证上界，并证明 \(t\) 区间在 \((1-\varepsilon)^{n}+\varepsilon^{n}&lt;\alpha\) 时对足够大的临界值有效。</li><li>假设的“价值”：分别计算有限方差、单峰、对称、非负且变异系数有界、峰度有界、正态、已知方差上界等分布族中的崩溃点，给出表 2 的精确样本量，以及单观测情形的尖锐常数（正态 9.68、对称单峰 19、指数约 10.6）。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>位置参数的精确门槛：表 1 给出满足 \(\alpha_{n}\le\alpha\) 的最小 \(n\)；95% 水平下均值需无穷多个观测，5%、10%、20% 截尾均值分别需 59、29、14 个，中位数需 6 个（不要求平移等变时为 5 个），\((X_{1}+X_{2})/2\) 的中位数需 9 个。</li><li>低于门槛时必有无界风险：若 \(\alpha_{n}&gt;\alpha\)，每个有效且平移等变的区域满足 \(P_{F}(C\text{ 无界})\ge1-\alpha/\alpha_{n}\) 与 \(P_{F}(C\text{ 双向无界})\ge1-2\alpha/\alpha_{n}\)，且这些界不可改进；例如 Tukey–McLaughlin 区间在 10 个观测、20% 截尾时统一覆盖不能保证超过约 0.893。</li><li>假设的价值按观测数计：对均值，有限方差与单峰性毫无帮助；对称性把 95% 水平所需样本量降至 5（平移等变时为 6）；峰度至多 \(\kappa\) 时约需 \(3(\kappa+3/2)\) 个，\(\kappa=9\) 为 32 个、\(\kappa=3\) 为 13 个；非负且变异系数至多 1 时（如指数分布）只需 5 个。</li><li>推翻“\(n\ge30\)”的经验法则：峰度至多 9 时，30 个观测下任何统一有效的区间都以至少 0.10 的概率无界；32 个观测时 \(|\mu|\le2.57\max_{i}|X_{i}|\) 有效，\(t\) 区间的临界值则必须大于 10（通常为 2.04）；附录 B 用反例说明 \(n=32\) 时 \(t=10\) 仍不够。</li><li>单观测区间：正态均值（方差未知）在 95% 水平可用 \(|\mu|\le9.68|X|\)，仅知对称且单峰时为 \(|\mu|\le19|X|\)，两个常数均不可减小。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>崩溃点</td><td>Breakdown point</td><td>为使参数趋于无穷所需移动的总体最小比例（Hampel, 1971），文中用 \(\varepsilon\) 表示。无额外假设时均值为 0、10% 截尾均值为 0.10、中位数为 \(1/2\)；正态均值为 1。</td></tr><tr><td>位置参数</td><td>Location parameter</td><td>满足随机序单调、正仿射等变与对称性的参数（Bickel–Lehmann, 1975）；均值、中位数、截尾均值及 \((X_{1}+X_{2})/2\) 的中位数都是例子。</td></tr><tr><td>三倍法则</td><td>Rule of three</td><td>若某事件在 \(n\) 次观测中未发生，它在 95% 水平上的概率仍可高达约 \(3/n\)（Hanley–Lippman-Hand, 1983）。本文说明它对应 95% 置信区间约需 \(3/\varepsilon\) 个观测，并在低于门槛时给出无界风险。</td></tr><tr><td>样本极差区间</td><td>Sample range interval</td><td>以最小观测 \(X_{(1)}\) 与最大观测 \(X_{(n)}\) 为端点的区间。对崩溃点为 \(\varepsilon\) 的位置参数，其覆盖至少为 \(1-\alpha_{n}\)，其中 \(\alpha_{n}=(1-\varepsilon)^{n}+\varepsilon^{n}\)，且在平移等变的有界区域中保证最好。</td></tr><tr><td>平移等变</td><td>Translation equivariant</td><td>若给所有观测加上常数 \(b\)，区域中的每个点也加上 \(b\)，则称置信区域随数据平移或平移等变。定理 1(ii) 的无界概率下界正适用于这类区域；去掉该要求可在中位数情形最多省一个观测。</td></tr><tr><td>局部有界</td><td>Locally bounded</td><td>对每个 \(M\)，当所有样本都落在以原点为中心、半径 \(M\) 的闭球内时，相应置信区域都包含于同一个有界集合。端点关于数据连续的区间具有这一性质；定理 2 比较的正是局部有界区域。</td></tr><tr><td>峰度</td><td>Kurtosis</td><td>四阶中心矩除以方差的平方，即 \(E[(X-\mu)^{4}]/\sigma^{4}\)。它是 \(r=4\) 的高阶矩约束；正态总体峰度为 3，指数分布峰度为 9。峰度至多 \(\kappa\) 时 \(\varepsilon(1-\varepsilon)=1/(\kappa+3)\)。</td></tr><tr><td>截尾均值</td><td>Trimmed mean</td><td>在总体或样本两端各去掉一定比例后计算的均值。5%、10%、20% 截尾均值的崩溃点分别为 0.05、0.10、0.20；95% 水平所需观测数分别为 59、29、14（表 1）。</td></tr><tr><td>变异系数</td><td>Coefficient of variation</td><td>标准差与均值之比 \(\sigma/\mu\)。对非负总体，若 \(\sigma/\mu\le c\)，单侧切比雪夫不等式把崩溃点提高到 \(1/(1+c^{2})\)；指数分布 \(c=1\)，95% 水平只需 5 个观测。</td></tr><tr><td>事件—矩不等式</td><td>Event–moment inequality</td><td>引理 A.1：对 \(E(Z)=0\)、\(E(Z^{2})=1\) 的 \(Z\) 与概率 \(p\ge1/2\) 的事件 \(A\)，令 \(w=E(Z^{2}\mid A)\)，则 \(E(|Z|^{r})\ge g_{p}(w)\)。它是证明定理 3 的原子质量界与 \(t\) 区间有效性的核心工具。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>定理 1 说极差区间在平移等变的有界区间中保证最好，但把区间改为 \([\min(0,X_{(1)}),\max(0,X_{(n)})]\) 可多得 \(\varepsilon^{n}\) 的覆盖，且最多只省一个观测。请解释这两个结论为何不矛盾，并说明“必须随数据平移”的要求在哪个环节排除了后一个区间。</li><li>文中把有限方差、单峰性判为对均值“毫无价值”，却把对称性视为与中位数同等有用。请从总体尾部质量的构造出发解释这一区别，并说明峰度上界怎样在两者之间连续插值；如果只知道三阶矩有界，你预计会出现什么新现象？</li><li>若把置信区域从区间放宽为任意（可随机化的）局部有界区域，定理 1 的 \(\alpha_{n}\) 与定理 2 的 \(1-(1-\varepsilon)^{n}\) 有何异同？请用“样本漏掉总体比例 \(\varepsilon\) 的部分”这一直觉，比较位置参数与一般参数在门槛和最优常数上的差别，并讨论 \(n\ge30\) 与 \(n=32\) 两个数字给统计实践和审稿人的启示。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This preprint by Even He, arXiv:2612.40279 (stat.ME; cross-listed math.ST), asks how many observations a confidence interval needs. Its unifying answer is the breakdown point: the fraction of the population that must be moved to send a parameter to infinity. For a location parameter, the sample range covers the parameter with probability at least \(1-(1-\varepsilon)^{n}-\varepsilon^{n}\), and this bound is sharp among bounded translation-equivariant intervals; below the threshold every valid interval is unbounded with positive probability. A general theorem extends the principle to locally bounded regions for arbitrary parameters and restricted families. For the mean, the authors show that finite variance and unimodality are worthless, symmetry matches the median, and a kurtosis bound of nine requires 32 observations at 95% confidence, challenging the folklore rule of 30. Single-observation intervals for normal and symmetric unimodal populations are also derived. The paper is an arXiv preprint and has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p22.json" data-img="../assets/papers/issue11/p22/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p22-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p22-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 17 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p22-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p21.html">← 上一篇：文本辅助的保形因果推断：缺失结局下的个体疗效</a><a class="btn ghost" href="issue11-p23.html">下一篇：共形预测入门：无分布不确定性量化 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 28 · TESS 任务更新 I：全天巡天八年科学版图 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 28</div>
+<section class="paper-hero">
+  <div class="kicker">论文 28 · 天文学 · 系外行星巡天</div>
+  <h1>TESS 任务更新 I：全天巡天八年科学版图</h1>
+  <p class="en">TESS Mission Update. I. Science Overview</p>
+  <div class="badges"><span class="badge area">天文学</span> <span class="badge gold">适合新手 · 2026</span> <span class="badge">天文学 · 系外行星巡天</span> <span class="badge arxiv">arXiv 分区：astro-ph.EP · astro-ph.IM · astro-ph.SR</span></div>
+  <p class="meta-line" style="margin:10px 0 0">George R. Ricker, Joshua N. Winn, Roland Vanderspek, Allison Youngblood, Jon M. Jenkins, David W. Latham et al.<br>arXiv preprint arXiv:2612.19254 (2026)<br>arXiv:2612.19254 ｜ 主分区 astro-ph.EP ｜ 交叉 astro-ph.IM、astro-ph.SR</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.19254" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.19254" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本不是某颗行星的发现报告，而是 TESS 发射八年后对整项任务科学产出的系统盘点：8175 条 TOI、1028 颗已确认行星，以及从星震学、光学暂现源到太阳系小天体的全天数据版图。它适合作为理解“全天巡天如何把近邻亮星变成后续表征目标”的入口，也便于分清任务设计、数据管线与单个科学发现之间的关系。</p>
+<p><strong>值得读的是范围与边界。</strong> 大量结果以引用文献的方式综述，数字带有明确查询日期；作者也谈到 27 天分区的短基线、亮星样本的选择效应、亚海王星大气的简并，以及一些仍有争议的结论。阅读时不妨把“TESS 的贡献”与“社区利用 TESS 数据完成的科学”分开看。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>TESS 以四台宽视场相机开展近全天亮星巡天，至 2026 年 12 月产出 8175 条 TOI 与 1028 颗确认行星；综述还覆盖星震学、恒星活动、双星、光学暂现源与太阳系天体，并展望更长基线的巡天。</p>
+<p><strong>【English】</strong>This review summarizes TESS&#x27;s first eight years of all-sky transit surveying, which produced 8,175 TOIs and 1,028 confirmed planets, and surveys its contributions to exoplanet atmospheres, asteroseismology, stellar variability, optical transients, and Solar System science.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>凌星巡天有两个互补角色：测量行星系统的族群统计（Kepler 的强项），以及识别近邻亮星周围的单个行星以供后续研究；TESS 于 2018 年 4 月 18 日发射、7 月 25 日开始科学运行，设计上更强调后者，代价是每个分区通常只观测约 27 天，而 Kepler 对原天区近乎连续观测约四年。</li><li>TESS 于 2006 年由 MIT 与哈佛—史密森天体物理中心提出，2008 年以六台相机、近地赤道轨道的方案竞逐 NASA SMEX 未入选；2011 年改为高地球椭圆轨道和四台相机，2013 年 4 月入选研制。</li><li>每台相机入射光瞳 10.5 厘米、焦比 \(f/1.4\)，四块 \(2048\times 2048\) 像素 CCD 拼成单相机 \(24^{\circ}\times 24^{\circ}\) 视场，四台相机合成 \(24^{\circ}\times 96^{\circ}\)、任意时刻覆盖约 5.5% 天空；大像素（约 21 角秒）造成源混叠。</li><li>轨道平均周期约 13.7 天，与月球成 \(2:1\) 共振，相对黄道倾约 \(40^{\circ}\)；分区巡天从每个黄道半球 13 个区域开始，一直演化到 2026 年覆盖约 98% 的天空。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>分区巡天与轨道：航天器以重叠矩形分区扫描天空，初始每黄道半球 13 个分区、每区观测两圈轨道约 27 天，并把视场保持在反日方向附近；黄道极附近因重叠可获长达近一年的近乎连续覆盖，扩展任务再调整分区位置、增加低黄道纬度和重叠，并试验 54 天分区。</li><li>仪器与数据产品：相机连续做 2 秒曝光，在星上合并为 FFI（主要任务 \(1800\ \text{s}\)，第一次扩展 \(600\ \text{s}\)，第二次扩展起 \(200\ \text{s}\)）与 TPF（\(120\ \text{s}\) 或 \(20\ \text{s}\)）；2022 年 9 月起除近地点外也在远地点下传数据。</li><li>数据处理与候选体：NASA 埃姆斯源自 Kepler 的 SPOC 管线负责定标、光变曲线与自动凌星搜索，MIT 的 QLP 批量处理 FFI 并为数百万颗恒星产生光变曲线；候选体经自动诊断与人工审查成为 TOI，定标图像和光变曲线经 MAST 公开且无专有期，社区还有 Lightkurve、TESScut、TIKE、eleanor、CDIPS、TGLC 等工具。</li><li>后续表征与其他分析：TFOP 按高分辨率成像、高角分辨率测光、侦察光谱和精确多普勒监测分组协调全球后续观测，ExoFOP 共享数据，通用研究员计划提供资助；科学分析还使用星震学、相位曲线、凌星计时变化和位移叠加等技术。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>截至 2026 年 12 月 6 日，TOI 目录含 8175 条、其中 1028 颗经后续确认；100 秒差距内 532 颗已知小于海王星的凌星行星中，TESS 发现 405 颗（76%）。图 5 显示，满足 \(R_{p}&lt;4\,R_{\oplus}\) 且质量精度优于 20% 的 TESS 行星有 164 颗，已超过“测得 50 颗质量”的一级目标。</li><li>系外行星样本覆盖超短周期行星、热海王星荒漠、温带世界、年轻系统与特殊构型：LTT 9779 b 是保有大气、受强辐照的热海王星，TOI-849 b 与 TOI-1853 b 密度很高；TOI-700 d/e 位于宜居带，TOI-1452 b、TOI-1266 c 是水世界候选，TOI-270 d 的 JWST 光谱显示 \(\text{CH}_{4}\) 与 \(\text{CO}_{2}\) 吸收。</li><li>恒星与瞬变：早期 TESS 研究识别出超过 15 万颗振荡红巨星（图 8 的全天质量图基于超过 15.8 万颗）；记录了数十万次耀斑，扩充心跳双星、单侧脉动星和凌星褐矮星样本（后者的实测半径平均比模型预测大 5–15%）。此外还捕捉到 ASASSN-19bt 的早期上升、GRB 230307A 的单帧瞬时闪光与约 12 小时余辉。</li><li>数据与服务：FFI 节奏从 1800 秒缩到 600 秒使行星—恒星半径比不确定度中位降低 37%；54 天分区试验和更大重叠改善长周期行星与星震频率分辨率；档案还被用于小行星、46P/Wirtanen、C/2014 UN271 及星际彗星 3I/ATLAS 的研究，并与 JWST、Ariel、PLATO（2027）、Earth 2.0、罗曼和 LSST 互补。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>TESS</td><td>Transiting Exoplanet Survey Satellite</td><td>NASA 的凌星系外行星巡天卫星，2018 年发射，以四台宽视场相机对近邻亮星开展近全天巡天，寻找凌星行星并产出公开全帧图像。</td></tr><tr><td>凌星</td><td>Transit</td><td>行星从宿主恒星前方经过、遮挡部分星光造成的周期性变暗；光变曲线的深度、周期与形状可给出半径比、轨道周期和几何信息。</td></tr><tr><td>全帧图像</td><td>Full-Frame Image (FFI)</td><td>每台相机全部 CCD 的完整读数图像，经星上曝光合并后按固定节奏记录；TESS 的 FFI 节奏从 1800 秒演化到 600 秒再到 200 秒，供社区分析行星、恒星与暂现源。</td></tr><tr><td>TESS 关注天体</td><td>TESS Object of Interest (TOI)</td><td>经管线搜索、自动诊断和 TESS 科学办公室人工审查后，被指定为值得后续验证与表征的凌星候选体；官方 TOI 目录有独立编号与状态。</td></tr><tr><td>热海王星荒漠</td><td>Hot Neptune Desert</td><td>尺寸、质量与海王星相当的行星在周期短于数天的区域内明显稀少的现象；TESS 在其中发现了保有大气但受强辐照的 LTT 9779 b 以及异常致密的 TOI-849 b、TOI-1853 b。</td></tr><tr><td>星震学</td><td>Asteroseismology</td><td>通过恒星振荡频率推断恒星内部结构与性质的学科；TESS 用红巨星、类太阳恒星及更高质量脉动星的振荡测量质量、半径与演化状态。</td></tr><tr><td>凌星计时变化</td><td>Transit Timing Variations (TTV)</td><td>行星相互引力或外围伴星导致凌星时刻偏离严格周期的现象；可用来限制行星质量、偏心率或探测伴星，文中 WASP-12 b 的长期计时还示踪了轨道衰减。</td></tr><tr><td>潮汐瓦解事件</td><td>Tidal Disruption Event (TDE)</td><td>恒星被大质量黑洞潮汐力撕碎时产生的暂现增亮；TESS 曾在地面发现前 8 天多捕捉到 ASASSN-19bt 的早期上升。</td></tr><tr><td>冲日增亮</td><td>Opposition Surge</td><td>小行星在很小相位角附近出现的额外增亮，由相干后向散射与阴影隐藏造成；TESS 的相位角覆盖较窄，需结合 Gaia 与地面观测来研究。</td></tr><tr><td>位移叠加</td><td>Shift-and-stack</td><td>按假定的天空运动轨迹平移并叠加多帧 TESS 图像，使移动天体信号累积、静止背景被压低；文中用于回收 Sedna、2026 ED138 和星际彗星 3I/ATLAS 等。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>TESS 用约 27 天的短分区块换取近全天覆盖和明亮宿主星。若目标改为寻找长周期、低辐照的类地行星，你会如何在分区驻留时长、年度天空覆盖与后续资源之间权衡？可结合 54 天分区试验以及 PLATO、Earth 2.0 的定位作答。</li><li>文中多处数字依赖“截至 2026 年 12 月”的目录或数据库（TOI 8175 条、1028 颗确认；JWST 亚海王星 76% 来自 TESS）。这些比例可能受哪些选择效应或时间滞后影响？请区分“发现”“确认”和“被选为 JWST 观测目标”三种样本。</li><li>TESS 的恒星自转周期、星震学质量与凌星计时既服务系外行星研究，也反过来修正宿主星性质。请以“退休 A 星”质量争议或 LTT 1445 A、V1298 Tau 等系统为例，讨论宿主星参数的不确定性如何传播到行星质量和大气推断。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>TESS Mission Update. I. Science Overview reviews the first eight years of NASA&#x27;s all-sky transit survey, which launched in 2018 and uses four wide-field cameras in a highly elliptical orbit to monitor bright, nearby stars in overlapping sectors. As of December 2026, the TESS Objects of Interest catalog contains 8,175 entries, including 1,028 confirmed planets. The review covers small planets and their atmospheres, hot Neptunes, temperate and young systems, unusual orbital architectures, and population trends. It also discusses stellar astrophysics, including asteroseismology of more than 150,000 red giants, rotation and magnetic activity, eclipsing binaries, and brown dwarfs, as well as optical transients, active galactic nuclei, and Solar System objects found in full-frame images. TESS results underpin extensive follow-up observations and constitute a broad community resource. This is an arXiv preprint (arXiv:2612.19254v1, astro-ph.EP) that has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p28.json" data-img="../assets/papers/issue11/p28/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p28-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p28-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 27 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p28-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p27.html">← 上一篇：从裸岩到大气：读懂热岩质系外行星</a><a class="btn ghost" href="issue11-p29.html">下一篇：Nilas：用 AI 天气集合生成海冰预报 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

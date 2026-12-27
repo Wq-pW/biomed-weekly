@@ -1,0 +1,111 @@
+{
+ "paper_id": "issue11-p16",
+ "intro": "本练习依据 arXiv:2612.31319v1《Fisher Information, the Quantum Geometric Tensor, and the Geometry of Pure States》（2026-12，主分区 quant-ph，交叉 math-ph）命制。该文为 arXiv 预印本，未经同行评审，内容覆盖经典与量子 Fisher 信息、量子几何张量、Berry 曲率与纯态几何。",
+ "mcq": [
+  {
+   "q": "按本文的经典信息几何表述，Fisher 信息矩阵 \\(F_{ij}\\) 的角色是什么？",
+   "options": [
+    "它是概率分布之间的 KL 散度，因对称而给出距离",
+    "它只在连续分布上有定义，离散分布需改用方差",
+    "非奇异时它是 Fisher–Rao 度规的度量矩阵，并可由 KL 散度的局部二次展开读出",
+    "它是与参数化无关的常矩阵，不能作为度规"
+   ],
+   "answer": 2,
+   "explain": "文中把 \\(F_{ij}\\) 视为统计流形上的黎曼度量矩阵（即 Fisher–Rao 度规），前提是它非奇异；KL 散度只给出局部二次近似且本身不对称，并非距离。"
+  },
+  {
+   "q": "关于经典与量子 Cramér–Rao 界，下列哪项符合原文？",
+   "options": [
+    "式 (3) 与 (15) 分别是经典、量子 Cramér–Rao 界 \\((\\Delta\\hat{\\theta})^{2}\\ge1/(nF)\\) 与 \\((\\Delta\\hat{\\lambda})^{2}\\ge1/(nF_{Q})\\)；\\(F_{Q}\\) 是对所有 POVM 取的最大值",
+    "有偏估计量也满足同一形式的方差下界，且下界与测量次数无关",
+    "量子界中的 \\(F_{Q}\\) 是某个固定 POVM 的经典 Fisher 信息，与测量选择无关",
+    "只要 \\(F_{Q}\\) 有限，该下界总能取到等号"
+   ],
+   "answer": 0,
+   "explain": "式 (3) 与 (15) 分别是经典、量子 Cramér–Rao 界 \\((\\Delta\\hat{\\theta})^{2}\\ge1/(nF)\\) 与 \\((\\Delta\\hat{\\lambda})^{2}\\ge1/(nF_{Q})\\)；\\(F_{Q}\\) 是对所有 POVM 取的最大值。"
+  },
+  {
+   "q": "关于 POVM 元 \\(\\Pi_{\\mu}\\) 及其与测量算子的关系，下列哪项正确？",
+   "options": [
+    "\\(\\Pi_{\\mu}\\) 必须是酉算子且两两对易",
+    "只有投影测量才是 POVM，因而 \\(\\Pi_{\\mu}^{2}=\\Pi_{\\mu}\\) 必须成立",
+    "POVM 元可任意归一化，只需保证每个概率非负即可",
+    "\\(\\Pi_{\\mu}=M_{\\mu}^{\\dagger}M_{\\mu}\\) 半正定，且 \\(\\sum_{\\mu}\\Pi_{\\mu}=I\\)，结果概率为 \\(p_{\\mu}=\\operatorname{tr}(\\Pi_{\\mu}\\rho)\\)"
+   ],
+   "answer": 3,
+   "explain": "POVM 元定义为 \\(\\Pi_{\\mu}=M_{\\mu}^{\\dagger}M_{\\mu}\\)，半正定且满足完备性 \\(\\sum_{\\mu}\\Pi_{\\mu}=I\\)；Born 规则给出结果概率 \\(p_{\\mu}=\\operatorname{tr}(\\Pi_{\\mu}\\rho)\\)。"
+  },
+  {
+   "q": "在单参数情形，本文如何定义对称对数导数 \\(L_{\\lambda}\\) 与量子 Fisher 信息 \\(F_{Q}\\)？",
+   "options": [
+    "令 \\(L_{\\lambda}\\) 为任意满足 \\(L_{\\lambda}^{2}=\\rho_{\\lambda}\\) 的算子，并令 \\(F_{Q}=\\operatorname{tr}L_{\\lambda}\\)",
+    "由 \\(\\partial_{\\lambda}\\rho_{\\lambda}=\\frac{1}{2}(L_{\\lambda}\\rho_{\\lambda}+\\rho_{\\lambda}L_{\\lambda})\\) 隐式定义，且 \\(F_{Q}=\\operatorname{tr}(\\rho_{\\lambda}L_{\\lambda}^{2})\\)",
+    "令 \\(L_{\\lambda}=\\partial_{\\lambda}\\rho_{\\lambda}\\)，并令 \\(F_{Q}=\\operatorname{tr}(\\rho_{\\lambda}L_{\\lambda})\\)",
+    "由 \\(\\rho_{\\lambda}=e^{i\\lambda L_{\\lambda}}\\) 定义，并令 \\(F_{Q}=(\\Delta L_{\\lambda})^{2}\\)"
+   ],
+   "answer": 1,
+   "explain": "文中用对称对数导数定义 \\(F_{Q}=\\mathrm{tr}(\\rho_{\\lambda}L_{\\lambda}^{2})\\)，并证明对任意 POVM 的经典 Fisher 信息都有 \\(F\\le F_{Q}\\)；单参数时它就是一个数。"
+  },
+  {
+   "q": "对纯态 \\(|\\phi\\rangle\\) 在 \\(U=e^{iH\\lambda}\\) 下演化，文中给出的量子 Fisher 信息是哪一项？",
+   "options": [
+    "\\(F_{Q}=(\\Delta H)^{2}\\)",
+    "\\(F_{Q}=4\\langle\\phi|H|\\phi\\rangle^{2}\\)",
+    "\\(F_{Q}=4(\\Delta H)^{2}\\)，其中 \\((\\Delta H)^{2}=\\langle\\phi|(H-\\mathbb{E}_{p}[H])^{2}|\\phi\\rangle\\) 是 \\(H\\) 的方差",
+    "\\(F_{Q}=1-|\\langle\\phi(\\lambda)|\\phi(\\lambda+d\\lambda)\\rangle|^{2}\\)"
+   ],
+   "answer": 2,
+   "explain": "式 (21) 对纯态给出 \\(F_{Q}=4(\\Delta H)^{2}\\)，其中 \\((\\Delta H)^{2}\\) 是生成元 \\(H\\) 的方差。一般态只有上界 \\(F_{Q}\\le4(\\Delta H)^{2}\\)，等号仅在纯态成立。"
+  },
+  {
+   "q": "关于量子几何张量 \\(Q_{ij}\\) 的实部与虚部，下列哪项符合原文？",
+   "options": [
+    "实部 \\(g_{ij}=\\Re Q_{ij}\\) 是量子度规张量；虚部经 \\(F_{ij}=-2\\Im Q_{ij}\\) 给出 Berry 曲率",
+    "实部与虚部都是黎曼度规；实部描述 Berry 曲率，虚部描述可区分性",
+    "\\(Q_{ij}\\) 总是实对称矩阵，虚部恒为零",
+    "实部由整体相位决定，虚部与态的可区分性有关"
+   ],
+   "answer": 0,
+   "explain": "文中指出 \\(g_{ij}=\\Re Q_{ij}\\) 是量子度规张量，而 \\(F_{ij}=-2\\Im Q_{ij}\\) 是 Berry 曲率；常用分解为 \\(Q_{ij}=g_{ij}-\\frac{i}{2}F_{ij}\\)。"
+  },
+  {
+   "q": "关于纯态单参数情形下 \\(Q(\\lambda)\\) 与 \\(F_{Q}\\) 的关系，以及磁场中自旋 \\(1/2\\) 基态的例子，下列哪一项正确？",
+   "options": [
+    "\\(Q(\\lambda)=4F_{Q}\\)；量子度规是半径 1 的球面度规，Berry 相位 \\(\\gamma_{B}(C)=\\Omega(S)\\)",
+    "\\(Q(\\lambda)=\\frac{1}{2}F_{Q}\\)；量子度规是半径 \\(1/2\\) 的球面度规，Berry 相位 \\(\\gamma_{B}(C)=-\\Omega(S)\\)",
+    "\\(Q(\\lambda)=F_{Q}\\)；量子度规是平直度规，Berry 相位恒为零",
+    "\\(Q(\\lambda)=\\frac{1}{4}F_{Q}\\)；量子度规是半径 \\(1/2\\) 的球面度规，Berry 相位 \\(\\gamma_{B}(C)=-\\frac{1}{2}\\Omega(S)\\pmod{2\\pi}\\)"
+   ],
+   "answer": 3,
+   "explain": "纯态单参数时 \\(Q=F_{Q}/4\\)；自旋 \\(1/2\\) 基态给出 \\(g_{ij}=\\frac{1}{4}\\mathrm{diag}(1,\\sin^{2}\\theta)\\)，即半径 \\(1/2\\) 的球面，Berry 相位为 \\(-\\Omega(S)/2\\)。"
+  },
+  {
+   "q": "为什么文中要从单位球面上的 \\(\\gamma_{ij}\\) 构造 \\(g_{ij}=\\gamma_{ij}-\\beta_{i}\\beta_{j}\\)，并把 QGT 的实部与 Fubini–Study 度规比较？",
+   "options": [
+    "\\(\\gamma_{ij}\\) 在规范变换 \\(\\phi\\mapsto e^{i\\alpha(\\lambda)}\\phi\\) 下不变，\\(g_{ij}\\) 只是它的线性化",
+    "\\(\\gamma_{ij}\\) 依赖代表元：规范变换下多出三项，减去 \\(\\beta_{i}\\beta_{j}\\) 后得到射影空间上的不变度规，且纯态时它就是 Fubini–Study 度规",
+    "\\(\\beta_{i}\\) 是任意的反对称张量，减去它是为了使度规变成反对称",
+    "二者只在混合态时相等，纯态时必须改用 QGT 的虚部"
+   ],
+   "answer": 1,
+   "explain": "规范变换下 \\(\\gamma_{ij}\\) 多出三项，而 \\(\\beta_{j}\\mapsto\\beta_{j}+\\partial_{j}\\alpha\\)，所以 \\(g_{ij}=\\gamma_{ij}-\\beta_{i}\\beta_{j}\\) 规范不变，纯态时即 Fubini–Study 度规。"
+  }
+ ],
+ "short": [
+  {
+   "q": "请概述从经典 Fisher 信息到量子 Fisher 信息的逻辑：为什么定义中要对 POVM 取最大值？对称对数导数如何给出 \\(F_{Q}\\) 的显式表达式和相关界？",
+   "answer": "经典 Fisher 信息依赖所选 POVM；对所有 POVM 取最大值，才得到与测量无关的量子 Fisher 信息 \\(F_{Q}\\)。对称对数导数由 \\(\\partial_{\\lambda}\\rho=(L\\rho+\\rho L)/2\\) 隐式定义，可证 \\(F_{Q}=\\operatorname{tr}(\\rho L^{2})\\) 不小于任一 POVM 的 Fisher 信息，并导出量子 Cramér–Rao 界 \\((\\Delta\\hat{\\lambda})^{2}\\ge1/(nF_{Q})\\)。",
+   "hint": "抓住三点：Fisher 信息依赖 POVM；取最大值得到与测量无关的 \\(F_{Q}\\)；对称对数导数的定义式与 \\(F_{Q}=\\operatorname{tr}(\\rho L^{2})\\)。"
+  },
+  {
+   "q": "量子几何张量 \\(Q_{ij}\\) 的实部与虚部分别有什么几何意义？为什么要把单位球面的 \\(\\gamma_{ij}\\) 换成射影空间的 \\(g_{ij}=\\gamma_{ij}-\\beta_{i}\\beta_{j}\\)？",
+   "answer": "\\(Q_{ij}\\) 的实部 \\(g_{ij}=\\Re Q_{ij}\\) 是量子度规张量，决定相邻纯态的无穷小距离与保真度损失；虚部经 \\(F_{ij}=-2\\Im Q_{ij}\\) 给出 Berry 曲率，其面积分是 Berry 相位。整体相位不可观测，纯态空间是复射影空间；规范变换使 \\(\\gamma_{ij}\\) 多出三项，而 \\(\\beta_{j}\\mapsto\\beta_{j}+\\partial_{j}\\alpha\\)，故 \\(g_{ij}=\\gamma_{ij}-\\beta_{i}\\beta_{j}\\) 规范不变，纯态时正是 Fubini–Study 度规。",
+   "hint": "实部看保真度损失与度规，虚部看 Berry 曲率与相位；\\(\\gamma_{ij}\\) 在规范变换下多三项，注意 \\(\\beta_{j}\\) 的变换。"
+  },
+  {
+   "q": "以磁场中的自旋 \\(1/2\\) 为例，说明量子几何张量如何同时给出量子度规与 Berry 曲率，并解释 \\(ds^{2}\\) 与 Berry 相位的几何意义。",
+   "answer": "对自旋 \\(1/2\\) 基态，QGT 实部 \\(g_{ij}=\\frac{1}{4}\\mathrm{diag}(1,\\sin^{2}\\theta)\\) 给出 \\(ds^{2}=\\frac{1}{4}(d\\theta^{2}+\\sin^{2}\\theta d\\varphi^{2})\\)：半径 \\(1/2\\) 的球面度规，度量基态的可区分性。虚部给出 Berry 曲率 \\(F_{\\theta\\varphi}=-\\frac{1}{2}\\sin\\theta\\)，故 Berry 相位 \\(\\gamma_{B}=-\\Omega(S)/2\\)，即立体角的一半（模 \\(2\\pi\\)）。",
+   "hint": "写出 QGT 矩阵并分别取实部与虚部，再与半径 \\(1/2\\) 的球面度规和立体角比较。"
+  }
+ ]
+}

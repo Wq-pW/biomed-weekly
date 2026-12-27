@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 13 · 学出来的量子编译器：自动补偿相干误差 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 13</div>
+<section class="paper-hero">
+  <div class="kicker">论文 13 · 物理学 · 量子计算与量子编译</div>
+  <h1>学出来的量子编译器：自动补偿相干误差</h1>
+  <p class="en">Automating Coherent-Error Compensation with a Learned Quantum Compiler</p>
+  <div class="badges"><span class="badge area">物理学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">物理学 · 量子计算与量子编译</span> <span class="badge arxiv">arXiv 分区：quant-ph</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Zian Wang, Himanshu Gupta<br>arXiv preprint arXiv:2612.41425 (2026)<br>arXiv:2612.41425 ｜ 主分区 quant-ph ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.41425" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.41425" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本要解决的不是“误差有多大”，而是<strong>让编译器自己学会测什么、以及怎样用这些测量来改线路</strong>：一个选择器为每条目标线路挑出有界的短探针，一个图神经网络把新鲜的 QPU 测量与线路结构结合，预测在哪个层间隙插入哪种旋转、转多少角度。它把探针选择从人工设计的诊断实验里解放出来，并用测得的线路质量端到端训练，不需要噪声模型参数，也不需要标准答案式的探针/修正标签。</p>
+<p><strong>值得读的是证据的层次与克制。</strong>主结果先在硬件派生的本地模拟器上训练，再冻结权重到三台 IBM Heron r2 QPU 的后续噪声状态上，对每台 32 条留出线路做评估，平均剩余态不保真度相对不修正降低 \(1.7\times\)–\(3.0\times\)；实时 QPU 训练只是缩减预算的可行性实验，作者没有把它包装成更优的训练方式。消融里“过时的探针反而比不修更差”尤其值得玩味。局限也写得直白：混合噪声下的净增益无法分离出相干误差抑制的独立贡献，探针库、可表达的动作与角度都有限。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>论文提出一个测量引导的量子编译器：探针选择器与图神经网络修正器由线路质量反馈端到端训练，无需噪声模型参数或 oracle 标签；在三台 IBM Heron r2 QPU 上、每台 32 条留出 11 比特线路上，把平均剩余态不保真度降低 \(1.7\times\)–\(3.0\times\)，平均保真度超过动力学解耦与所测试的 CA-EC。</p>
+<p><strong>【English】</strong>Wang and Gupta introduce a measurement-guided quantum compiler that jointly learns circuit-specific short probes and graph-neural-network corrections from measured circuit quality; fixed-weight models cut mean residual state infidelity by a factor of 1.7 to 3.0 on held-out circuits across three IBM Heron r2 QPUs without per-circuit retraining.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>量子纠错（QEC）用重复的伴随式测量与恢复保护逻辑信息，但物理冗余昂贵：已演示的距离 7 表面码存储用了 101 个物理比特保护 1 个逻辑比特。编译期修正希望在编码比特之外直接抑制物理误差。</li><li>相干误差是系统性的酉偏差，可写成 \(E_{P}(\epsilon)=\exp(-i\epsilon P/2)\)；同一误差对齐 \(r\) 次后角度可增长到 \(r\epsilon\)，小角不保真度为 \(O(r^{2}\epsilon^{2})\)，远快于非相干误差的 \(O(rp)\)。</li><li>相干误差原则上可用逆旋转 \(E_{P}(-\epsilon)\) 抵消，但合适的修正同时取决于目标线路、映射与 QPU 当前行为。现有 CA-EC 依赖人工诊断与解析规则，换平台或硬件漂移时需要重新设计测量与规则。</li><li>标准后端校准数据只是摘要，可能缺少带符号的相干效应和线路相关的交互，而且到执行时可能已过时；需要针对目标线路、在当下采集的短探针测量。</li><li>误差缓解（如 Clifford 数据回归）后处理测量结果，动力学解耦只在空闲窗口插入脉冲，噪声层析重建模型但转成修正还需额外规则；本文定位于执行前修正，可与这些方法叠加。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>整体流程：给定映射线路 \(C\)，选择器 \(g_{\phi}\) 从 120 个候选探针中选 \(K_{C}=90\) 个短探针并预测部分角度；探针在 QPU 上执行得到 \(y_{C}\)；GNN \(f_{\psi}\) 将 \(y_{C}\) 与线路结构结合，预测每个修正位置的动作 \(z_{C}\) 与角度 \(a_{C}\)；确定性重写产生 \(C_{\text{corr}}\)。模型只观察 \(y_{C}\)，不观察硬件状态 \(\theta_{t}\)。</li><li>动作空间：在每个层间隙的每个单比特位置和每个合法比特对位置上三选一——Off；Insert，绕 Pauli 生成元 \(R\) 旋转 \(U_{R}(\alpha)=\exp(-i\alpha R/2)\)，单比特 \(R\in\{X,Y,Z\}\)，双比特 \(R=P\otimes Q\)；Fuse，把连续角度加到紧邻前一层的兼容参数门。非法动作会被掩码。</li><li>线路-动作图与 GNN：节点是修正位置，边包括同一比特跨相邻层间隙的连线，以及同一间隙内双比特节点与其两端单比特节点的连线；两层消息传递共享参数，为每个合法动作打分并预测非 Off 动作的有界角度（修正角在 \([-0.7,0.7]\) rad 内）。</li><li>训练目标：不用输出态保真度，而用局域 Pauli 保真度代理 \(F_{C}=1-E_{C}/4\)，其中 \(E_{C}=\frac{1}{|\mathcal{O}_{C}|}\|v_{C,\theta}-t_{C}\|_{2}^{2}\in[0,4]\)；\(\mathcal{O}_{C}\) 含所有权重 1 的 Pauli 和相邻比特对上的权重 2 Pauli 乘积，在线形拓扑上只需 9 个测量设置。</li><li>学习方式：连续角用参数偏移规则（原生分数 \(R_{ZZ}\) 用三点三角估计）；离散的探针选择与修正动作用相对全 Off 基线的测量奖励做得分函数估计并加熵正则；每次更新最多各偏移 16 个探针角与修正角。部署时权重固定、关闭探索，并为每条线路重新采集新鲜探针。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>主结果（表 2，每设备 32 条留出 11 比特线路）：三台 QPU 上 Ours 的平均输出态保真度都最高——ibm_marrakesh 0.8700（None 0.6936、DD 0.7328、CA-EC 0.6973）、ibm_fez 0.7696（None 0.6049、DD 0.7516、CA-EC 0.6546）、ibm_kingston 0.8816（None 0.6407、DD 0.6914、CA-EC 0.6499）。</li><li>剩余不保真度降低倍数 \(R_{\text{Ours}}\) 分别为 \(2.357\pm0.373\)、\(1.715\pm0.376\)、\(3.034\pm0.459\)，即摘要中的 \(1.7\times\)–\(3.0\times\)（去掉基线剩余不保真度的 41.7%–67.0%）；ibm_fez 上相对 DD 的余量在标准误内，作者提醒增益随设置变化。</li><li>逐线路（ibm_marrakesh）：Ours 在全部 32 条上优于 None 与 CA-EC；8 条空闲密集线路上 DD 更好（Ours 仍提升 0.0645–0.1094，但落后 DD 0.0127–0.0566），其余 24 条 Ours 提升 0.1758–0.2373。</li><li>消融（表 3，均为 ibm_marrakesh）：只有新鲜 full-probe 大幅改善（0.6900 到 0.8562）；calibration-only 0.6915、No-probe 0.6944 接近 None，stale probe 0.6725 反而更差，random probe 0.7584。GNN 0.8834 远高于 MLP 0.7211 与 Transformer 0.5569；O2 的 0.8599 优于 O1 的 0.8500，O3 的 0.8587 无增益。</li><li>预算与可行性：探针预算 \(K=90\) 最高 0.8873，\(K=40\) 用少 55.6% 的预算保留 \(K=90\) 改进的 68.6%；1024 shots 保留 8192 shots 最佳改进的 98.8%。直接 QPU 训练（缩减版、30 次更新、39 分钟）把平均测试保真度从初始化 0.6816 提到 0.8232（None 0.6860），32 条未见线路全部高于 None。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>相干误差</td><td>Coherent error</td><td>系统性的酉偏差，例如 \(E_{P}(\epsilon)=\exp(-i\epsilon P/2)\)；同一误差对齐 \(r\) 次可累积到 \(r\epsilon\)，小角不保真度按 \(O(r^{2}\epsilon^{2})\) 增长，因此可以用逆旋转来修正。</td></tr><tr><td>非相干误差</td><td>Incoherent error</td><td>没有固定方向的随机误差，如弛豫、随机退相位和随机 Pauli 误差；\(r\) 次操作后对不保真度的首项贡献为 \(O(rp)\)，一般没有确定性的逆。</td></tr><tr><td>探针</td><td>Probe</td><td>在目标线路之前单独执行的一小组短诊断线路，用于对当前 QPU 行为取样；本文的候选来自七类固定模板，每条目标线路由选择器挑出 \(K_{C}\) 个并预测部分角度。</td></tr><tr><td>探针选择器</td><td>Probe selector</td><td>一个小型 MLP \(g_{\phi}\)，以 120 维候选编号的 one-hot 与 132 维线路摘要为输入，为每个候选打分并预测有界角度；它由最终修正线路的测量质量端到端训练。</td></tr><tr><td>修正位置与动作</td><td>Correction location and action</td><td>每个层间隙中的每个单比特或合法比特对位置可选 Off、Insert 或 Fuse；Insert 显式插入绕某个 Pauli 生成元的旋转，Fuse 只在前层有兼容参数门时合法并把角度加到该门上。</td></tr><tr><td>线路-动作图</td><td>Circuit-action graph</td><td>以修正位置为节点、两类关系为边的图：同一物理支撑跨相邻层间隙相连，同一间隙内双比特位置连到它两端点的单比特位置；修正 GNN 在其上做两层消息传递。</td></tr><tr><td>局域 Pauli 保真度代理</td><td>Local-Pauli fidelity proxy</td><td>定义为 \(F_{C}(z,a)=1-E_{C}(z,a)/4\)，其中 \(E_{C}=\frac{1}{|\mathcal{O}_{C}|}\|v_{C,\theta}-t_{C}\|_{2}^{2}\in[0,4]\)；它是局域 Pauli 期望的一致性分数（并非全局态保真度），可在 QPU 上用有限个测量设置估计。</td></tr><tr><td>参数偏移规则</td><td>Parameter-shift rule</td><td>对固定编译结构下呈正弦依赖的可偏移角 \(x\)，用 \(\frac{\partial\langle o\rangle}{\partial x}=\frac{\langle o\rangle_{x+\pi/2}-\langle o\rangle_{x-\pi/2}}{2}\) 精确求导；本文用它学探针和修正的连续角，原生分数 \(R_{ZZ}\) 改用三点三角估计。</td></tr><tr><td>得分函数估计器</td><td>Score-function estimator</td><td>用采样的对数概率乘以奖励（或优势）来估计策略梯度；本文用相对全 Off 基线的测量奖励 \(r_{C}=\mathrm{clip}\left(\frac{E_{0}-E_{C}(z,a)}{\max\{E_{0},\varepsilon\}},-1,1\right)\) 训练离散的探针选择与修正动作。</td></tr><tr><td>动力学解耦</td><td>Dynamical decoupling (DD)</td><td>在编译器检测到的空闲期插入 \(X\)–\(X\) 等脉冲序列以重聚焦慢变噪声；它不需要额外编码比特且是主实验的强基线，在 8 条空闲密集线路上优于 Ours，但无法作用于繁忙线路的全程。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>方法只允许用有界的短探针测量，并把修正限制在酉旋转。若目标线路的相干误差主要来自读出串扰或长时间漂移，这一动作空间和探针库还能补偿哪些、不能补偿哪些？你会如何设计新探针模板，同时不破坏“只看计数、训练端到端”的接口？</li><li>主实验先在硬件派生的本地模拟器上训练、再冻结权重到真机；直接 QPU 训练只是 30 次更新的缩减版。要公平比较两条路线的效果和成本，你会如何匹配预算（shots、活跃 QPU 时间、训练线路数）并控制“模拟器保真度”和“硬件漂移”这两个混杂因素？</li><li>消融中 stale probe 比 None 还差，而 random probe 又显著优于 None。请从奖励塑形、测量噪声与分布漂移的角度解释这两个结果，并据此提出一种在硬件窗口内复用探针、又避免误导修正的策略及其验证方案。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>A measurement-guided quantum compiler learns end to end from measured circuit quality to choose short hardware probes and use their outcomes for correction. A probe selector picks a bounded set of circuit-specific probes; a graph neural network combines fresh measurement features with the circuit-action graph to predict legal correction actions and angles at layer gaps. Corrections are Off, Insert, or Fuse rotations, trained with a local-Pauli fidelity proxy, parameter-shift gradients, and a reward-based score-function estimator for discrete choices. The model needs neither noise-model parameters nor oracle labels, and one device-specific weight set is shared across circuits. After hardware-derived local training, fixed-weight models are evaluated on three IBM Heron r2 QPUs under later hardware states. On thirty-two held-out eleven-qubit circuits per device, mean residual state infidelity is reduced by factors of 1.7 to 3.0, exceeding dynamical decoupling and the tested CA-EC implementation. A reduced-budget live-QPU experiment improves all thirty-two test circuits. This arXiv preprint has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p13.json" data-img="../assets/papers/issue11/p13/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p13-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p13-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 22 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p13-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p12.html">← 上一篇：BSD 猜想入门：两种秩为何相等</a><a class="btn ghost" href="issue11-p14.html">下一篇：从关联认证量子理论：单次网络实验的完整量子子 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

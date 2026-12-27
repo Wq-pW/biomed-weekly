@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 29 · Nilas：用 AI 天气集合生成海冰预报 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 29</div>
+<section class="paper-hero">
+  <div class="kicker">论文 29 · 地球与环境科学 · 海冰预报</div>
+  <h1>Nilas：用 AI 天气集合生成海冰预报</h1>
+  <p class="en">Generative sea ice forecasting with data-driven weather ensembles</p>
+  <div class="badges"><span class="badge area">地球与环境科学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">地球与环境科学 · 海冰预报</span> <span class="badge arxiv">arXiv 分区：physics.ao-ph · cs.LG</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Andrew McDonald, Jonathan Smith, J. Scott Hosking, Andrew Fleming, Richard E. Turner<br>arXiv preprint arXiv:2612.37961 (2026)<br>arXiv:2612.37961 ｜ 主分区 physics.ao-ph ｜ 交叉 cs.LG</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.37961" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.37961" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本要解决的不是“海冰明天有多厚”，而是<strong>如何把 AI 天气预报的集合不确定性，转化成逐日、高分辨率、物理上锐利的概率海冰预报</strong>。Nilas 以流匹配从噪声生成次日密集度样本，再把输出逐日喂回，得到 16 成员、15 天、6.25 km 的集合；训练只用卫星观测与 ERA5，推理时改由业务 AI 天气集合 AIFS-ENS 驱动，单块 GPU 数分钟完成。它还把“天气重要”拆成可检验的命题：相对仅冰模型，加入气象强迫使 CRPS 最多降低 37%，而换成 IFS-ENS 强迫也几乎不损失技巧。</p>
+<p><strong>值得读的是证据的分层与克制。</strong>作者既报告对训练同源 ASI 的全面领先，也公开在独立冰图上被持续性、AICE 局部反超的结果；既展示成员保留了观测冰缘长度与 12.5–25 km 功率，也承认集合在短提前期欠离散、按单样本 MSE 选检查点可能奖励低离散度。航线案例的“11 小时、21 吨”是单次回溯模拟而非实船实测。适合关心概率海冰预报、生成模型、集合校准、业务化评估与极地航运的读者。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>Nilas 是流匹配生成式海冰预报模型：以二十年卫星观测与 ERA5 训练，逐日生成 6.25 km 海冰密集度样本并自回归滚动 15 天，推理由 AIFS-ENS 集合驱动，单 GPU 数分钟给出 16 成员概率预报。在 2024–2025 年巴伦支海与威德尔海测试中，对 AMSR2 ASI 检验时相对业务系统的 CRPS 降低 29%–57%；巴伦支海独立冰图上 CRPS 低于所有基于物理的系统，单个成员保留的冰缘与小尺度结构也远优于确定性机器学习基线。</p>
+<p><strong>【English】</strong>Nilas is a flow-matching generative model that turns inference-time AIFS-ENS weather ensembles into 16-member, 15-day forecasts of daily sea-ice concentration at 6.25 km resolution. Trained on two decades of satellite observations and ERA5, it runs in minutes on a single GPU. In 2024–2025 Barents and Weddell tests it reduces CRPS by 29–57% against bias-corrected operational dynamical systems on AMSR2 ASI, while individual members retain sharp ice edges and small-scale structure that deterministic machine-learning forecasts lose.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>极地航运、旅游与科研活动增长，但 1–15 天的业务化高分辨率海冰预报稀缺、多为确定性且集中在北极；南极航海者常依赖粗分辨率全球模式或最新观测。</li><li>基于物理的海洋—海冰模式难以初始化（同化困难），也难以刻画海冰生长、融化与漂移的多尺度过程；学习型北极海冰预报已能业务化到 10 天，但尚缺覆盖两半球、由 AI 天气集合驱动的逐日高分辨率概率预报。</li><li>AI 天气模式（如 ECMWF 的 AIFS-ENS）已能以较低成本提供 15 天集合预报；模块化的分量模型可把天气集合的预报作为强迫、把成员离散度作为不确定性来源，且无需随天气模式改进而重训。</li><li>海冰的冰缘、冰间水道与冰间湖对通航至关重要；以 MSE 训练的确定性模型预测条件均值，会平滑并缩短冰缘；生成模型抽取独立的现实样本，才能保留锐利边界。</li><li>评估概率预报不能只看 RMSE：CRPS 同时考察均值与离散度，SSR 与排序直方图衡量校准，公平 SPS/IIEE 评估冰缘位置概率，冰缘长度与功率谱检验锐度；对业务基线还需处理不同产品与 ASI 之间的系统偏差。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>条件分布：令 \(Y_t\in\mathbb{R}^{H\times W}\) 为 \(t\) 日海冰密集度，\(F_t\in\mathbb{R}^{H\times W\times K}\) 为强迫场。Nilas 建模 \(p(Y_{t+1}\mid F_t,Y_t,Y_{t-1})\)，并把轨迹写成 \(\prod_{t=0}^{T-1}p(Y_{t+1}\mid F_t,Y_t,Y_{t-1})\)。每个 \(F_t\) 的 19 通道是 \(t\) 前后五个时刻（\(-24,-12,0,+12,+24\) 小时）的 2 m 气温、10 m 纬向风与经向风（共 15 个），加陆海掩膜、年积日正余弦嵌入和训练集海冰密集度气候态；输入还拼接 \(Y_t,Y_{t-1}\)。\(t\) 以 24 小时递增；初始化需全期强迫，故 \(T=15\) 天。</li><li>流匹配生成：在噪声 \(Z\sim\mathcal{N}(0,I)\) 与观测 \(Y_{t+1}\) 间作直线插值 \(X_\tau=(1-\tau)Y_{t+1}+\tau Z\)，其速度恒为 \(Z-Y_{t+1}\)。网络 \(u_\theta(X_\tau,\tau,F_t,Y_t,Y_{t-1})\) 最小化 \(\mathbb{E}\|u_\theta(X_\tau,\tau,F_t,Y_t,Y_{t-1})-(Z-Y_{t+1})\|^2\)（式 6）；条件流匹配定理保证其最优解近似式 (5) 的条件期望速度场。推理时从 \(Z\sim\mathcal N(0,I)\) 出发，在 \(\tau_i=(1-i/N)^\rho\)（\(\rho=2,N=20\)）的网格上用二阶 Heun 从 \(\tau=1\) 积到 \(\tau=0\)，裁剪到 \([0,1]\) 并乘海陆掩码。</li><li>架构与训练：HuggingFace Diffusers 的 UNet2DModel，四个分辨率层级（64、128、256、512 通道），编码器每层 2 个、解码器 3 个 ResNet 块，50 km 瓶颈处一层自注意力，共 56.6M 参数；使用 GroupNorm、SiLU 与流时间正弦嵌入，通道拼接噪声、\(F_t\)、\(Y_t\)、\(Y_{t-1}\) 共 22 个输入。每个区域单独训练：AdamW（\(\beta_1=0.9,\beta_2=0.95\)，无权重衰减），峰值学习率 \(3\times10^{-4}\)、预热 2,000 步后余弦衰减，共 200,000 步（447 轮），有效批量 16，梯度裁剪 1；巴伦支海、威德尔海分别耗约 3.2、5.3 个 A100 日。验证用 20 步 Euler 采样、按单样本 MSE 选检查点（第 278/323 轮）；训练从不展开自回归，作者承认该选择偏向低离散度。</li><li>滚动、集合与强迫：把输出的 \(\hat{Y}_{t+1}\) 设为新的 \(Y_t\)、旧 \(Y_t\) 设为 \(Y_{t-1}\) 并推进强迫，逐日滚动 15 天；重采样 \(Z\) 并配对 AIFS-ENS 集合成员 \(F_t^{(m)}\)，生成 16 成员集合。训练用 ERA5、推理用 AIFS-ENS，天气强迫使 CRPS 最多降 37%、RMSE 最多降 31%；使用 IFS-ENS 强迫的 CRPS/RMSE 与 AIFS-ENS 相差不到 2%；在 HRES-fc0 上微调并非核心，论文主结果全部用预训练模型。</li><li>评估：巴伦支海与威德尔海 2024–2025 年逐日初始化（n=730，个别基线更少）对比持续性、气候态、IFS-ENS、AICE、neXtSIM-F、RTOFS、Barents-2.5 七个基线；全部守恒重网格到 6.25 km，按共有日期比较，对 ASI 评分时对基线做偏差订正，冰图检验与冰缘长度则按原样。指标含公平 CRPS、集合均值 RMSE、公平 SPS（确定性时为 IIEE）、非中心化 ACC、SSR、排序直方图、15% 冰缘长度与二维功率谱。</li><li>下游航线规划：用 PolarRoute 1.1.11 与 MeshiPhi 2.3.1 在 SD056 航段上，对 12 月 26、27、28 日发布的 Nilas、IFS-ENS、持续性预报分别求解路径，再放到 12 月 28 日观测 AMSR2 冰场统一计费。针对集合全体成员（Nilas 16、IFS-ENS 50）规划：每格速度取调和平均 \(\bar{V}_i=(\frac1M\sum_m1/V_i^{(m)})^{-1}\)，油耗率取时间加权平均，最小化期望通行时间；集合均值因非线性会被低估，不能替代逐成员规划。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>主结果（巴伦支海，对 AMSR2 ASI）：Nilas 在 1–15 天每个提前期的 CRPS、RMSE、SPS 与 ACC 上都优于全部七个基线。相对持续性：CRPS 降 42%–55%、RMSE 降 29%–38%、SPS 降 45%–57%、ACC 升 6%–39%；相对 IFS-ENS、neXtSIM-F、RTOFS、Barents-2.5 的偏差订正版：CRPS 降 29%–57%、RMSE 降 11%–39%、SPS 降 32%–62%、ACC 升 5%–45%；对 AICE 的 CRPS/SPS 降 39%–47%/43%–48%，RMSE/ACC 仅改善 15%–22%/3%–12%。</li><li>独立冰图（MET Norway，产品原样、无偏差订正）：Nilas 的 CRPS 在所有提前期低于全部动力基线 12%–48%，但并非全指标第一：第 1–2 天被冰图持续性超过，短提前期 RMSE 与 SPS 被 AICE 超过，第 1 天 SPS 被 RTOFS 与 Barents-2.5 超过，SPS 与原始 IFS-ENS 无法区分。以 ASI 检验时，相对持续性的优势在各月、各提前期都成立（CRPS 35%–64%、RMSE 19%–45%，扩展数据 A3）。</li><li>校准与真实性：Nilas 仍欠离散但优于 IFS-ENS 与 Barents-2.5——巴伦支海 SSR 从第 1 天 0.36 升至第 15 天 0.80，威德尔海从 0.47 升至 0.76；仅冰模型第 15 天只到 0.49。排序直方图呈对称 U 形且边缘冰区更深（第 1 天极端箱超额全冰区 3.04 倍、边缘冰区 4.89 倍）。成员保留 95%（第 1 天）到 88%（第 10 天起）的观测冰缘长度与 12.5–25 km 功率的 67%–82%；集合均值只剩 35% 至 4%–5%，AICE 仅 2% 降至 0.4%。</li><li>消融与强迫来源：AIFS-ENS 强迫相对仅冰模型使 CRPS 最多降 37%（第 6 天）、RMSE 最多降 31%（第 5 天）；IFS-ENS 强迫与 AIFS-ENS 相差不到 2%；在 HRES-fc0 上微调在巴伦支海所有提前期略差、威德尔海第 1 天 CRPS 高 0.9%、第 15 天降低 3.3%，论文主结果全部用预训练模型。</li><li>案例：风暴 Ingunn（2024-01-29 预报）的 SSR 第 1/5/10 天为 0.29/0.49/0.71（IFS-ENS 0.23/0.26/0.33），CRPS 比 IFS-ENS 低 23%–46%、比持续性低 41%–60%，并捕捉近岸冰间湖的打开与闭合。SD056：Nilas 冰缘位移误差 6.8/6.4/5.8 km（IFS-ENS 13.8/12.5/9.6，持续性 11.8/10.4/7.9）；相对持续性最多省 10.8 小时、20.9 吨，相对 IFS-ENS 省 9.3–13.5 小时、14.1–20.9 吨，但 28 日预报航线比持续性慢 0.3 小时；所有航线均未实际航行，属回溯模拟。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>海冰密集度</td><td>Sea ice concentration (SIC)</td><td>每个海洋格点被海冰覆盖的面积比例（0–1 或 0–100%）；本文的预报对象是 6.25 km 逐日海冰密集度，冰缘定义为 15% 等值线。</td></tr><tr><td>流匹配</td><td>Flow matching</td><td>生成式建模方法：学习从噪声到数据的概率流速度场 \(u_\theta(x,\tau,F_t,Y_t,Y_{t-1})\)，用直线插值 \(X_\tau=(1-\tau)Y_{t+1}+\tau Z\) 的速度 \(Z-Y_{t+1}\) 作回归目标，推理时积分 ODE 从 \(\tau=1\) 到 \(\tau=0\)。</td></tr><tr><td>AIFS-ENS</td><td>ECMWF AI Integrated Forecasting System ensemble</td><td>ECMWF 的 AI 集合天气预报系统，本文推理时的默认气象强迫来源；每个 Nilas 集合成员配对一个 AIFS-ENS 成员，使海冰离散度包含天气强迫的不确定性。</td></tr><tr><td>自回归滚动</td><td>Autoregressive rollout</td><td>把某日的生成预报 \(\hat{Y}_{t+1}\) 作为下一步输入 \(Y_t\)，同时把旧 \(Y_t\) 作为 \(Y_{t-1}\)、把强迫向前推一天；Nilas 每日一步，连续滚动 15 天，训练时并不展开这一过程。</td></tr><tr><td>连续排名概率评分</td><td>Continuous ranked probability score (CRPS)</td><td>严格恰当的概率评分：预报累积分布与观测阶跃函数之差的积分平方；有限集合用式 (9) 的公平估计（成员绝对误差平均减去成员两两差平均的一半），值越低越好。</td></tr><tr><td>离散度—技巧比</td><td>Spread–skill ratio (SSR)</td><td>集合成员离散度与集合均值相对观测的 RMSE 之比；1 为校准，小于 1 表示欠离散（过度自信），大于 1 表示过离散。本文巴伦支海合并值从 0.36 升到 0.80，说明全程仍欠离散。</td></tr><tr><td>排序直方图</td><td>Rank histogram</td><td>把观测在集合成员中排序所得秩的分布；平坦表示校准，U 形表示欠离散，倒 U 形表示过离散，倾斜表示偏差。密集度为 0 或 1 时须按 Hamill 在并列秩中随机取。</td></tr><tr><td>边缘冰区</td><td>Marginal ice zone (MIZ)</td><td>冰缘附近的过渡带，本文用观测密集度 15%–85% 定义；其冰缘锐利、变率大、通航关键，也是 Nilas 欠离散最严重及平滑误差最显著的地区。</td></tr><tr><td>空间概率评分</td><td>Spatial probability score (SPS)</td><td>针对冰缘的集合评分：以各成员预测密集度不低于 15% 的比例作为概率，对观测二值场计算面积积分 Brier 分数并作公平订正；确定性预报时退化为积分冰缘误差（IIEE）。</td></tr><tr><td>集合感知航线规划</td><td>Ensemble-aware route planning</td><td>针对集合全体成员而非集合均值规划航线：逐格船速取成员调和平均 \(\bar{V}_i=(\frac1M\sum_m1/V_i^{(m)})^{-1}\)，油耗率取时间加权平均，使 Dijkstra 最小化期望通行时间；本文用 PolarRoute 与 MeshiPhi 在 SD056 航段回溯。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>Nilas 的集合离散度既来自初始噪声，也来自天气集合成员。若把 AIFS-ENS 换成单一确定性天气预报，哪些误差来源会消失？请结合扩展数据 A5 的“仅冰”与完整模型消融，设计实验区分“生成步离散度不足”与“天气强迫贡献不足”，并预测 SSR 与 CRPS 的变化。</li><li>论文既说 Nilas 在 AMSR2 ASI 检验中全面领先，也承认在独立冰图检验中会被冰图持续性与 AICE、RTOFS 等在部分指标上超过。请从训练同源性、偏差订正、产品分辨率与可用日期数解释这一差异，并给出更审慎的结论表述。</li><li>若要改善 Nilas 短提前期的欠离散并用于实船航线决策，你会优先选择哪种补救：CRPS 训练、dropout 随机性、按概率评分选检查点，还是显式建模观测不确定性？请提出可证伪的评估方案，同时检查 CRPS、SSR、边缘冰区功率谱与业务成本的权衡。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Nilas is a flow-matching generative model that produces 16-member, 15-day daily sea-ice concentration forecasts at 6.25 km resolution. It is trained on two decades of satellite observations and ERA5 reanalysis, driven at inference by the AI weather ensemble AIFS-ENS, and runs in minutes on one GPU. Over 2024–2025 in the Barents and Weddell seas, it reduces CRPS by 29–57% relative to bias-corrected operational systems when verified against AMSR2 ASI, while individual members keep sharp ice edges and small-scale power that the ensemble mean and deterministic baselines blur away. Forecast quality still depends on the verification product, the ensemble remains underdispersed at short leads, and the routing case study is a single retrospective passage. This is an arXiv preprint (arXiv:2612.37961v1) that has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p29.json" data-img="../assets/papers/issue11/p29/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p29-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p29-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 37 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p29-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p28.html">← 上一篇：TESS 任务更新 I：全天巡天八年科学版图</a><a class="btn ghost" href="issue11-p30.html">下一篇：缺失的第一级台阶：AI暴露与年轻劳动者 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 7 · Adam：自适应矩估计的随机优化 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 7</div>
+<section class="paper-hero">
+  <div class="kicker">论文 7 · 计算机科学 · 优化/深度学习</div>
+  <h1>Adam：自适应矩估计的随机优化</h1>
+  <p class="en">Adam: A Method for Stochastic Optimization</p>
+  <div class="badges"><span class="badge area">计算机科学</span> <span class="badge gold">适合新手 · 2014</span> <span class="badge">计算机科学 · 优化/深度学习</span> <span class="badge arxiv">arXiv 分区：cs.LG</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Diederik P. Kingma, Jimmy Ba<br>arXiv preprint arXiv:1412.6980 (2014)<br>arXiv:1412.6980 ｜ 主分区 cs.LG ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/1412.6980" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇 2015 年的论文提出 <strong>Adam</strong>：用梯度一阶矩与二阶矩的指数滑动平均，为每个参数构造自适应步长，并用初始化偏差校正把早期估计拉回无偏。伪代码只有十几行，每一步都能写出直观动机；它把 AdaGrad 的稀疏梯度能力与 RMSProp 的非平稳适应性放进同一个更新式，是“优化器教科书”式的入门材料。</p>
+<p>它值得读，还因为作者把经验证据、凸优化遗憾界与失败案例放在一起：第 6.4 节的 VAE 消融显示偏差校正在 \(\beta_{2}\) 接近 1 时不可或缺，第 6.3 节也坦承二阶矩估计会在 CNN 上失效、Adam 仅略优于动量 SGD。阅读时请记住：定理 4.1 依赖衰减的学习率与动量，并不是对实践常用固定超参数 Adam 的直接保证。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>Adam 把梯度一阶矩与二阶矩的指数滑动平均相除，为每个参数构造自适应步长，并用偏差校正消除零初始化偏差；在在线凸优化设定下达到 \(O(\sqrt{T})\) 的遗憾界。</p>
+<p><strong>【English】</strong>Adam divides bias-corrected exponential moving averages of the gradient and its elementwise square to form adaptive per-parameter step sizes, and attains an \(O(\sqrt{T})\) regret bound in online convex optimization.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>随机梯度下降（SGD）是深度学习的主力优化器，但所有参数共用一个学习率：对梯度尺度敏感，也难以同时兼顾稀疏梯度与非平稳目标。</li><li>AdaGrad 用历史梯度平方和逐参数缩放步长，擅长稀疏特征，但学习率单调衰减；RMSProp 改用指数滑动平均，适合在线、非平稳场景，却缺少初始化偏差校正。</li><li>SFO 等基于小批量的拟牛顿方法需要随小批划分数线性增长的内存，在 GPU 等内存受限系统上往往不可行；因此一阶、低内存的自适应方法有现实价值。</li><li>理论分析通常在在线凸优化框架下用遗憾衡量收敛速度，而深度网络的目标是非凸的；阅读时需要把“定理保证”与“实验现象”分开。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>指数滑动平均：\(\mathbf{m}_{t}=\beta_{1}\mathbf{m}_{t-1}+(1-\beta_{1})\mathbf{g}_{t}\)，\(\mathbf{v}_{t}=\beta_{2}\mathbf{v}_{t-1}+(1-\beta_{2})\mathbf{g}_{t}^{2}\)，初值 \(\mathbf{m}_{0}=\mathbf{v}_{0}=0\)；默认 \(\alpha=0.001,\beta_{1}=0.9,\beta_{2}=0.999,\epsilon=10^{-8}\)，所有运算逐元素。</li><li>偏差校正与更新：\(\hat{\mathbf{m}}_{t}=\mathbf{m}_{t}/(1-\beta_{1}^{t})\)、\(\hat{\mathbf{v}}_{t}=\mathbf{v}_{t}/(1-\beta_{2}^{t})\)，\(\theta_{t}=\theta_{t-1}-\alpha\hat{\mathbf{m}}_{t}/(\sqrt{\hat{\mathbf{v}}_{t}}+\epsilon)\)；只需保存两个与参数同尺寸的矩向量，内存为 \(O(d)\)。</li><li>更新性质：有效步长 \(\Delta_{t}=\alpha\hat{\mathbf{m}}_{t}/\sqrt{\hat{\mathbf{v}}_{t}}\)（取 \(\epsilon=0\)）对梯度整体缩放不变，分情况受 \(\alpha(1-\beta_{1})/\sqrt{1-\beta_{2}}\) 或 \(\alpha\) 约束；\(\hat{\mathbf{m}}_{t}/\sqrt{\hat{\mathbf{v}}_{t}}\) 被解释成信噪比，并带来自动退火。</li><li>收敛分析：在 \(f_{t}\) 凸、梯度有界、参数直径有界、\(\beta_{1}^{2}/\sqrt{\beta_{2}}&lt;1\) 的条件下，取 \(\alpha_{t}=\alpha/\sqrt{t}\)、\(\beta_{1,t}=\beta_{1}\lambda^{t-1}\)，得到 \(O(\sqrt{T})\) 遗憾界与 \(R(T)/T=O(1/\sqrt{T})\)。</li><li>扩展：AdaMax 把更新推广到 \(L_{p}\) 范数并取 \(p\to\infty\)，得到 \(\mathbf{u}_{t}=\max(\beta_{2}\mathbf{u}_{t-1},|\mathbf{g}_{t}|)\)、无需偏差校正、默认 \(\alpha=0.002\)；时间平均给出 Polyak–Ruppert 平均与可加一行的指数平均。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>逻辑回归：在 MNIST 上用 \(\alpha_{t}=\alpha/\sqrt{t}\) 的 Adam，作者称其收敛与带动量 SGD 相近且快于 AdaGrad（第 5 页）；第 6 页却写 AdaGrad 大幅优于动量 SGD、Adam 与 AdaGrad 同速，原文两处叙述不一致。另在 IMDB 的 10,000 维稀疏 BoW 特征上观察稀疏特征优势。</li><li>多层网络：两层各 1000 个 ReLU 单元、小批量 128；确定性交叉熵下 Adam 的迭代数与墙钟时间都快于 SFO（SFO 每步慢 5–10 倍、内存随小批数线性增长）；带 dropout 噪声时 SFO 不收敛，而 Adam 等随机一阶方法有效。</li><li>CNN（CIFAR-10，c64-c64-c128-1000）：初期 Adam 与 AdaGrad 都快速降代价，但几个 epoch 后 \(\hat{\mathbf{v}}_{t}\) 趋零并被 \(\epsilon\) 主导；最终 Adam 与动量 SGD 明显快于 AdaGrad，Adam 相对动量 SGD 仅边际改进，但能逐层自适应学习率。</li><li>VAE 偏差校正消融：\(\beta_{1}\in[0,0.9]\)、\(\beta_{2}\in\{0.99,0.999,0.9999\}\)、\(\log_{10}\alpha\in[-5,-1]\)；去掉偏差校正（作者称相当于带动量 RMSProp）后，接近 1 的 \(\beta_{2}\) 在最初几个 epoch 造成不稳定，最佳结果来自较小的 \(1-\beta_{2}\) 加偏差校正。</li><li>AdaMax：\(p\to\infty\) 的 \(L_{p}\) 极限得到 \(\mathbf{u}_{t}=\max(\beta_{2}\mathbf{u}_{t-1},|\mathbf{g}_{t}|)\)，无需初始化偏差校正，默认 \(\alpha=0.002\)，且 \(|\Delta_{t}|\le\alpha\)。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>一阶矩</td><td>First moment</td><td>梯度的均值。原文用指数滑动平均 \(\mathbf{m}_{t}\) 估计，相当于动量项，但在 Adam 中先做偏差校正再进入更新。</td></tr><tr><td>二阶原始矩</td><td>Second raw moment</td><td>梯度逐元素平方的均值（未中心化）。用 \(\mathbf{v}_{t}\) 的指数滑动平均估计，用于逐参数缩放学习率。</td></tr><tr><td>偏差校正</td><td>Bias correction</td><td>因 \(\mathbf{m}_{0}=\mathbf{v}_{0}=0\)，初始滑动平均偏小；分别除以 \(1-\beta_{1}^{t}\) 与 \(1-\beta_{2}^{t}\) 校正。\(\beta\) 越接近 1 越重要。</td></tr><tr><td>指数滑动平均</td><td>Exponential moving average (EMA)</td><td>按衰减率 \(\beta\) 对历史值做加权平均：旧值乘 \(\beta\)，新值乘 \(1-\beta\)。Adam 的一阶矩、二阶矩与时间平均都使用它。</td></tr><tr><td>有效步长</td><td>Effective step size</td><td>\(\Delta_{t}=\alpha\hat{\mathbf{m}}_{t}/\sqrt{\hat{\mathbf{v}}_{t}}\)（取 \(\epsilon=0\)）；约受 \(\alpha\) 限制，对梯度整体缩放不变，接近最优点时自动变小。</td></tr><tr><td>信噪比</td><td>Signal-to-noise ratio (SNR)</td><td>原文把 \(\hat{\mathbf{m}}_{t}/\sqrt{\hat{\mathbf{v}}_{t}}\) 称为 SNR；其值越小表示梯度方向越不确定，有效步长也越小。</td></tr><tr><td>遗憾</td><td>Regret</td><td>在线学习中各步在线损失与事后最佳固定参数损失之差的总和 \(R(T)\)；本文证明 Adam 在在线凸设定下有 \(O(\sqrt{T})\) 的遗憾界。</td></tr><tr><td>AdaGrad</td><td>Adaptive Gradient</td><td>按历史梯度平方和逐参数缩放步长的算法；是取 \(\beta_{1}=0\)、\(\beta_{2}\to1^{-}\)、\(\alpha_{t}=\alpha t^{-1/2}\) 的 Adam 极限（依赖偏差校正）。</td></tr><tr><td>RMSProp</td><td>Root Mean Square Propagation</td><td>用平方梯度的指数滑动平均归一化梯度的优化方法，适合非平稳目标，但缺少偏差校正；去掉校正的 Adam 相当于带动量版本。</td></tr><tr><td>AdaMax</td><td>AdaMax</td><td>Adam 的无穷范数变体：\(\mathbf{u}_{t}=\max(\beta_{2}\mathbf{u}_{t-1},|\mathbf{g}_{t}|)\)，无需偏差校正，默认步长 0.002，更新幅度不超过 \(\alpha\)。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>定理 4.1 的 \(O(\sqrt{T})\) 界要求 \(\alpha_{t}=\alpha/\sqrt{t}\) 与按 \(\lambda^{t-1}\) 衰减的 \(\beta_{1,t}\)，而实践常用固定 \(\alpha=0.001,\beta_{1}=0.9,\beta_{2}=0.999\)。这一鸿沟意味着什么？你会如何设计实验来区分“定理解释的现象”与“实际优化器的行为”？</li><li>若把 \(\sqrt{\hat{\mathbf{v}}_{t}}\) 换成不带平方根的分母，或改用 AdaMax 的 \(\max(\beta_{2}\mathbf{u}_{t-1},|\mathbf{g}_{t}|)\)，更新对梯度尺度、稀疏梯度与早期偏差的响应会如何变化？请从有效步长上界与数值稳定性角度讨论。</li><li>论文在 6.4 节把去掉偏差校正的 Adam 与带动量 RMSProp 比较，但第 5、6 页关于逻辑回归结果的说法互相矛盾：第 5 页称 Adam 与动量 SGD 相近且两者快于 AdaGrad，第 6 页称 AdaGrad 大幅领先、Adam 与 AdaGrad 同速。若要公平比较 Adam 的收益来自哪里，应如何统一调参预算、随机种子、批量顺序与报告方式？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Adam is a first-order stochastic optimization algorithm that keeps exponential moving averages of the gradient and its elementwise square, correcting their zero-initialization bias before forming a per-parameter update. Its effective step size is approximately bounded by the learning rate and invariant to gradient rescaling. The authors position Adam as combining AdaGrad&#x27;s handling of sparse gradients with RMSProp&#x27;s suitability for non-stationary objectives. They prove an \(O(\sqrt{T})\) regret bound for online convex optimization with bounded gradients and parameter diameter, a decaying step size, and an exponentially decaying first-moment coefficient. Experiments compare Adam with AdaGrad, Nesterov momentum, SFO, RMSProp and AdaDelta on logistic regression, multilayer networks, convolutional networks and a variational auto-encoder. Adam&#x27;s principal empirical advantage is rapid, robust convergence with little tuning. AdaMax, an infinity-norm variant, is also introduced. The arXiv paper carries an ICLR 2015 header.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p7.json" data-img="../assets/papers/issue11/p7/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p7-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p7-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 15 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p7-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p6.html">← 上一篇：CDLM-Solver：16步千词的免训练采</a><a class="btn ghost" href="issue11-p8.html">下一篇：生成对抗网络 GAN：用两人博弈估计生成模型 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

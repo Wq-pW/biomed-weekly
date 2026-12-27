@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 3 · 多组学相关降维：给统计新手的 R 指南 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 3</div>
+<section class="paper-hero">
+  <div class="kicker">论文 3 · 生命科学 · 多组学统计</div>
+  <h1>多组学相关降维：给统计新手的 R 指南</h1>
+  <p class="en">A primer on correlation-based dimension reduction methods for multi-omics analysis</p>
+  <div class="badges"><span class="badge area">生命科学与医学</span> <span class="badge gold">适合新手 · 2023</span> <span class="badge">生命科学 · 多组学统计</span> <span class="badge arxiv">arXiv 分区：q-bio.GN</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Tim Downing, Nicos Angelopoulos<br>arXiv preprint arXiv:2303.06975 (2023)<br>arXiv:2303.06975 ｜ 主分区 q-bio.GN ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2303.06975" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2303.06975" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本综述把<strong>单组学、两组学与三个以上组学</strong>的相关性/投影降维方法排成一张可操作的路线图：从 PCA、MDS、NMF、对应分析，到 CCA、共惯量分析、PLS/PLS-DA、JIVE/AJIVE、MFA、广义 CCA、张量分解与相似性网络融合。每一种方法都对应了 R 包与函数，并配了 7 张汇总表与若干示意图。</p>
+<p><strong>它特别适合“生物学强、统计背景弱”的读者。</strong>作者不仅讲“怎么算”，还不断提醒假设、模型选择、过拟合（尤其 PLS-DA）、批次效应与 FAIR 数据治理。可以把本文当作选方法与找 R 包的起点，再用它给出的原始论文深入。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>这篇综述以“早期整合”为主线，按单组学、两组学与三个以上组学三个层次，梳理基于相关性的线性降维方法及其 R 实现，并提醒读者关注标准化、权重、稳定性、过拟合与批次效应。</p>
+<p><strong>【English】</strong>This primer surveys correlation-based linear dimension reduction for one, two, and three or more omic datasets, links each method to R packages, and stresses early integration, normalization, weighting, stability, overfitting, and batch effects.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>七类组学（基因组、调控组、甲基化组、转录组、翻译组、蛋白质组、相互作用组）的数据类型、尺度与误差来源不同，直接拼接会引入偏差；作者因此强调在特征层面的<strong>早期整合</strong>。</li><li>对组学数据降维通常要保留 \(k \ll p\) 个成分，而非少量原始特征；方法分无监督与有监督，可按探索与假设检验互补使用。</li><li>本文聚焦相关性与投影类的线性方法：PCA、MDS、NMF、CA 用于单组学；cPCA、CCA、CIA、PLS、GPA 用于两组学；MFA、mCIA、JIVE、gCCA、TCA、SNF 等用于多组学。</li><li>组学数据高维、稀疏、异质且常带批次效应；样本与特征之比、变量是离散还是连续、是否有分组标签，都会影响方法选择。</li><li>作者面向 R 用户与生物学背景读者，为每种方法对应到 R 包、函数与文献，并在最后给出研究设计与工具选择建议。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li><strong>矩阵分解与 PCA</strong>：把 \(\mathbf{X} \in \mathbb{R}^{n \times p}\) 近似为 \(\mathbf{W}\mathbf{H}\)，如 \(x_{np} = \sum_{k=1}^{K} w_{nk} h_{kp} + \varepsilon_{np}\)；PCA 通过 SVD/特征分解按解释方差排序成分，要求无极端离群值、单峰、线性效应。</li><li><strong>单组学扩展</strong>：sPCA（对协方差 SVD 施加 LASSO）、nsPCA、pPCA/bPCA、kPCA、nlPCA、ICA/IPCA/sIPCA；MDS/PCoA/nMDS/Isomap 用距离或测地距离；NMF 用非负分解并以共识矩阵与共表型相关系数选择 \(K\)。</li><li><strong>两组学</strong>：CCA/rCCA 最大化载荷向量间的相关性（rCCA 加岭惩罚）；CIA 最大化协方差；sPLS 与 PLS-DA 是 PLS 的稀疏/有监督扩展；MANCIE 按相关阈值把主、次特征合并。</li><li><strong>三个以上组学</strong>：MFA 先对各组学做广义 PCA、除以第一奇异值再拼接；mCIA 最大化协方差之和；JIVE/AJIVE 拆成联合、个体、残差变异；rGCCA/sGCCA/DIABLO 与 TCA（Tucker/PARAFAC）分别推广 CCA 与张量分解。</li><li><strong>网络与实践</strong>：SNF 融合各层相似性网络，WGCNA 找相关模块，TDA 用单纯复形；选型时要考虑研究设计、交叉验证、批次校正（sva/limma/ASCA/ARSyN）与 FAIR。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>本文是叙述性综述，没有新实验数据；所谓“结果”是方法比较、表格索引与操作建议（30 页、7 张表、159 条参考文献）。</li><li>NMF 的 \(K\) 需要重复运行（每值 50–200 次）并看共识矩阵的共表型相关系数；PLS-DA 在样本少、特征多时尤其容易过拟合，作者建议交叉验证。</li><li>100 样本四组学演示中，AJIVE 把 DNA、RNA、蛋白结合的联合变异定为 2.5–3.5%，INFg 为 11%；RNA 与蛋白结合个体变异为 83% 与 78%，DNA 与 INFg 为 0%；残差以 DNA（96%）、INFg（89%）为主。</li><li>表7 把方法按单组学、成对、多组学列出；作者建议按研究设计（同一样本分样、重复匹配、来源匹配、重复研究）选方法，并指出 FAIR 对齐、批次效应与软件维护仍是挑战。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>多组学</td><td>Multi-omics</td><td>整合来自同一生物样本的多种组学数据；本文强调至少在特征层面早期组合两种组学，而非事后概念性合并。</td></tr><tr><td>早期整合</td><td>Early integration</td><td>在分别建模前把不同组学数据在特征层面对齐、变换和组合；作者认为这是提取跨组学信息的前提。</td></tr><tr><td>主成分分析</td><td>Principal component analysis (PCA)</td><td>无监督线性降维：按解释方差排序的正交成分。可由 SVD 或协方差矩阵特征分解实现；数据须近似单峰、线性且无极端离群值。</td></tr><tr><td>非负矩阵分解</td><td>Non-negative matrix factorization (NMF)</td><td>把 \(\mathbf{X}_{n \times p}\) 分解为两个非负矩阵的乘积 \(\mathbf{W}_{n \times k}\mathbf{H}_{k \times p}\)；适合非负的组学数据，秩 \(K\) 需借助稳定性选择。</td></tr><tr><td>典型相关分析</td><td>Canonical correlation analysis (CCA)</td><td>用一对载荷向量（典型变量）对两组数据进行线性变换，最大化它们之间的相关性；rCCA 加入岭惩罚以处理 \(p \gg n\)。</td></tr><tr><td>联合与个体变异解释</td><td>Joint and individual variation explained (JIVE)</td><td>把多组学总变异拆为联合、每组学独有与残差三部分，并要求个体成分与联合成分正交；AJIVE 是其基于角度的扩展。</td></tr><tr><td>偏最小二乘判别分析</td><td>Partial least squares discriminant analysis (PLS-DA)</td><td>把已知分组标签纳入 PLS，最大化与分类相关的协方差；它是有监督方法，容易过拟合，需用交叉验证并谨慎解释判别特征。</td></tr><tr><td>Tucker 分解</td><td>Tucker decomposition</td><td>将张量近似为核心张量乘各模态因子矩阵；因子矩阵均正交时称 HOSVD。与之不同的 PARAFAC/CP 不含核心张量，用成对矩阵求和。</td></tr><tr><td>相似性网络融合</td><td>Similarity network fusion (SNF)</td><td>为每种组学构建样本相似性网络，再迭代融合成单一网络；它是基于相关性而非投影的方法，可用 SNFtool 实现。</td></tr><tr><td>批次效应</td><td>Batch effect</td><td>因实验室、平台或试剂等引起的系统误差；作者列出 sva、limma、ASCA、ARSyN、MultiBaC 等校正方法，并建议检查校正不足或过度。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>同一批样本有三个组学数据集，你会如何在 MFA、mCIA、JIVE/AJIVE 与 Tucker 分解之间选择？各方法对“共享变异”“各层独有变异”和“成分数”的处理有什么不同，需要哪些前提？</li><li>若 \(p \gg n\) 且存在很强的批次效应，直接对两个组学数据集做 CCA 会遇到什么问题？请设计一条包含标准化、正则化或稀疏化、交叉验证与批次校正检查的分析路线。</li><li>作者反对事后概念性整合，也反对直接拼接。请结合具体研究设计解释“早期整合”的实际含义，并说明加权方案、数据变换与验证步骤如何影响结论。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This primer reviews correlation-based dimension reduction for multi-omics, aimed at readers with limited statistical background. It organizes methods by one, two, or three or more omic datasets: PCA, MDS, NMF and correspondence analysis for single datasets; CCA, co-inertia analysis, partial least squares and Procrustes methods for pairs; multiple factor analysis, multiple co-inertia analysis, JIVE, generalized CCA, tensor decompositions, and similarity network fusion for higher-order integration. Each method is linked to R packages and functions. The authors emphasize early feature-level integration, normalization and weighting, stability of NMF, overfitting in PLS-DA, cross-validation, batch correction and FAIR data. Worked mCIA and AJIVE examples illustrate how joint, individual and residual variation can be partitioned. This arXiv preprint has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p3.json" data-img="../assets/papers/issue11/p3/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p3-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p3-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 30 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p3-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p2.html">← 上一篇：ENRL：用旁观者细胞做内源阴性对照</a><a class="btn ghost" href="issue11-p4.html">下一篇：mRNA 疫苗：从分子设计到临床转化 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

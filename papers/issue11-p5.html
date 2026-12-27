@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 5 · 把算法写进循环 Transformer 权重 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 5</div>
+<section class="paper-hero">
+  <div class="kicker">论文 5 · 计算机科学 · 大模型算法推理</div>
+  <h1>把算法写进循环 Transformer 权重</h1>
+  <p class="en">Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning</p>
+  <div class="badges"><span class="badge area">计算机科学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">计算机科学 · 大模型算法推理</span> <span class="badge arxiv">arXiv 分区：cs.LG · cs.AI · cs.CL</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Abdelrahman Elsayed, Ahmed Heakl, Abdelrahman Shaker, Fahad Khan, Salman Khan<br>arXiv preprint arXiv:2612.41432 (2026)<br>arXiv:2612.41432 ｜ 主分区 cs.LG ｜ 交叉 cs.AI、cs.CL</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.41432" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.41432" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本提出了一个与主流“训练权重”相反的构造：<strong>让大模型直接把算法的一步写进循环 Transformer 的共享块权重</strong>，再由同一个块按输入规模循环执行。Maze-Hard 上，19,936 个写出权重解出 100% 测试迷宫；同一架构从零做梯度下降只有 0%，即便加宽 16 倍、投入超过最强基线的算力仍是 0%。</p>
+<p><strong>值得读的是“存在”与“可寻”的分离。</strong> 写出一次只花约 19 美元的 token 费用和 39 分钟，却能泛化到 \(100{,}000\times100{,}000\) 的迷宫；作者还把这些权重当作优化与可解释性工具的测试床：归因拼接因 snapping 的零梯度漏掉 87.1% 的必需神经元，积分梯度则能找全。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>让 LLM 用闭式公式把算法步骤写进循环 Transformer 的共享块权重。Maze-Hard 上仅 19,936 个写出权重就解出 100%，同架构梯度下降为 0%；同一块还能泛化到 \(100{,}000\times100{,}000\) 迷宫，并在另外八个基准上达到 100%。</p>
+<p><strong>【English】</strong>An LLM writes a closed-form one-step algorithm into the tied weights of a looped transformer block. The resulting 19,936-weight Maze-Hard model solves 100% of test mazes and generalizes to \(100{,}000\times100{,}000\) grids, while gradient descent on the same architecture finds 0%.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>神经算法推理希望网络在多步执行中保持正确，并外推到训练未见的大输入；LLM 能描述广度优先搜索，却在文本中逐步执行时被一两个错误步骤拖垮。</li><li>既有三条路线各有缺口：程序辅助把执行交给解释器；循环模型靠任务训练得到，但常在大输入上失准且会“过度思考”；构造式/编译式权重多从程序或人工权重出发，LLM 写 Transformer 还多为一层一步、循环次数固定、输入短。</li><li>作者提出的循环权重空间编程先给每个隐数指定含义，再用闭式公式写共享块权重：每个 token 的隐状态在圈与圈之间承载可读的中间量，循环数随输入长度增长，权重因此按构造可解释。</li><li>难点是让数百圈不漂移：训练过的循环模型会累积误差或让隐状态增长。写出的迷宫 Transformer 用精确查找与 snapping 把状态固定在二进制上，再以 \(R=2n\) 圈完成广度优先搜索与路径回溯。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>构建协议：单个 Claude Code 会话（Claude Opus 5.5）接收任务、架构与规则，用代码为每个权重写下闭式公式，不允许梯度或对标签拟合；以 DEV（通常为官方训练集）检查，最多 20 次 DEV 运行；测试隐藏且只跑一次。写出的块须在 \(R\)、\(2R\)、\(4R\) 圈给出相同答案。</li><li>循环架构：token 表示 = 字符嵌入 + 位置嵌入；块为无归一化的解码器层（多头注意力后接 ReLU MLP），同一权重循环 \(R\) 次，末端线性读出取分数最高的字符。</li><li>两项数值构造：精确查找令目标 token 的注意力分数为 0、其他至多 −100，softmax 后目标权重至少 \(1-ne^{-100}\)；snapping 用 \(\tau(z)=\mathrm{ReLU}(z)-\mathrm{ReLU}(z-1)\) 把激活压回 0/1，并把应为 1 的预激活置于至少 1.5、应为 0 的至多 −0.5，留出 0.5 余量。</li><li>迷宫状态与算法：每格 35 个隐数 = 7 个格子描述 + 8 个搜索状态（距离 mod 3 独热、四个方向指针、路径标志）+ 20 项缓冲区。注意力从上下左右复制邻居的 5 个搜索标志，MLP 更新状态；先从终点做距离波，再沿指针从起点回溯，\(R=2n\)。</li><li>其余八个基准（Sudoku-Extreme、Tower of Hanoi、GraphWalks、BBH、BBEH、CLRS-Text、SATLIB、PlanBench）由新的 builder 会话写出，沿用同一块循环、可解释隐数与闭式权重的模式。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>Maze-Hard：写出的 Transformer 有 19,936 权重（922 非零），解出 1,000/1,000 测试迷宫（100%）；LDT 用 90 倍权重得 99.8%，最强文本 LLM 为 94%。权重上限压到 1K 仍 100%，最紧仅 928 权重，比 LDT 少约 1,900 倍。</li><li>梯度下降阶梯：同架构全随机训练 0%，给出 query/key 45.4%，给出全部注意力 97.7%（还需每圈取整，否则 0%）。第一级单圈能算对 88%–99% 的格子变化却仍解不出；最宽模型训练 1,690 PFLOPs 仍为 0%。</li><li>泛化：构建者在 \(45\times45\) 内验证，同一块权重配合公式扩展的位置嵌入和 \(R=2n\) 解到 \(100{,}000\times100{,}000\)（100 亿格、路径 119,395 步）；训练模型从 \(60\times60\) 起解出率为 0%。汉诺塔、图搜索、奇偶、推理链四个可控基准上写出模型全为 100%。</li><li>九个基准全部 100%；每个写出模型的 token 成本为 1–37 美元（Maze-Hard 为 18.71 美元、39 分钟），Claude Opus 5.5 文本答 Maze-Hard 至多 50%、每次约 0.29 美元。长输出也泛化：汉诺塔 20 盘、超过 100 万步。</li><li>可解释性：三个 LLM 仅从权重（含随机旋转）在 11 个设计问题上全对；86 个 MLP 神经元中 62 个必需，归因拼接只找到 12.9%，积分梯度找全。改 4/6/72 个权重可改起点、穿墙与方向优先级，各变体在新规则下 100% 正确。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>循环权重空间编程</td><td>Looped weight-space programming</td><td>LLM 用闭式公式把算法的一个步骤写进循环 Transformer 的共享块权重；块按输入规模循环 \(R\) 次，无需任务训练。</td></tr><tr><td>循环 Transformer</td><td>Looped transformer</td><td>同一权重绑定块被反复应用 \(R\) 次的 Transformer；本文迷宫模型的 \(R=2n\)，更大输入得到更多计算。</td></tr><tr><td>精确查找</td><td>Exact lookup</td><td>把注意力分数设为 0（目标）与至多 −100（其他），使目标在 softmax 后权重至少 \(1-ne^{-100}\)；位置嵌入中的坐标、平方范数与常数 1 用来实现位置偏移的二次距离。</td></tr><tr><td>数值吸附</td><td>Snapping</td><td>用 \(\tau(z)=\mathrm{ReLU}(z)-\mathrm{ReLU}(z-1)\) 把激活压回 0/1；写出权重给 0.5 余量，使小误差不跨圈累积。</td></tr><tr><td>Maze-Hard</td><td>Maze-Hard benchmark</td><td>\(30\times30\) 迷宫的算法基准，含 1,000 个训练与 1,000 个测试迷宫；答案标出任意一条最短路径即算解出。</td></tr><tr><td>35 维格子隐状态</td><td>35-number cell hidden state</td><td>每格 35 个隐数：7 个格子描述、8 个搜索标志与 20 个邻域缓冲区；描述含常数 1、行列、\(r^{2}+c^{2}\) 与墙/起点/终点三个标志。</td></tr><tr><td>权重上限构建</td><td>Weight-capped build</td><td>给 builder 施加总权重上限（从 40K 压到 1K）；五个新会话都得到 100% 模型，最紧的写出模型只有 928 个权重。</td></tr><tr><td>三级可训练性阶梯</td><td>Three-level trainability ladder</td><td>固定写出架构、只训练随机化的剩余权重：全随机 0%，给 query/key 45.4%，给全部注意力 97.7%；还揭示单圈正确但长程失败。</td></tr><tr><td>归因拼接</td><td>Attribution patching</td><td>用 gate=1 的梯度估计神经元影响的常用方法；因 snapping 的微小扰动梯度为零，在迷宫模型中只找到 12.9% 的必需神经元。</td></tr><tr><td>积分梯度</td><td>Integrated gradients</td><td>把神经元从开启到关闭沿 20 个 gate 值积分归因，能跨越 snapping 的阶跃；本文中找到 62 个必需神经元中的全部。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>在 Maze-Hard 的 100% 与梯度下降 0% 之间，至少有哪些可能的解释：优化难度、snapping 造成的零梯度、注意力路由难以学习，还是训练预算与数据？你会如何设计进一步实验来区分它们？</li><li>写出权重泛化到 \(100{,}000\times100{,}000\) 迷宫，依赖用同一公式扩展位置嵌入、增加循环数并使用 64 位。若固定位置嵌入、只增加循环，结论会如何变化？这对“相同块权重”的泛化主张意味着什么？</li><li>作者只用一个 LLM（Claude Opus 5.5）写所有权重，且部分早期 brief 含设计提示。换用不同模型、去掉提示，或让模型不知道这些基准时，哪些结果最可能改变？哪些结论仍然成立？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Elsayed, Heakl and colleagues introduce looped weight-space programming: an LLM writes closed-form weights for one shared transformer block so that each loop performs one step of a known algorithm. On Maze-Hard, a written transformer with 19,936 weights solves 100% of test mazes, while gradient descent on the same architecture solves 0%, even for a 16× wider model trained with more compute. Exact-lookup attention and ReLU-difference snapping keep binary states stable for hundreds of loops, letting the same maze block solve 100,000×100,000 grids that were never used during construction. The recipe reaches 100% on nine benchmarks for 1–37 USD in tokens, and the written weights serve as ground-truth testbeds for interpretability methods and weight editing. This arXiv preprint (arXiv:2612.41432v1, cs.LG) has not been peer reviewed; its reliance on a known algorithm and a single builder LLM limits the claims.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p5.json" data-img="../assets/papers/issue11/p5/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p5-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p5-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 29 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p5-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p4.html">← 上一篇：mRNA 疫苗：从分子设计到临床转化</a><a class="btn ghost" href="issue11-p6.html">下一篇：CDLM-Solver：16步千词的免训练采 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

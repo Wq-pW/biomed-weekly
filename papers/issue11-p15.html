@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 15 · NISQ 时代：量子计算的潜力与边界 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 15</div>
+<section class="paper-hero">
+  <div class="kicker">论文 15 · 物理学 · 量子计算</div>
+  <h1>NISQ 时代：量子计算的潜力与边界</h1>
+  <p class="en">Quantum Computing in the NISQ era and beyond</p>
+  <div class="badges"><span class="badge area">物理学</span> <span class="badge gold">适合新手 · 2018</span> <span class="badge">物理学 · 量子计算</span> <span class="badge arxiv">arXiv 分区：quant-ph · cond-mat.str-el</span></div>
+  <p class="meta-line" style="margin:10px 0 0">John Preskill<br>arXiv preprint arXiv:1801.00862 (2018)<br>arXiv:1801.00862 ｜ 主分区 quant-ph ｜ 交叉 cond-mat.str-el</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/1801.00862" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/1801.00862" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这是一篇由量子信息领域领军学者 John Preskill 撰写的里程碑式综述，也是“NISQ”（Noisy Intermediate-Scale Quantum，噪声中等规模量子）一词的出处。它讨论的不是某一台量子计算机的跑分，而是一个更根本的问题：在量子比特只有 50–100 个、量子门有噪声、尚不能使用完整量子纠错的阶段，量子计算究竟能做什么，又不能在短期内兑现什么。</p>
+<p>文章把“量子优越性”与“有用加速”区分开，逐一检视量子优化、量子退火、量子机器学习、矩阵求逆、半定规划与量子模拟等方向。对新手而言，它提供了一张理解新闻标题所需的概念地图；对进阶读者，它为每一种乐观预期标注了隐含假设、输入／输出瓶颈与纠错开销，是练习证据校准的极佳读本。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>NISQ 是约 50–100 个（至几百个）含噪量子比特、尚无完整量子纠错保护的阶段。Preskill 认为：它可用于探索多体量子物理并试验混合算法，但近期有用加速尚无保证，也不会单靠 100 个量子比特改变世界；真正具变革性的容错计算仍需长期努力。</p>
+<p><strong>【English】</strong>In this perspective, John Preskill defines the NISQ (noisy intermediate-scale quantum) era as a stage of roughly 50–100, up to a few hundred, noisy qubits without full quantum error correction. He argues that near-term devices may probe many-body quantum physics and test hybrid algorithms, but useful speedups remain unproven. NISQ is a step toward, not a substitute for, fault-tolerant quantum computing.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>普通数字计算机用经典比特存储信息；量子计算机的基本信息单元是量子比特（qubit），可由单个原子、电子、光子或极低温超导电路承载。多个量子比特可处于高度纠缠态，其信息主要存在于整体关联中，而不是各部分独立可读的内容里。</li><li>经典计算机很难模拟高度纠缠的多粒子系统：完整描述仅几百个量子比特的全部关联，或许就需要比可见宇宙原子总数还多的经典比特。作者给出三条相信量子计算强大的理由：特定量子算法（如因数分解）、复杂性理论中的采样论证，以及至今没有已知的经典算法能高效模拟量子计算机；但量子能力并非无限，NP 难问题未必能手到擒来。</li><li>在作者写作的 2018 年，最佳两比特门的单门错误率仍高于 0.1%，测量错误、门速度、比特连接性和制造良率也因平台而异；超导门更快，离子阱测量更准。按粗略估算，约 1000 个两比特门后噪声就会淹没信号。量子纠错可保护信息，但每个逻辑比特需要许多额外物理比特，短期内无法普及。</li><li>量子计算只是量子信息科学的一支。抗量子密码、量子密钥分发与量子网络、可认证随机性扩展和量子传感都与量子技术相邻，也共享精密操控与噪声挑战；作者把它们列为本文不展开的主题，并强调量子优越性演示不等于有商业用途的量子加速。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>概念界定与基准校准：NISQ 指约 50–100 个（至几百个）含噪量子比特、暂不使用完整纠错的设备，近期量子计算机很可能是大多数用户经云端访问的专用设备。谈“加速”时，作者坚持与完成同一任务的最佳经典硬件和最佳经典算法比较，并提醒经典计算本身仍在进步。</li><li>把不同主张分层：量子优越性只要求某项任务在经典上足够难，不管有无用处；商业应用则必须有用。作者分别检视优化、退火、机器学习、线性代数等路线的任务定义、最坏情况复杂度、输入／输出假设与实际硬件预算，拒绝把远期可能性当作近期成果。</li><li>用混合算法与启发式探索作近期路径：以 QAOA 和 VQE 的“量子制备与测量—经典优化器调参—再制备”循环为典型，并类比线性规划单纯形法与深度学习，认为硬件试验可先催生有效启发式、理论解释可能滞后。作者也讨论量子退火、抗噪线路、模拟式与数字式量子模拟，把噪声韧性视为纠错成熟前的设计原则。</li><li>以纠错开销检验可扩展性：量子退火器的 2000 个物理比特不能直接等同于通用门模型量子计算机；无噪声绝热等价论证也不自动适用于含噪设备。作者强调从约百个物理比特走向能保护数千逻辑比特所需的数百万物理比特构成“量子鸿沟”，主张持续降低门错误率、开展小型纠错码实验并发展噪声缓解与验证。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>总体判断：NISQ 是探索多体纠缠物理与测试算法的新机会，也是通往更强量子技术的台阶；100 个量子比特不会立刻改变世界。作者对几十年尺度的潜在影响乐观，却认为近期五到十年的商业潜力远不能同样确定。</li><li>硬件与噪声约束：当时最佳两比特门错误率高于 0.1%；按作者自称“天真”的估算，约 1000 个两比特门后噪声淹没信号，近期实验大致面向约 100 个量子比特、电路深度小于 100（且可能远小于 100）。“约 1000 个门”只是量级估计，低深度、可容忍的读出误差与错误衰减可带来一定噪声韧性，但抗噪设计也可能让电路更易被经典模拟。</li><li>近期加速主张仍无定论：QAOA 与 VQE 的混合循环是具体可试的路线，但作者说没人知道能否胜过成熟经典算法；D-Wave 2000Q 有 2000 个量子比特，却是专用退火器，缺少令人信服的速度优势证据，现有应用多为 stoquastic，非 stoquastic 退火器尚待检验。</li><li>有条件的量子线性代数加速：HHL 对稀疏、条件良好的 \(N\times N\) 矩阵与 QRAM 中编码的向量 \(|b\rangle\)，可在 \(O(\log N)\) 时间输出近似态 \(|A^{-1}b\rangle\)，但单次测量信息有限，经典数据载入成本可能抵消优势，且作者认为它在 NISQ 时代不可行。量子推荐算法原称相对当时最佳经典方法指数加速，但作者补记：Tang 的量子启发式经典算法以 \(O(\mathrm{poly}(k)\mathrm{polylog}(mn))\) 时间完成同任务，故原主张未成立；半定规划的 \(\mathrm{polylog}(N)\) 加速则依赖与输入矩阵线性组合对应的热吉布斯态能否高效制备。</li><li>量子模拟与长期路线：精确模拟大分子、奇异材料的远景要等纠错成熟，但高度纠缠多体系统的动力学是量子计算机最自然的用武之地，约 100 个含噪量子比特或可助益量子混沌研究。模拟式量子模拟器已在研究中发挥作用，终将被数字式通用模拟器超越；跨越到容错需要数百万以上物理比特、数十年持续努力与更高精度量子门。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>NISQ</td><td>Noisy Intermediate-Scale Quantum</td><td>噪声中等规模量子。文中指约 50–100 个（可能到几百个）量子比特、量子门有噪声且尚无完整量子纠错保护的阶段；其设备被定位为探索工具与迈向更强量子技术的台阶。</td></tr><tr><td>量子比特</td><td>Qubit</td><td>量子计算机的基本信息单元，可由原子、电子、光子或超导电路承载。多个量子比特可高度纠缠，使系统的信息主要编码在整体关联中；比特数、门错误率、测量与连接性须共同评估。</td></tr><tr><td>量子纠缠</td><td>Quantum entanglement</td><td>量子系统各部分之间不同于日常经验的强关联。按文中的“100 页量子书”类比，逐页读取只见乱码，须对多页作集体观测；纠缠是量子复杂性与量子纠错的共同基础。</td></tr><tr><td>量子纠错</td><td>Quantum error correction</td><td>把量子信息编码进高度纠缠的逻辑态，使环境每次只作用于局部也无法读取或破坏信息。它能扩展可靠计算，但需要许多额外物理量子比特和门；作者认为完整纠错在近期的 NISQ 设备上不现实。</td></tr><tr><td>量子优越性</td><td>Quantum supremacy</td><td>指量子设备完成现有或可轻易预见的经典设备无法完成的任务，不论该任务是否有用。作者把它与有商业价值的量子加速分开，并提醒含噪设备输出难以验证；它是进展里程碑，不是近期实用性的保证。</td></tr><tr><td>量子随机存取存储器</td><td>Quantum random access memory (QRAM)</td><td>将经典数据简洁编码为量子态、供量子算法访问的设想。把含 \(N\) 个分量的向量编码进 \(\log N\) 个量子比特看似高效，但把大量经典数据装入 QRAM 的成本可能抵消算法加速；输出测量也是瓶颈。</td></tr><tr><td>量子近似优化算法</td><td>Quantum Approximate Optimization Algorithm (QAOA)</td><td>面向经典组合优化问题的混合量子—经典启发式：量子处理器制备并测量态，经典优化器据此调整制备参数，循环至可提取近似解。作者把它列为值得试验的近期路线，但强调尚无胜过最佳经典算法的保证。</td></tr><tr><td>变分量子本征求解器</td><td>Variational Quantum Eigensolver (VQE)</td><td>使用与 QAOA 同类混合循环来寻找多粒子量子系统（如大分子）低能态的方法：用量子处理器制备参数化态并测量，由经典优化器更新参数。其在 NISQ 硬件上的优势同样仍待证明。</td></tr><tr><td>量子退火</td><td>Quantum annealing</td><td>以不同于量子电路的方式求解优化问题的专用硬件路线，被视为绝热量子计算的含噪版本。D-Wave 2000Q 有 2000 个量子比特，但不是通用门模型计算机；无噪声绝热等价论证不能直接保证含噪退火器的速度优势或可扩展性。</td></tr><tr><td>HHL 算法</td><td>Harrow–Hassidim–Lloyd algorithm</td><td>求解线性系统的量子算法。对足够稀疏、条件良好的 \(N\times N\) 矩阵 \(A\)，把向量 \(|b\rangle\) 编码于 QRAM 后，可在 \(O(\log N)\) 时间输出近似态 \(|A^{-1}b\rangle\)；但输入输出均为量子态，经典数据的装入成本可能抵消指数优势，作者认为 NISQ 时代难实现。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>作者把“量子优越性”与“有用的量子加速”区分开。假设某设备宣称用 50–100 个量子比特在某采样任务上超过一台笔记本电脑，却不能证明超过最好的经典超级计算机，也未展示实际用途。你会要求哪些基准、经典模拟与输出验证证据，才能判断它更接近科学里程碑还是商业突破？</li><li>为什么“增加量子比特数”不足以让 NISQ 设备自然跨入容错时代？请从门错误率、电路深度、测量与连接性，以及纠错所需的物理量子比特开销四方面，解释作者为何用“量子鸿沟”形容从约百个物理比特到数百万物理比特的跃迁。</li><li>从 QAOA/VQE、量子退火、量子机器学习、HHL 或半定规划中任选一个方向：它声称的量子优势依赖哪些输入、输出或硬件假设？若要区分“量子硬件规模增长”与“真正有用的加速”，你会怎样设置经典基线、任务基准与公平的复杂度／资源比较？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This 2018 perspective by John Preskill introduces and defines the noisy intermediate-scale quantum (NISQ) era: devices with roughly 50 to 100, perhaps a few hundred, noisy qubits that lack full quantum error correction. Preskill argues that such devices will be useful testbeds for many-body quantum physics and hybrid quantum-classical algorithms, including QAOA and VQE, but that useful speedups over the best classical methods remain unproven. He examines quantum annealing, noise-resilient circuits, quantum machine learning, matrix inversion, semidefinite programming, and quantum simulation, emphasizing input-output bottlenecks and demanding hardware assumptions. NISQ machines may offer tantalizing demonstrations, yet they are not expected to change the world by themselves. Continuing to reduce gate errors and advancing error correction are essential steps toward the much more distant fault-tolerant quantum computing era.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p15.json" data-img="../assets/papers/issue11/p15/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p15-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p15-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 20 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p15-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p14.html">← 上一篇：从关联认证量子理论：单次网络实验的完整量子子</a><a class="btn ghost" href="issue11-p16.html">下一篇：Fisher 信息、量子几何张量与纯态几何 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

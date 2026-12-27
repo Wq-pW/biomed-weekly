@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 6 · CDLM-Solver：16步千词的免训练采样器 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 6</div>
+<section class="paper-hero">
+  <div class="kicker">论文 6 · 计算机科学 · 扩散语言模型</div>
+  <h1>CDLM-Solver：16步千词的免训练采样器</h1>
+  <p class="en">CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps</p>
+  <div class="badges"><span class="badge area">计算机科学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">计算机科学 · 扩散语言模型</span> <span class="badge arxiv">arXiv 分区：cs.LG · cs.AI</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Mingzhi Zhang, Weijian Luo, Tianyang Hu, Jun S. Liu<br>arXiv preprint arXiv:2612.41338 (2026)<br>arXiv:2612.41338 ｜ 主分区 cs.LG ｜ 交叉 cs.AI</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.41338" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.41338" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本研究一个容易被忽略的问题：<strong>采样器会不会浪费预训练扩散语言模型已经学到的知识</strong>。作者给出一个很小的反例——模型匹配每个位置的边缘分布，却把 10% 的概率分给不匹配的 token 对；把概率流 ODE 积得再准，也只会把这种错误更忠实地复现。</p>
+<p><strong>值得读的是诊断与干预的闭环。</strong>作者从一个可解析的双 token 模型出发，导出“反馈乘子越过 1 才出现选择性放大”的判据，再用它定位承诺窗口；随后用噪声票撤回与组合投影分别处理副作用。另一方面，作者也坦率报告独立样本更相似（Self-BLEU 翻倍）与文档级连贯性几乎不变，适合关心扩散语言模型采样、ODE 求解器与文本评估指标的读者。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>CDLM-Solver 是免训练采样器：用 lead 外推预测变化以强化位置间反馈，把评估集中在承诺窗口内，并用噪声票撤回与组合投影抑制初始噪声和过度复制的副作用。16 次 NFE 可在 LangFlow-OpenWebText 生成 1024 token，较 1024 步原生快 \(45\times\)，生成困惑度降低 33–57%。</p>
+<p><strong>【English】</strong>CDLM-Solver is a training-free sampler for continuous diffusion language models that strengthens cross-position feedback by extrapolating changes in the denoiser&#x27;s predictions with a lead H, concentrates evaluations in a measured commitment window, and corrects the amplified noise vote and excessive copying. At 16 NFEs it generates 1024 tokens on LangFlow-OpenWebText 45x faster than 1024-step native sampling while reducing generative perplexity by 33–57% across four settings.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>连续扩散语言模型（CDLM，如 LangFlow 与 FLM）把整段 token 序列表示为每位置一个连续向量并迭代去噪；每步可并行修改所有位置，因此 NFE 不必随序列长度增长。</li><li>推理采样通常沿概率流 ODE 积分（DDIM 更新）。提高步数、蒸馏少步学生是提高效率的主流路线，但作者发现无草稿流采样从 1024 步增到 4096 步，LM1B 的 Gen-PPL 变化最多 0.1。</li><li>模型信念可能低估 token 间依赖：表 2 中 new york 与 san diego 各 40%、两个错配对各 10%，一旦给定 new，york 的概率是 diego 的四倍；精确 ODE 无法把这种依赖“积”出来。</li><li>在自回归模型中，引导与解码策略说明采样器可以偏离模型分布来提升质量；CDLM 的 LangFlow 原生采样器用上一步预测作草稿（rolling SC），已有跨位置通道，但如何放大这一反馈尚未被系统研究。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>普通外推：\(q_{k}=\hat{x}_{k}+g_{k}(\hat{x}_{k}-\hat{x}_{k-1})\)，\(g_{k}=(H+h_{k}/2)/(\lambda_{k}-\lambda_{k-1})\)；lead \(H\ge0\) 为额外外推距离，\(H=0\) 退化为 DPM-Solver++ (2M) 的中点目标。状态更新式 (4) 与流更新同形，只换目标，故每步仍只 1 次 NFE，不增加训练。</li><li>稳定性分析：令 \(w_{k}=\bar{x}_{k}-\gamma_{h}\hat{x}_{k-1}\)、\(\gamma_{h}=(1-e^{-h})(H/h+1/2)\)，得到冻结映射 \(T(\bar{x})=w+\gamma_{h} F(\bar{x},\lambda)\)。命题 1 给出 \(DT=\gamma_{h} J=\gamma_{h} e^{2\lambda}\Sigma\)：沿 \(\Sigma\) 特征值 \(s\) 的方向，乘子大于 1 则增长；双位置 \(p=0.8\) 时 \(1&lt;\mu&lt;4\) 才只放大相容对。</li><li>承诺窗口：\(\lambda_{\rm ref}\) 取中位 Rayleigh 商首达 \(1/H\) 的噪声水平，\(\lambda_{\rm end}\) 取其后同位置贡献 \(\langle v,J_{\rm diag}v\rangle/\langle v,Jv\rangle\) 首达 0.5 的探针；用无草稿流轨迹作探针，幂迭代估 \(\hat\rho\)，Tweedie 公式估 \(J_{\rm diag}\)。窗口内均匀布点，起点直接用 \(z_{1}=\sigma_{\rm on}\varepsilon_{0}+\alpha_{\rm on}\mu_{0}\) 跳过之前的评估。</li><li>噪声票撤回：式 (6) 把 \(\dot{\hat{x}}\) 拆为噪声票、重加权已写部分与状态响应；按 \(a_{k,i}(x)=\langle\sigma_{k}\varepsilon_{0,i},e(x)\rangle\) 从对数概率减去 \(\kappa r_{k}c_{1}(\lambda_{k})a_{k,i}(x)\) 并归一化（LangFlow），再用式 (7)(8) 的 state-only 外推折扣噪声票增量。</li><li>组合投影：以模型自身无草稿流样本按平均熵 \(\bar{H}\) 记录的 \(m^<em>(\bar{H})\) 为复制预算；若 \(m&gt;m^</em>\)，所有位置共享 \(\beta\) 做 \(p_{i}&#x27;(x)\propto p_{i}(x)e^{-\beta\mathbf{1}[x\in S_{i}]}\)（式 9）。七类集合含全局/局部复制、bigram 续接、高频 token、句界、head 1k/10k；最后依次做温度缩放、撤回、投影，并把修正后的 \(\hat{x}_{k}\) 作下一步草稿。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>主结果（表 5/6）：LangFlow 16 NFE 在 OpenWebText 为 Gen-PPL 18.8 @ 熵 5.58、LM1B 31.6 @ 4.39，优于 1024 步原生的 38.6 @ 5.29 与 73.0 @ 4.30；L20Z 上 16 NFE 用时 2.14 s 对 138.2 s，H200 双编译下提速 45 倍。</li><li>四组设定、三个 NFE 预算下 CDLM-Solver 的 Gen-PPL 都是最低；16 NFE 时相对最佳免训练基线降低 1.7–5.3 倍，FLM 上低于其 flow-map 学生，并迁移到 Internal A/B（16 NFE 为 18.4/22.4）与 Block-CDLM。</li><li>消融：去掉 lead 使 LM1B 的 16-NFE Gen-PPL 从 31.6 升到 39.4、去掉撤回升到 46.8；无组合投影时 Gen-PPL 降到 2.6 但熵塌缩到 2.33，属于重复塌缩而非质量提升；16 NFE 均匀网格 79.0 vs 承诺窗口 31.6。</li><li>质量与代价：盲测偏好我们 155:2（LM1B）与 128:15（OWT），对 GPT-2 small 为 129:21；但全文比较中真实文本 190:1 胜出，Self-BLEU 由 0.121 升至 0.244–0.245，全文 coverage 由 0.613 降到 0.281–0.305；改进集中在词与句，文档级连贯性变化很小。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>CDLM-Solver</td><td>Continuous Diffusion Language Model Solver</td><td>本文的免训练采样器：外推预测变化（lead）强化位置间反馈，把评估集中在承诺窗口，并以噪声票撤回与组合投影修正副作用。</td></tr><tr><td>概率流 ODE</td><td>Probability-flow ODE</td><td>把带噪分布从高噪声输运到低噪声的确定性常微分方程；流采样沿它积分，式 (1) 的 DDIM 更新是其离散形式。</td></tr><tr><td>信念</td><td>Belief</td><td>固定去噪规则下，初始高斯噪声经概率流 ODE 与读出映射所诱导的完整文本分布；作者用“模糊信念”指低估位置依赖的信念。</td></tr><tr><td>lead</td><td>Lead \(H\)</td><td>外推强度：把预测变化按 \(g_{k}\) 外推到下一步中点之外 \(H\) 个 \(\lambda\) 单位；\(H=0\) 时回到 DPM-Solver++ (2M) 的中点目标。</td></tr><tr><td>反馈乘子</td><td>Feedback multiplier</td><td>冻结映射 \(T\) 在 \(\Sigma\) 特征方向上的放大因子 \(\gamma_{h}e^{2\lambda}s\)；大于 1 的扰动增长、小于 1 的衰减，最大乘子为 \(\gamma_{h}\rho(J)\)。</td></tr><tr><td>承诺窗口</td><td>Commitment window</td><td>把网络评估集中的噪声区间 \([\lambda_{\rm on},\lambda_{\rm end}]\)：起点由 \(H\rho(J)=1\) 的交叉给出，终点由同位置贡献首次达到 0.5 的探针给出。</td></tr><tr><td>噪声票</td><td>Noise vote</td><td>式 (6) 第一项 \(c_{1}&#x27;\sigma\varepsilon_{0}\)：\(\lambda\) 增大使固定初始噪声在预测中的权重上升，形成看似“偏好”的贡献。</td></tr><tr><td>噪声票撤回</td><td>Noise-vote withdrawal</td><td>用对齐度 \(a_{k,i}(x)=\langle\sigma_{k}\varepsilon_{0,i},e(x)\rangle\) 对 token 对数概率减项并归一化；只用于 LangFlow，FLM 改用校准的标签敏感度曲线。</td></tr><tr><td>组合投影</td><td>Composition projection</td><td>以模型自己无草稿流样本统计的 \(m^*(\bar{H})\) 为上限，用共享 \(\beta\) 的指数降权把平均复制质量压回预算；同时对七类集合依次施加。</td></tr><tr><td>Self-BLEU</td><td>Self-BLEU</td><td>生成集合内样本之间 2–4-gram 精度的重叠度，越高越相似；LangFlow-OpenWebText 上由原生 0.121 升到 16–32 NFE 的 0.244–0.245。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>论文用双位置玩具模型推出 lead 与反馈乘子，但其理想化假设（等范数嵌入、精确后验、冻结 \(w\) 与 \(\lambda\)）在真实模型中并不成立。你会如何设计实验检验这些判据的适用边界？</li><li>16 NFE 下 Gen-PPL 与熵都改善，但 Self-BLEU 翻倍、全文 coverage 大幅下降。应当如何权衡这些指标？如果你是作者，会否改变调参目标或报告方式？</li><li>窗口、先验均值、组合曲线、标签敏感度与七类集合都来自模型自身在开发数据上的测量。换一个全新的 CDLM，哪些量可直接复用、哪些必须重新校准？这套“自校准”流程有何潜在风险？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>CDLM-Solver is a training-free sampler for continuous diffusion language models. Its diagnosis is that a model may understate dependencies between positions, so even exact probability-flow integration produces incompatible but individually plausible tokens. The method extrapolates changes in the denoiser&#x27;s predicted mean with a lead H, strengthening feedback across positions; a local stability analysis, where the multiplier is gamma_h e^{2 lambda} times posterior covariance, identifies a narrow commitment window in which evaluations are concentrated. Noise-vote withdrawal discounts the contribution of the fixed initial noise, and a composition projection calibrated on the model&#x27;s own flow samples limits excessive copying. On LangFlow and FLM over LM1B and OpenWebText, 16 evaluations generate 1024 tokens and reduce generative perplexity by 33–57% versus 1024-step native sampling, with higher entropy in three of four settings. Gains are strongest at word and sentence level; document-level coherence changes little and cross-sample similarity increases. The work is an arXiv preprint and has not been peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p6.json" data-img="../assets/papers/issue11/p6/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p6-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p6-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 61 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p6-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p5.html">← 上一篇：把算法写进循环 Transformer 权重</a><a class="btn ghost" href="issue11-p7.html">下一篇：Adam：自适应矩估计的随机优化 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

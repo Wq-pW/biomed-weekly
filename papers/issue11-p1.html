@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 1 · EPI-250K：25 万小时 EEG 基础模型 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 1</div>
+<section class="paper-hero">
+  <div class="kicker">论文 1 · 生命科学 · 脑电与医学 AI</div>
+  <h1>EPI-250K：25 万小时 EEG 基础模型</h1>
+  <p class="en">An EEG foundation model trained on 250,000 hours of clinical recordings from a single epilepsy center</p>
+  <div class="badges"><span class="badge area">生命科学与医学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">生命科学 · 脑电与医学 AI</span> <span class="badge arxiv">arXiv 分区：cs.LG · q-bio.NC</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Maximilian Kalcher, Mario Tachikawa, Murezi Capaul, Kristina Koenig, Debora Ledergerber, Mehmet Fatih Yanik et al.<br>arXiv preprint arXiv:2612.38557 (2026)<br>arXiv:2612.38557 ｜ 主分区 cs.LG ｜ 交叉 q-bio.NC</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.38557" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.38557" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本回答一个很具体的问题：<strong>单中心积累的临床 EEG 能否撑起一个通用基础模型</strong>。作者用一间癫痫中心 22 年、251,947 小时、8,352 名患者的记录，训练了一个不含 EEG 专用分词器的通用 Hiera 层级视觉 Transformer；六个脑区平均通道各自编码，用头皮坐标做位置编码，再以 JEPA 潜变量预测、前后对比项与 SIGReg 正则联合预训练。所有评估都冻结编码器、只拟合线性探针，并在 21 项预训练未见过的公共任务上比较。</p>
+<p><strong>更值得读的是数据侧的对照。</strong>作者向语料加入 50,000 小时由整流流模型编辑生成的阵发性 EEG，并与过采样同一批真实事件对照，以判断增益来自暴露次数还是多样性。结果在癫痫发作上两者相当，在事件与精神分裂症上生成更好（但仍属初步）；同时报告了更少的患者身份泄漏、对单电极的稳健性，以及六区平均、单中心、仅单极导联等限制。对关心 EEG 基础模型、临床数据规模与合成数据配方的人，这是一篇方法与证据边界都交代得很清楚的预印本。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>EPI-250K 在单一癫痫中心约 25 万小时 EEG 上预训练通用 Hiera；冻结评估在 21 项公共任务上平均略胜 REVE，少电极与低身份泄漏突出，50,000 小时生成阵发性 EEG 可改善发作辨别。</p>
+<p><strong>【English】</strong>EPI-250K is a generic Hiera vision transformer pretrained on about 250,000 hours of clinical EEG from a single epilepsy center; frozen linear probing on 21 unseen public tasks slightly exceeds REVE, retains accuracy with one electrode, leaks less patient identity, and adding 50,000 generated paroxysmal hours improves seizure discrimination.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>EEG 是癫痫诊断与治疗规划的主要工具，但判读耗时、专家稀缺且一致性有限：发作与发作间期放电的专家一致性约为 0.58 与 0.49。</li><li>单任务 AI 已很强（SpikeNet2 AUROC 0.973，SCORE-AI 达到专家水平），却依赖大量任务标签且难以迁移；基础模型希望用一个表示服务多种任务。</li><li>现有 EEG 基础模型的限制包括：公开最大预训练语料约 61,000 小时且需多中心汇聚，许多模型依赖 EEG 专用分词器或结构，预训练与测试数据还可能重叠。</li><li>临床 EEG 的阵发性事件（发作与癫痫样放电）占比极小却承载主要诊断权重；无标签预训练容易忽略它们。合成数据在语言、视觉与医学中已有用，但在 EEG 预训练中是否有效尚待检验。</li><li>本文的候选方案：通用层级视觉 Transformer（Hiera）加按通道独立编码与三维头皮坐标位置编码，避免 EEG 专用架构；用整流流生成器编辑真实事件，合成阵发性 EEG。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>语料与预处理：2003–2025 年瑞士癫痫中心 251,947 小时、8,352 名患者，250 Hz；按额、中央、左颞、右颞、顶、枕归并为 6 条脑区平均通道（眼电、心电仅供生成）；随机 5/15/30 秒窗口，零填充至 8,000 点。</li><li>架构：Hiera 层级视觉 Transformer，4 阶段深度 2/3/16/3、宽度 96/192/384/768，编码器 50.5M 参数（含预训练头约 112M）；输入 125 采样 patch；每条通道单独编码、加三维傅里叶坐标编码，再对各通道嵌入取平均。</li><li>预训练目标：JEPA 潜变量预测（8 个 4 秒 mask 单元中随机选 2 个，以 EMA 编码器为目标）、前后部电极视图的 InfoNCE 对比项、SIGReg 防坍缩正则，权重 1/1/0.3；约 200,000 步，4 块 GH200，全局批 2,048，bf16。</li><li>合成数据：20 倍潜空间压缩的 EEG 编解码器（每 30 秒 8 通道压到 \(4\times 375\)，约 13 dB SI-SDR）加 512 维 12 层整流流 Transformer；用 SDEdit 以编辑强度 0.5 变换 64,290 个真实阵发性事件，每个约 93 个变体，共 600 万窗口、50,000 小时，按 8 倍名义权加入。</li><li>评估：冻结权重加逻辑回归；21 项公共任务（16 项 NeuralBench-EEG v1.0 加 5 项 Temple 转换）与 9 项内部任务；患者分组五折交叉验证；报告平衡准确率、AUROC、AUPRC；另做电极削减、身份探针与三臂预训练消融。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>21 项公共任务平均平衡准确率：EPI-250K 0.531、EPI-300K 0.533、REVE 0.528，其后 EEGPT 0.518、LaBraM 0.514、BIOT 0.498、CBraMod 0.491；相对 REVE 的领先约为运行间标准差的 3.6 与 4.4 倍。</li><li>单项优势有限：9 项临床任务中我们的模型在 5 项 AUROC 最高（发作、事件、帕金森病、精神分裂症、抑郁），但背景慢化 CBraMod 0.940 明显最高，发作仅 EPI-300K 0.712 略胜 LaBraM 0.711；帕金森病最突出，EPI-300K 0.802 对 BIOT 0.772。</li><li>少电极与身份：EPI-250K 单电极仍保留 93.0% 的全导联准确率（REVE 90.1%，且 17/21 项任务更高）；11 个数据集患者身份探针平衡准确率 EPI-250K 0.594、EPI-300K 0.619，REVE 0.919，线性擦除后残差 0.032/0.046 对 0.075。</li><li>合成数据消融：加入 50,000 生成小时后癫痫辨别显著提高（平衡准确率 +0.038、AUROC +0.053、AUPRC +0.058，P 均不超过 0.005）；过采样真实事件得到同等发作增益（AUROC 0.711 对 0.712），但生成数据在事件与精神分裂症分类上更好（平衡准确率 0.597 对 0.568，0.620 对 0.595）。</li><li>内部 9 项任务上 EPI-300K 平均 0.726/0.884（平衡准确率/AUROC）最高；但并非处处第一（如睡眠分期与 BIOT 接近，背景慢化落后），作者也承认心算与抑郁下降以及单中心、六区平均、仅单极导联、未测连续记录误报率等限制。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>EEG 基础模型</td><td>EEG foundation model</td><td>在大规模未标注 EEG 上自监督预训练、可供多任务复用的模型；本文的 EPI-250K/300K 用冻结嵌入加线性探针评估。</td></tr><tr><td>JEPA</td><td>Joint-Embedding Predictive Architecture</td><td>联合嵌入预测架构：预测被遮挡片段的嵌入而非原始波形，避免把不可预测噪声当作监督目标。本文用 EMA 编码器产生目标嵌入。</td></tr><tr><td>Hiera</td><td>Hierarchical vision transformer</td><td>一种分层视觉 Transformer：逐阶段合并 patch token 并缩小空间范围；本文仅用其通用编码结构，说明 EEG 专用架构并非必需。</td></tr><tr><td>SIGReg</td><td>Sketched Isotropic Gaussian Regularization</td><td>防表示坍缩的正则项：对嵌入的随机一维投影做 Epps–Pulley 高斯性检验，鼓励嵌入各向同性铺开；权重 0.3。</td></tr><tr><td>平衡准确率</td><td>Balanced accuracy</td><td>各类召回率的平均，适合类别不平衡任务。本文 21 项公共任务平均为 0.531/0.533 对 REVE 0.528，差异很小。</td></tr><tr><td>AUROC</td><td>Area under the receiver operating characteristic curve</td><td>阈值无关的判别指标，曲线下面积 0.5 为随机。本文在不平衡任务上更重视 AUROC，并另报自然患病率划分的 AUPRC。</td></tr><tr><td>AUPRC</td><td>Area under the precision-recall curve</td><td>精确率—召回率曲线下面积；类别严重不平衡时比 AUROC 更能反映误报负担。Temple 官方划分患病率约 6%，本文 EPI-250K/300K 为 0.210/0.191。</td></tr><tr><td>患者身份探针</td><td>Patient-identity probe</td><td>用线性分类器从冻结嵌入预测患者身份的审计方法，平衡准确率越高说明表示携带越多身份信息；本文还报告线性概念擦除后的残差。</td></tr><tr><td>整流流</td><td>Rectified flow</td><td>把高斯噪声沿近似直线的路径输运到数据分布的生成模型；本文用 512 维 12 层 Transformer 预测速度场，64 步欧拉采样，并以 SDEdit 做事件编辑。</td></tr><tr><td>SDEdit</td><td>Stochastic differential equation editing</td><td>先把真实样本加噪到中间时刻，再按生成模型的逆向过程去噪的编辑方法；本文固定编辑强度 0.5，生成保留原事件形态的变体。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>同一中心 251,947 小时的规模已超过公开多中心语料，但作者仍只把结果称为“饱和”而非 scaling law。若要在更多中心验证规模规律，你会如何设计跨机构的数据配比与算力控制？</li><li>合成数据在癫痫发作上的增益可被真实事件过采样完全复现，但在事件与精神分裂症上生成更好。如何设计实验把“暴露次数”与“形态多样性”更干净地分开？每臂三次运行的不确定性会怎样影响结论？</li><li>六区平均换来了二十年导联的统一，却抹去了颞区外的半球不对称与相位反转，也降低了身份泄漏。对临床定位（如局灶性癫痫）而言，你会如何权衡这种隐私与稳健性和空间分辨率？是否可能用双极导联的位置编码来弥补？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>EPI-250K is a generic hierarchical vision transformer pretrained on about 251,000 recording-hours of clinical EEG from 8,352 patients at one Swiss epilepsy center. A Hiera encoder processes six regional-average channels independently, adds three-dimensional scalp coordinates through Fourier positional encoding, and averages channel embeddings. Pretraining combines joint-embedding latent prediction, an anterior-posterior contrastive term, and SIGReg anti-collapse regularization. EPI-300K adds 50,000 hours of paroxysmal EEG generated by a rectified-flow model that edits real annotated events. All models are evaluated frozen with logistic regression on 21 unseen public tasks and nine internal tasks. The two models marginally exceed REVE in mean balanced accuracy (0.531 and 0.533 versus 0.528), retain accuracy with one electrode, and encode less patient identity. Synthetic data improves seizure discrimination, matching real-event oversampling; gains on events and schizophrenia are preliminary. This is an arXiv preprint and has not been peer reviewed. Limitations include a single center, six-region averaging, and monopolar-only validation.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p1.json" data-img="../assets/papers/issue11/p1/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p1-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p1-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 41 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p1-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="../issues/issue-11.html">← 回到第 11 期导读</a><a class="btn ghost" href="issue11-p2.html">下一篇：ENRL：用旁观者细胞做内源阴性对照 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

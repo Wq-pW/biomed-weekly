@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 2 · ENRL：用旁观者细胞做内源阴性对照 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 2</div>
+<section class="paper-hero">
+  <div class="kicker">论文 2 · 生命科学 · 计算生物学</div>
+  <h1>ENRL：用旁观者细胞做内源阴性对照</h1>
+  <p class="en">Endogenous negative controls resolve missing-control bias in human atlases</p>
+  <div class="badges"><span class="badge area">生命科学与医学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">生命科学 · 计算生物学</span> <span class="badge arxiv">arXiv 分区：q-bio.QM</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Kai Guo<br>arXiv preprint arXiv:2612.40173 (2026)<br>arXiv:2612.40173 ｜ 主分区 q-bio.QM ｜ 无交叉分区</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.40173" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.40173" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>大多数患者活检没有配对的局部健康对照，而外部图谱与基础模型会把疾病生物学和队列、取材、处理批次偏移混在一起。这篇预印本提出 <strong>ENRL（证据约束神经参照学习）</strong>：把同一份活检中共采样的非目标“旁观者”细胞当作内源性阴性对照，在四条运行规则与校准的 95% 置信界下完成去偏，覆盖脑、肺、肝、肠、心、肾六个器官和多种 sc/sn 语境。</p>
+<p><strong>值得读的是它的证据结构。</strong>作者不仅报告精度与区间，还用“破坏—恢复”逐条检验四条规则，并如实呈现临床癌症结果中的阴性证据。适合关注单细胞图谱整合、差异表达、批次效应与生物标志物外推的读者；阅读时也要记住，这是一篇未经同行评审的 arXiv 预印本。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>ENRL 把同一活检中共采样的非目标旁观者细胞作为内源性阴性对照，估计并去除队列偏移，在四条运行规则和校准的 95% 置信界下改善多器官疾病效应估计。</p>
+<p><strong>【English】</strong>ENRL treats co-sampled non-target bystander cells within each biopsy as endogenous negative controls, estimating and removing cohort shifts under four operating rules with calibrated 95% confidence bounds to improve multi-organ disease-effect estimates from human atlases.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>多数患者活检缺少配对的局部健康对照：健康脑、心、肝无法合乎伦理地活检，死后生物样本库的濒死状态与死后间隔各异，肿瘤旁正常组织（NAT）又被区域癌化重塑。</li><li>常规整合基准假定批次间有重叠的健康与疾病样本；潜在整合器（Harmony、scVI、scArches、CellANOVA、SysVI、MrVI）、基础模型（Geneformer、scGPT）与 RUV/ComBat 等方法在没有局部对照时仍会混入队列偏移。</li><li>同一份多谱系活检中的旁观者细胞与目标细胞共享供体遗传、解剖取材、缺血、解离化学与样本库处理，因此可充当内源性阴性对照结局；这一思想来自邻近因果推断。</li><li>跨生物样本库或皮层区域的参照交换、以及 scRNA-seq 与 snRNA-seq 的捕获差异，都会制造假发现或方向翻转；因此需要可检验的运行规则与不确定度校准，而不只是启发式校正。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>ENRL：以供体级伪批量 \(\log_2(\text{CPM}+1)\) 为输入，用旁观者的折外偏移估计校正目标疾病效应。ENRL-CrossGeneNet 由冻结 Ridge 跳连、谱归一化隐藏层、零初始化均值头与校准的异方差集成方差构成；闭式 ENRL-RidgeLOLO 是线性对照。</li><li>防泄漏与区间：留一细胞类型（LOLO）交叉拟合，旁观者摘要只在折内重算；用折外密度比加权的分裂共形区间给出有效 95% 界，不能认证有限样本覆盖时返回无穷宽区间。</li><li>四条运行规则：① 旁观者溢出敏感性受双重 \(\ell_1\) 界约束；② 需要 \(M\ge3\) 个旁观者的多样性；③ 目标与旁观者表达支持重叠（假设 A2）；④ 同协议捕获一致性，部署前用协议元数据、I–III 级与 S0 检查。</li><li>六种对称比较器（Naive、DiD、SVD、EB、ENRL-RidgeLOLO、ENRL-CrossGeneNet）；多参照用 Conflict-EB 三角验证，有局部对照时用精度加权桥接；另含 ENRL-HNBVAE/S0、Geneformer 与 scGPT 的 LoRA、Xenium/MERFISH 空间分析。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>六个器官、&gt;2,000 名供体中，朴素外部参照的生物学零假发现达 11.3–64.6%，跨参照交换最多 39.1% 小胶质细胞方向翻转；基础模型的队列/疾病偏倚比 1.92–2.46 倍。</li><li>10 个五器官良好匹配比较中 ENRL-CrossGeneNet 把零假阳性 11.3–64.6% 降到 0.00–0.17%；九核心任务中位 MAE 0.540（Naive 0.806），中位零假阳性 0.127%（0.483%），有效 95% 区间窄 43.7%（2.96 对 5.26–5.28 \(\log_2\text{FC}\)，覆盖 96.4%）。</li><li>外部验证：324 名独立 ROSMAP 供体四项全胜（小胶质细胞 MAE 0.517→0.321–0.327，零假阳性 47.8%→0.02%）；心脏、肝脏、非恶性肾 KPMP 也复现；四条定律分别由溢出模拟、\(M=2\to5/6\)、肠上皮 A2 与 \(q_r\) 的跨协议覆盖验证。</li><li>应用：肺训练的 sn−sc 分类器无需重训就迁移到脑与肝（III 级严重失真富集 11.4 倍）；肺癌 NAT 的 bulk 对比反转检查点读数（PDCD1LG2、TLR7、CD274），但探索性溶酶体–LXR 程序在 ≥30% 覆盖与免疫校正后无显著生存/应答关联。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>ENRL</td><td>Evidence-Constrained Neural Reference Learning</td><td>证据约束神经参照学习：用共采样旁观者细胞估计队列偏移、以四条规则和校准的 95% 置信界进行可验证推断的框架。</td></tr><tr><td>内源性阴性对照</td><td>Endogenous negative control</td><td>同一活检中共采样的非目标（旁观者）细胞类型；与目标共享供体遗传、缺血、解离和样本库处理，被假设不携带目标疾病效应。</td></tr><tr><td>旁观者细胞</td><td>Bystander cell</td><td>活检中与目标谱系不同的非目标细胞；本文用其伪批量表达作阴性对照结局，数量需 \(M\ge3\)。</td></tr><tr><td>留一细胞类型交叉拟合</td><td>Leave-one-cell-type-out (LOLO) cross-fitting</td><td>每次扣留一个旁观者谱系，用其余旁观者在折内估计偏移，以防信息泄漏；\(M=2\) 时会只剩单一参照、区间膨胀。</td></tr><tr><td>旁观者溢出</td><td>Bystander spillover</td><td>疾病效应部分渗入旁观者细胞（比例 \(\varepsilon\)）的失效模式；定律1用双重 \(\ell_1\) 界限制其造成的偏倚。</td></tr><tr><td>加权分裂共形区间</td><td>Weighted split conformal interval</td><td>用折外密度比权重做的共形区间；在有效覆盖下给出 95% 不确定度界，不能认证有限样本覆盖时返回无穷宽。</td></tr><tr><td>Conflict-EB</td><td>Conflict-aware empirical Bayes</td><td>多参照三角验证方法：用 DerSimonian–Laird 冲突方差、高斯门控（\(z_0=2.0\)）与经验贝叶斯收缩融合多个外部参照的效应。</td></tr><tr><td>假设 A2：表达支持重叠</td><td>Overlapping expression support (Assumption A2)</td><td>目标与旁观者谱系在基因表达上需有足够重叠；若表达支持失配（如靶特异 180 基因面板 gap 6.19），校正会明显恶化。</td></tr><tr><td>残差分位比</td><td>Residual quantile ratio</td><td>\(q_r = q_{95,\text{tgt}}/q_{95,\text{cal}}\)：事后用真值计算的诊断量；≤1.15 提示同协议可用，2.11–2.95 伴随跨协议覆盖失效，不能作部署前检查。</td></tr><tr><td>瘤旁正常组织 / 区域癌化</td><td>Tumour-adjacent normal tissue (NAT) / field cancerization</td><td>NAT 受炎症与基质重塑，不能当健康对照；本文显示 bulk 肿瘤对 NAT 的对比会反转巨噬细胞富集的免疫检查点读数。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>ENRL 把旁观者当作“阴性对照”的排除限制是什么？如果疾病效应大量溢入旁观者、或目标是非整倍体肿瘤，校正会如何失效？请结合定律1、A2 与恶性肾癌的结果回答。</li><li>为什么同样报告 95% 区间，作者还要区分“有效覆盖”与“跨协议失效”？请用定律4 的 \(q_r\)、经验覆盖与测试前 I–III 级说明，为什么 \(q_r\) 不能用于部署前。</li><li>若要把 ENRL 用于临床生物标志物发现，你会优先补哪类证据？结合本文肺 NAT 的探索性候选、12 个免疫治疗队列的阴性结果与 N=72 三臂验证设想，讨论假说生成与前瞻验证之间的差距。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>ENRL (Evidence-Constrained Neural Reference Learning) is a preprint framework for removing missing-control bias in human single-cell and spatial atlases. It treats co-sampled non-target bystander cells within each biopsy as endogenous negative controls, because they share donor genetics, dissection, ischaemia, dissociation and biobank handling with the target lineage. Under four operating rules with calibrated 95% confidence bounds, ENRL improves multi-organ disease-effect estimates: across six organs and more than 2,000 donors, naive external referencing yields up to 64.6% biological-null false discoveries, whereas ENRL-CrossGeneNet lowers null false positives to 0.00–0.17% and narrows valid intervals by 43.7%. A lung-trained snRNA-seq versus scRNA-seq classifier transfers without retraining to brain and liver. In lung cancer, bulk tumour-versus-NAT contrasts invert macrophage checkpoint readouts, but an exploratory lysosomal–LXR programme lacks independent survival association. Limitations include retrospective public cohorts and residual biobank structure, and prospective validation is still pending.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p2.json" data-img="../assets/papers/issue11/p2/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p2-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p2-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 46 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p2-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p1.html">← 上一篇：EPI-250K：25 万小时 EEG 基础</a><a class="btn ghost" href="issue11-p3.html">下一篇：多组学相关降维：给统计新手的 R 指南 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

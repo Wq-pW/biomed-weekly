@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 23 · 共形预测入门：无分布不确定性量化 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 23</div>
+<section class="paper-hero">
+  <div class="kicker">论文 23 · 统计学·共形预测与不确定性量化</div>
+  <h1>共形预测入门：无分布不确定性量化</h1>
+  <p class="en">A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification</p>
+  <div class="badges"><span class="badge area">统计学</span> <span class="badge gold">适合新手 · 2021</span> <span class="badge">统计学·共形预测与不确定性量化</span> <span class="badge arxiv">arXiv 分区：cs.LG · cs.AI · math.ST · stat.ME · stat.ML</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Anastasios N. Angelopoulos, Stephen Bates<br>arXiv preprint arXiv:2107.07511 (2021)<br>arXiv:2107.07511 ｜ 主分区 cs.LG ｜ 交叉 cs.AI、math.ST、stat.ME、stat.ML</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2107.07511" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2107.07511" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>Angelopoulos 与 Bates 的这篇 51 页 arXiv:2107.07511v6 教程不提出单一新算法，而是把共形预测整理成一条<strong>从分数到预测集、从保证到诊断</strong>的完整路径。它从图像分类的最小例子出发，先讲清分裂共形预测如何只拟合一次模型、就能为任意预训练模型提供有限样本的边际覆盖保证，再依次展开自适应预测集、共形化分位数回归、标量不确定性校准与共形化贝叶斯，最后把覆盖推广为风险控制，并讨论协变量偏移与分布漂移。</p>
+<p><strong>最值得读的是它的边界感。</strong>作者反复说明覆盖保证不意味着集合小、也不意味着条件有效；第3节专门教读者用 FSC/SSC 评估自适应性，并分辨有限样本波动与实现错误。第5节的完整代码示例、附录的 LTT 与严格证明，使这份教程既适合第一次接触共形预测的读者，也适合作为查阅公式、设计实验与写综述时的参考。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>共形预测是一种无分布、有限样本的不确定性量化方法：用一小份校准数据把任意启发式分数变成满足 \(1-\alpha\le\mathbb{P}(Y_{\text{test}}\in C(X_{\text{test}}))\le1-\alpha+\frac{1}{n+1}\) 的预测集；本教程系统给出分类、回归、风险控制、分布偏移与全共形预测的操作步骤、诊断方法和 Python 代码。</p>
+<p><strong>【English】</strong>Conformal prediction turns any heuristic uncertainty score into a finite-sample, distribution-free prediction set with marginal coverage at least \(1-\alpha\), using only a held-out calibration set. This tutorial develops practical procedures for classification, regression, conformal risk control, covariate and distribution shift, and full conformal prediction, with diagnostics, Python code, and a complete coverage proof.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>高风险场景中的黑箱模型需要可靠的不确定性量化；softmax、贝叶斯后验、模型集成或 MC 丢弃方差等都只是启发式信号，未必校准，也无法保证覆盖真值。</li><li>分裂共形预测只要求校准点与测试点独立同分布（证明实际使用可交换性），以校准分数的 \(\frac{\lceil(n+1)(1-\alpha)\rceil}{n}\) 分位数阈值化：无论模型是否正确、数据服从什么分布，边际覆盖都至少为 \(1-\alpha\)。</li><li>边际覆盖可能把错误集中在少数群体或某些输入区域；真正的条件覆盖 \(\mathbb{P}(Y_{\text{test}}\in C(X_{\text{test}})\mid X_{\text{test}})\ge1-\alpha\) 在最一般情况下不可实现，因此需要可计算的诊断指标（如 FSC、SSC）与集合大小分布来评估自适应性。</li><li>现实部署常破坏可交换性：群体/类别间的覆盖可能不均，医疗与多标签任务更关心假阴性率或假发现率，协变量偏移与时间漂移改变数据分布；这些都需要分层校准、风险控制或加权共形预测。</li><li>当统计效率至关重要时，完全共形预测可利用全部数据但需对每个候选标签重新拟合模型；当风险不单调或有多个风险时，附录的 Learn then Test 把风险控制化为多重假设检验，用 p 值与 FWER 控制给出高概率保证。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li><strong>统一三步流程</strong>：用预训练模型定义启发式分数 \(s(x,y)\)（越大表示越不一致），在校准集上计算 \(\hat{q}=\mathrm{Quantile}(s_1,\ldots,s_n;\lceil(n+1)(1-\alpha)\rceil/n)\)，再输出 \(C(X_{\text{test}})=\{y:s(X_{\text{test}},y)\le\hat{q}\}\)；定理1与附录D证明其有限样本边际覆盖。</li><li><strong>分类与回归的四类分数</strong>：分类可用真实类别 softmax 的补数，或 APS 的累计概率质量 \(s(x,y)=\sum_{j=1}^k\hat{f}(x)_{\pi_j(x)}\)；回归可用共形化分位数回归 \(s(x,y)=\max\{\hat{t}_{\alpha/2}(x)-y,y-\hat{t}_{1-\alpha/2}(x)\}\)（针球损失训练），或用标准化残差 \(s(x,y)=|y-\hat{f}(x)|/u(x)\) 与共形化贝叶斯分数 \(s(x,y)=-\hat{f}(y\mid x)\)。</li><li><strong>自适应性评估与覆盖诊断</strong>：用集合大小直方图、特征分层覆盖（FSC，各群体最小经验覆盖）和大小分层覆盖（SSC，各集合基数箱的最小经验覆盖）检查条件覆盖；分析覆盖率在固定校准集后的 \(\mathrm{Beta}(n+1-l,l)\) 分布，并用重复随机划分与分数缓存核对经验覆盖是否落在有限样本允许的波动内。</li><li><strong>结构化推广</strong>：群体均衡与类别条件共形预测按群体或类别分别校准阈值 \(\hat{q}^{(g)}\)、\(\hat{q}^{(k)}\)；共形风险控制对任意有界、关于 \(\lambda\) 单调不增的损失选择 \(\hat{\lambda}=\inf\{\lambda:\hat{R}(\lambda)\le\alpha-\frac{B-\alpha}{n}\}\)；离群点检测直接用校准分数上尾阈值控制误报；协变量偏移使用似然比权重 \(w(x)=dP_{\text{test}}(x)/dP(x)\)，分布漂移使用加权分位数与有效样本量 \(n_{\text{eff}}\)。</li><li><strong>完全共形预测与中间路线</strong>：对每个候选 \(y\in\mathcal{Y}\)，在增广数据上拟合对置换不变的模型 \(\hat{f}^{y}\)，计算增广分数的分位数并保留满足 \(s_{n+1}^{y}\le\hat{q}^{y}\) 的 y；计算量约为 \((n+1)K\) 次拟合，也可用 CV+/Jackknife+ 等少量拟合方案权衡统计与计算效率。该构造还可解释为对每个 y 的置换检验。</li><li><strong>附录的风险控制工具</strong>：Learn then Test 为每个 \(\lambda\) 设 \(H_\lambda:R(\lambda)&gt;\alpha\)，用 Hoeffding 或更紧的 Hoeffding–Bentkus p 值，经 Bonferroni、固定序列检验或序贯图形检验控制 FWER，返回保证 \(\mathbb{P}(\sup_{\hat{\lambda}\in\hat{\Lambda}}R(\hat{\lambda})\le\alpha)\ge1-\delta\) 的集合；示例包括带 FDR 控制的多标签分类与 OOD 检测和覆盖的联合保证。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li><strong>核心保证</strong>：独立同分布（或可交换）样本下有 \(1-\alpha\le\mathbb{P}(Y_{\text{test}}\in C(X_{\text{test}}))\le1-\alpha+\frac{1}{n+1}\)；下界无需分布或模型假设，上界在连续分数或适当的并列随机化下成立，完整证明见附录D。</li><li><strong>校准集规模的定量结论</strong>：固定校准集后，无限验证集上的覆盖服从 \(\mathrm{Beta}(n+1-l,l)\)，其中 \(l=\lfloor(n+1)\alpha\rfloor\)。当 \(\alpha=0.1\) 时，取 \(n=1000\) 通常使覆盖落在约 0.88–0.92；在 \(\delta=0.1\) 下达到覆盖松弛量 \(\epsilon=0.1,0.05,0.01,0.005,0.001\) 所需样本量分别约为 22、102、2491、9812、244390。</li><li><strong>方法层面的主要判断</strong>：APS 比只按最大 softmax 阈值化的方法更关注困难子群；CQR 保留分位数回归的自适应性与渐近条件覆盖；标准化残差法简单但不确定性标量未必随 \(\alpha\) 正确缩放；共形化贝叶斯在模型正确指定等条件下达到贝叶斯最优的平均集合大小。</li><li><strong>风险控制与完整示例</strong>：对 \(B=1,\alpha=0.1,n=1000\)，共形风险控制把经验风险目标设为 \(0.0991\) 而不是 \(0.1\)；多标签分类与肿瘤分割用假阴性比例作为损失选择阈值。在天气序列上滚动窗口加权共形预测优于未加权基线并能在变化点后较快恢复，但缺少正式覆盖界；毒性评论检测在第一类错误 10% 时正确标出 70% 的有毒评论。</li><li><strong>理论边界</strong>：对任意连续分布无法取得精确条件覆盖；全共形预测虽可利用全部数据，却需对每个候选标签重新拟合模型。LTT 能控制非单调风险与多个风险（如 FDR 或 OOD 误报与条件覆盖的联合保证），但依赖有效 p 值与 FWER 控制。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>共形预测（保形预测）</td><td>Conformal prediction</td><td>一类无分布不确定性量化方法：用校准分数分位数把任意启发式分数变成具有有限样本边际覆盖保证的预测集。</td></tr><tr><td>非一致性分数</td><td>Nonconformity score</td><td>衡量候选标签与输入、模型之间不一致程度的分数 \(s(x,y)\)，越大表示越不一致；在共形预测中常用其小分位数阈值化。</td></tr><tr><td>边际覆盖</td><td>Marginal coverage</td><td>对校准数据与测试点联合取平均后的覆盖概率，即 \(\mathbb{P}(Y_{\text{test}}\in C(X_{\text{test}}))\ge1-\alpha\)；不保证对每个输入或每个子群都成立。</td></tr><tr><td>分裂共形预测</td><td>Split conformal prediction</td><td>留出一份未参与训练的校准集，只拟合一次模型；用 \(\lceil(n+1)(1-\alpha)\rceil/n\) 分位数阈值构造集合，计算便宜但牺牲部分统计效率。</td></tr><tr><td>可交换性</td><td>Exchangeability</td><td>任意置换后联合分布不变的样本性质（独立同分布是其特例）；它是覆盖定理的概率基础。</td></tr><tr><td>自适应预测集</td><td>Adaptive prediction sets (APS)</td><td>按 softmax 从大到小累加类别概率，以累计到真实类别的概率质量作为非一致性分数，使困难样本得到更大的预测集。</td></tr><tr><td>共形化分位数回归</td><td>Conformalized quantile regression (CQR)</td><td>先用分位数回归得到 \(\hat{t}_{\alpha/2}(x)\) 与 \(\hat{t}_{1-\alpha/2}(x)\)，再把超出区间的距离作为分数，将区间两端各外扩 \(\hat{q}\)。</td></tr><tr><td>共形风险控制</td><td>Conformal risk control</td><td>在损失有界、非负且关于阈值 \(\lambda\) 单调不增时，选择 \(\hat{\lambda}\) 使期望损失 \(\mathbb{E}[\ell(C_{\hat{\lambda}}(X_{\text{test}}),Y_{\text{test}})]\le\alpha\)。</td></tr><tr><td>协变量偏移</td><td>Covariate shift</td><td>输入分布从 P 变为 \(P_{\text{test}}\) 而条件分布 \(Y\mid X\) 不变；可用似然比 \(w(x)=dP_{\text{test}}(x)/dP(x)\) 对校准分数加权以恢复有效覆盖。</td></tr><tr><td>Learn then Test</td><td>Learn then Test (LTT)</td><td>把一般风险控制化为多重假设检验：为每个 \(H_\lambda:R(\lambda)&gt;\alpha\) 计算有效 p 值，再用 FWER 控制程序返回风险受控的 \(\lambda\) 集合。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>一个分类器的共形预测集在总体验证集上达到 90% 覆盖，但错误几乎都集中在某个占 10% 的少数群体。请解释这为何不违反边际覆盖保证，并说明你会用 FSC、SSC 与集合大小分布中的哪些诊断来暴露问题，以及可能怎样改进校准。</li><li>设损失上界 \(B=1\)，目标风险 \(\alpha=0.1\)，校准集大小 \(n=1000\)。为什么共形风险控制把经验风险目标设为 \(0.0991\) 而非 \(0.1\)？请结合式(12)说明 \(B\)、\(\alpha\)、\(n\) 与单调性假设各自的作用，并比较它与分裂共形预测保证方式的差异。</li><li>假设你要把共形预测部署到跨越数年的时间序列数据上，且部署环境的输入分布逐渐变化。请讨论加权共形预测所需的假设、如何选择固定窗口或指数衰减权重、有效样本量 \(n_{\text{eff}}\) 带来的代价，以及定理4的覆盖界在实际中为何往往只能作为启发。若任务的风险是假阴性率或同时关心多个指标，何时应改用共形风险控制或 LTT？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This tutorial offers a self-contained, practical introduction to conformal prediction and distribution-free uncertainty quantification. Starting from a held-out calibration set and a nonconformity score, split conformal prediction constructs prediction sets with finite-sample marginal coverage of at least one minus alpha, without assumptions about the underlying model or data distribution. The authors present classification and regression scores, including adaptive prediction sets, conformalized quantile regression, scalar uncertainty calibration, and conformalized Bayes. They then explain how to evaluate adaptivity, diagnose coverage with finite-sample theory, and extend conformal methods to group-balanced and class-conditional coverage, conformal risk control, outlier detection, covariate shift, and distribution drift. Full conformal prediction, cross-conformal methods, historical origins, Learn then Test for general risks, and a complete coverage proof are also covered. Numerous Python examples and Jupyter notebooks make the techniques reproducible. The central lesson is that conformal prediction guarantees coverage, while useful, adaptive sets depend on thoughtful score design and honest diagnostics.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p23.json" data-img="../assets/papers/issue11/p23/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p23-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p23-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 51 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p23-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p22.html">← 上一篇：一个置信区间需要多少观测？崩溃点给出精确门槛</a><a class="btn ghost" href="issue11-p24.html">下一篇：从结构方程模型到靶向学习：TMLE 教程 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 21 · 文本辅助的保形因果推断：缺失结局下的个体疗效区间 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 21</div>
+<section class="paper-hero">
+  <div class="kicker">论文 21 · 统计学 · 因果推断/保形方法</div>
+  <h1>文本辅助的保形因果推断：缺失结局下的个体疗效区间</h1>
+  <p class="en">Text-assisted conformal causal inference for randomized trials with missing outcomes</p>
+  <div class="badges"><span class="badge area">统计学</span> <span class="badge arxiv">前沿 · 2026</span> <span class="badge">统计学 · 因果推断/保形方法</span> <span class="badge arxiv">arXiv 分区：stat.ME · cs.LG · stat.ML</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Liangbo Lyu, Tom Hongyi Liu, Fan Li, Bingkai Wang<br>arXiv preprint arXiv:2612.41200 (2026)<br>arXiv:2612.41200 ｜ 主分区 stat.ME ｜ 交叉 cs.LG、stat.ML</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2612.41200" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2612.41200" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这篇预印本把<strong>缺失结局</strong>、<strong>文本协变量</strong>与<strong>保形因果推断</strong>放进同一个个体化决策问题：不是估计平均处理效应，而是给新个体的 ITE 一个边际覆盖有保证的预测区间。文本不是装饰——它分别进入缺失模型与结局模型，前者关系到覆盖修正项 \(h_{a}\)、\(h\)，后者关系到预测集能否缩短。两种设定（是否观测到该个体的处理与结局）把可观测信息的多寡讲得很清楚，MNAR 下的位置平移敏感性分析也给出了可操作的临界点读法。</p>
+<p><strong>证据同样值得细看。</strong> 模拟显示文本没有预后信息时反而可能拉长区间；Brighten 再分析中嵌入主要改善缺失预测，ITE 区间几乎没有缩短，而另外两项试验里 GPT 零样本预测又有可观收益。适合关心因果机器学习、半参数加权、保形推断与临床试验缺失数据的研究者。arXiv 预印本，未经同行评审。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>论文针对存在结局缺失的随机试验，提出两种利用文本协变量（嵌入或 LLM 零样本预测）的加权保形程序，为个体处理效应构造有限样本边际覆盖的预测区间；在 MAR 下计入权重估计与伪结局校准误差，并用位置平移将其推广到 MNAR 敏感性分析。</p>
+<p><strong>【English】</strong>For randomized trials with missing outcomes, the authors propose two weighted conformal procedures that use text embeddings or large-language-model predictions to construct finite-sample marginal prediction intervals for individual treatment effects, under MAR and a location-shift sensitivity model for MNAR.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>随机试验中常收集开放文本（如 Brighten 研究的下载动机），但标准分析多只用结构化协变量；同时结局缺失常见（Brighten 约 50%），有应答者与目标人群的协变量分布可能不同。</li><li>保形预测在可交换性下给出有限样本边际覆盖，无需正确设定模型；因果推断中两个潜在结局至多观测一个，现有做法是为反事实结局或伪结局校准。缺失使校准得分只在有应答者上可算，标准保形失效。</li><li>MAR 下可用逆观测概率加权的保形预测校正分布偏移；MNAR 下条件结局分布还会变，需要额外假设与敏感性分析。如何在有限样本下计入权重估计误差，是本文的切入点。</li><li>LLM 能把文本变成嵌入或零样本预测（潜在结局、观测状态），可能改善结局模型与缺失模型。问题是文本何时提高覆盖、何时缩短 ITE 预测集，以及何时因无预后信息而无效甚至使区间变长。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>设定与假设：观测 \(O_{i}=(R_{i},R_{i}Y_{i},A_{i},S_{i},U_{i})\)；在假设 1–3 下（随机化、条件位置平移 \(\delta_{a}(S,U)\)、正值性），分别考虑有处理的个体观测与只有基线协变量两种目标。覆盖是对研究数据与目标个体重复抽样的边际覆盖。</li><li>文本特征：嵌入路线用预训练模型 \(E_{i}=g(U_{i})\)，在训练折内做 PCA 得到 \(L_{i}\)，令 \(\hat X_{i}=(S_{i},L_{i})\)；零样本路线由 LLM 给出 \(m_{1},m_{0},m_{R}\)，结局模型用 \((S_{i},\hat Y_{i}(1),\hat Y_{i}(0))\)，缺失模型用 \((S_{i},\hat R_{i})\)。不要求必须使用 LLM，可取 \(\hat X_{i}=S_{i}\)。</li><li>加权保形校准：对处理组 \(a\) 的校准有应答者，以结局残差或伪结局残差得分为基础；目标人群与有应答者的密度比正比于 \(w_{a}(s,u)=1/P\{R(a)=1\mid S=s,U=u\}\)。保形分位数由式 (3.3) 的加权经验分布（含测试权重和 \(+\infty\) 点质量）给出，\(\hat p\) 截断在 \([\epsilon_{0},1]\)。</li><li>算法 1（设定 1）：两折（训练/校准）。在训练折拟合 \(\hat p(a,\hat x)\) 与 \(\hat\mu(a,\hat x)\)，校准折各处理组有应答者计算 \(s_{i}(a)=|Y_{i}-\hat\mu(a,\hat X_{i})|\)。先得反事实区间 \(\tilde C_{a}\)；MNAR 时取 \(C_{a}(\hat X_{\text{test}})=\tilde C_{a}\cup(\tilde C_{a}-\delta_{a})\)。若 \(A_{\text{test}}=1\) 返回 \(Y_{\text{test}}-C_{0}\)，否则返回 \(C_{1}-Y_{\text{test}}\)。</li><li>算法 2（设定 2）：三折（训练/模型/校准）。伪结局 \(Z_{i}=\frac{A_{i}-\pi}{\pi(1-\pi)}\{Y_{i}-\hat\mu(A_{i},\hat X_{i})\}+\hat\mu(1,\hat X_{i})-\hat\mu(0,\hat X_{i})\)；模型折用有应答者拟合 \(\hat\tau\)，校准折得 \(s_{i}=|Z_{i}-\hat\tau(\hat X_{i})|\)，测试权重需独立抽 \(A_{\text{test}}\sim\operatorname{Bernoulli}(\pi)\)。MNAR 时对 \(\tilde C\) 取四个平移集合的并。</li><li>理论与敏感性：定理 4.1 给出 \(P\{\text{ITE}\in C(O_{\text{test}})\}\ge 1-2\alpha-h_{1}-h_{0}\)，其中 \(h_{a}=E[|1-P\{R(a)=1\mid S,U\}/\hat p(a,\hat X)|]\)；定理 4.2 对算法 2 给出 \(1-\alpha-h-r_{n}(\alpha)\)。\(r_{n}(\alpha)\) 在补充材料 A 定义；改变 \(\delta_{a}(s,u)\) 得到敏感性分析和临界点。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>模拟（12 种情景）：强文本信息下，仅结构化协变量的算法 1 覆盖率普遍低于 90%；加入文本嵌入可提高覆盖并缩短预测集。中等信息、\(n=500\)、60% 缺失时，嵌入使算法 1 覆盖 91.0%，归一化中位长度从 2.62 降至 1.76（降幅 33%）；无信息文本时反而从 2.70 增至 2.89。</li><li>算法 2 在全部情景的覆盖为 98.9%–100.0%，体现伪结局的保守性；信息性文本在大样本中缩短集合，无信息文本可使其变长。</li><li>Brighten 半合成模拟（\(n=500\)，MAR）：算法 1 仅结构化覆盖 85.9%/85.7%（30%/60% 缺失），嵌入后 91.3%/92.6%，长度从 2.43→1.32、2.86→2.04（缩短 45.7%/28.7%）；算法 2 嵌入使长度缩短 47.9%/20.6%，覆盖仍保守（98.1%–100.0%）。</li><li>三项真实试验：Brighten 再分析（1,381 人，643 名有观测 PHQ-9）中文本主要改善缺失预测（嵌入使缺失 MSE 0.252→0.101，严重程度 MSE 0.917→0.876），ITE 长度几乎不变（算法 1 为 3.08–3.12，算法 2 为 7.06–7.40）；手机提醒试验 GPT 零样本使算法 1/2 长度缩短 41.2%/45.5%，葡萄糖试验仅 10.7%/15.0%，且嵌入反使长度增加 7.7%/4.2%。留出事实覆盖为 87.2%–93.0%，只是结局预测的诊断，不等同于 ITE 覆盖。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>个体处理效应</td><td>Individual treatment effect (ITE)</td><td>同一个体两种处理下潜在结局之差 \(Y(1)-Y(0)\)。它不可同时观测，且在随机试验中其分布通常不可识别；本文为其构造边际覆盖的预测区间。</td></tr><tr><td>保形因果推断</td><td>Conformal causal inference</td><td>用保形预测对反事实结局或伪结局校准，构造个体层面处理效应预测区间的方法族；在可交换性等假设下提供有限样本边际覆盖保证。</td></tr><tr><td>分割保形预测</td><td>Split conformal prediction</td><td>把数据分为训练折与校准折：前者拟合模型，后者用不一致性得分（本文取绝对残差）的经验分位数构造预测区间；无需模型正确设定。</td></tr><tr><td>加权保形预测</td><td>Weighted conformal prediction</td><td>当校准样本与目标人群分布不同时，用密度比权重校正；本文在 MAR 下取 \(w_{a}(s,u)=1/P\{R(a)=1\mid S=s,U=u\}\)，并把权重估计误差计入覆盖下界。</td></tr><tr><td>逆概率加权</td><td>Inverse probability weighting (IPW)</td><td>赋予观测概率较低的个体更大权重 \(1/\hat p(A_{i},\hat X_{i})\)，使有应答者样本在加权后代表目标人群；文本若改进缺失模型，可降低修正项 \(h_{a}\)、\(h\)。</td></tr><tr><td>伪结局</td><td>Pseudo-outcome</td><td>在设定 2 中代替不可观测 ITE 的变量，定义见式 (3.4)：\(Z_{i}=\frac{A_{i}-\pi}{\pi(1-\pi)}\{Y_{i}-\hat\mu(A_{i},\hat X_{i})\}+\hat\mu(1,\hat X_{i})-\hat\mu(0,\hat X_{i})\)。随机化下其条件期望等于 ITE，即使结局模型错设。</td></tr><tr><td>随机缺失</td><td>Missing at random (MAR)</td><td>给定协变量 \((S,U)\) 后，结局观测与潜在结局无关的假设；文中对应 \(\delta_{a}(S,U)=0\)。MAR 下仍可用逆观测概率加权校正有应答者与目标人群的分布差异。</td></tr><tr><td>非随机缺失</td><td>Missing not at random (MNAR)</td><td>给定协变量后观测仍依赖潜在结局。本文以条件位置平移 \(\delta_{a}(S,U)\) 刻画：观测结局分布等于未观测分布平移 \(\delta_{a}(S,U)\)，通过改变 \(\delta\) 评估敏感性但不可识别。</td></tr><tr><td>文本嵌入</td><td>Text embedding</td><td>把非结构化文本 \(U_{i}\) 映射到数值向量 \(E_{i}=g(U_{i})\) 的预训练表示；文中在训练折内对嵌入做 PCA、取前五个主成分，再与结构化协变量 \(S_{i}\) 合并用于结局与缺失模型。</td></tr><tr><td>零样本预测</td><td>Zero-shot prediction</td><td>不微调 LLM，直接由提示让它从 \((S_{i},U_{i})\) 预测潜在结局或观测状态，得到 \(\hat Y_{i}(1),\hat Y_{i}(0),\hat R_{i}\) 作为下游特征；也可用少样本示例，但并非必需。零样本预测与文本嵌入是并列的两条文本路线。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>若同一试验新增一种文本表示（例如新版本的 LLM 嵌入）或新的 LLM，你会如何在训练折内分别评估它对缺失模型与结局模型的附加价值？为什么这两个判断不应合并为一个总指标？这对确定是否纳入文本以及覆盖下界意味着什么？</li><li>定理 4.1 的覆盖下界是 \(1-2\alpha-h_{0}-h_{1}\)，定理 4.2 是 \(1-\alpha-h-r_{n}(\alpha)\)。请说明各项的来源，并比较：若测试个体的处理分配独立于潜在结局与基线协变量，设定 1 的界如何改进？为什么不断调小 \(\alpha\) 不能消除权重估计误差 \(h\) 与 \(r_{n}(\alpha)\)？</li><li>Brighten 再分析中文本主要改善缺失预测却几乎没有缩短 ITE 区间；而另外两项试验中 GPT 零样本缩短了区间，葡萄糖试验里嵌入反而使长度增加。请据此讨论“文本总是有助于因果推断”的说法，并设计一个能检验文本预后价值、文本表示选择与 MNAR 临界点稳健性的验证方案。</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>Lyu, Liu, Li and Wang propose a conformal causal inference framework for randomized trials with missing outcomes, motivated by the Brighten Study&#x27;s open-ended baseline text. Text is converted into features through embeddings or large-language-model zero-shot predictions, which may improve both outcome prediction and outcome-missingness prediction. Two weighted conformal algorithms construct marginal prediction intervals for individual treatment effects: one when a participant&#x27;s treatment and outcome are observed, and one using only baseline covariates and pseudo-outcomes. Under missingness at random, the authors derive finite-sample coverage bounds accounting for estimated inverse-probability weights and, for the second procedure, pseudo-outcome calibration. They extend both procedures to nonignorable missingness under conditional location shifts, yielding sensitivity analyses and tipping points. Simulations show that informative text can improve coverage and shorten prediction sets, while uninformative text may lengthen them. Applications to three trials illustrate that benefits depend on a text&#x27;s prognostic value and representation. This is an arXiv preprint, not peer reviewed.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p21.json" data-img="../assets/papers/issue11/p21/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p21-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p21-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 30 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p21-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p20.html">← 上一篇：张量网络入门：自由基对量子自旋动力学</a><a class="btn ghost" href="issue11-p22.html">下一篇：一个置信区间需要多少观测？崩溃点给出精确门槛 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>

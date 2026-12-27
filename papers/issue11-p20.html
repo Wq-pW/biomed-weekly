@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文 20 · 张量网络入门：自由基对量子自旋动力学 · 每周论文导读</title>
+<meta name="description" content="10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文">
+<link rel="stylesheet" href="../assets/style.css?v=1797681893">
+
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../index.html">📚 每周论文导读 <small>10 大学科分区 · 原文逐页精读 · 在线习题 · 多来源选文</small></a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../issues/issue-11.html">本期导读</a><a href="../arxiv.html">学科分区</a><a href="../glossary.html">术语速查</a><a href="../tutorial.html">新手教程</a><a href="../search.html">搜索</a><a href="../changelog.html">更新日志</a></nav>
+</div></header>
+<div class="wrap narrow">
+<div class="crumbs"><a href="../index.html">首页</a> / <a href="../issues/issue-11.html">第 11 期</a> / 论文 20</div>
+<section class="paper-hero">
+  <div class="kicker">论文 20 · 化学 · 自旋化学/张量网络</div>
+  <h1>张量网络入门：自由基对量子自旋动力学</h1>
+  <p class="en">Introduction to modelling radical pair quantum spin dynamics with tensor networks</p>
+  <div class="badges"><span class="badge area">化学</span> <span class="badge gold">适合新手 · 2025</span> <span class="badge">化学 · 自旋化学/张量网络</span> <span class="badge arxiv">arXiv 分区：quant-ph · cond-mat.stat-mech · physics.bio-ph · physics.chem-ph</span></div>
+  <p class="meta-line" style="margin:10px 0 0">Kentaro Hino, Damyan S. Frantzov, Yuki Kurashige, Lewis M. Antill<br>arXiv preprint arXiv:2509.22104 (2025)<br>arXiv:2509.22104 ｜ 主分区 quant-ph ｜ 交叉 cond-mat.stat-mech、physics.bio-ph、physics.chem-ph</p>
+  <div class="source-box">
+    <span class="source-title">📎 原出处</span>
+    <div class="link-row"><a class="link-pill" href="https://arxiv.org/abs/2509.22104" target="_blank" rel="noopener">arXiv 摘要页 ↗</a><a class="link-pill" href="https://arxiv.org/pdf/2509.22104" target="_blank" rel="noopener">arXiv PDF ↗</a></div>
+  </div>
+</section>
+<div class="tabs"><button class="tab-btn active" data-tab="guide">导读</button><button class="tab-btn" data-tab="reader">原文逐页精读</button><button class="tab-btn" data-tab="quiz">复习习题</button></div>
+<section data-tabpanel="guide" id="tab-guide">
+<article class="doc">
+<h4 class="doc-h">为什么选这篇</h4>
+<p>这是一篇真正为新手写的<strong>方法入门</strong>：它不要求你先会张量网络，而是从自由基对的希尔伯特空间、五项哈密顿量和可观测量讲起，再把随机 MPS、vMPDO、LPMPS 三种表示放到同一个 18 核自旋基准上比较。读完你不仅知道“MPS 能省内存”，还知道为什么纯态随机采样与确定性密度算符传播各有代价：键维 \(m,\chi,r\)、轨迹数 \(K\)、正性与保迹、Trotter 误差和磁场强度都会改变答案。</p>
+<p><strong>化学问题也不是装饰。</strong>作者把方法用于隐花色素中共享 FAD 核自旋的 RPC⇄RPD 双自由基对，展示如何保留核记忆、用 Lindblad 跳跃处理电子转移，并给出各向异性单线态产率对磁场方向和核截断的敏感依赖。对想进入自旋化学、量子生物物理或开放量子多体模拟的读者，这是一张从公式到代码的路线图；引用其结论时请记住它仍是未经同行评审的 arXiv 预印本。</p>
+<h4 class="doc-h">一句话核心结论</h4>
+<p><strong>【中文】</strong>本文是自由基对张量网络模拟的入门教程：从五项哈密顿量出发，比较随机 MPS、vMPDO 与 LPMPS 三种开放量子表示，在 18 个核自旋基准上量化键维与磁场对精度的影响，并用保留核记忆的双自由基对模型揭示隐花色素各向异性单线态产率的起源。</p>
+<p><strong>【English】</strong>This tutorial introduces three tensor-network representations—stochastic matrix product states, vectorised matrix product density operators, and locally purified matrix product states—for open-system radical-pair spin dynamics, benchmarks their bond-dimension and field dependence on an 18-nuclear-spin flavin–tryptophan pair, and applies a coupled two-radical-pair cryptochrome model to show how nuclear memory and hyperfine anisotropy shape directional singlet yields.</p>
+<h4 class="doc-h">背景导读</h4><ul><li>自由基对是光化学与自旋化学中短寿命的自旋相关中间体：两个未成对电子与周围核自旋耦合，单线态与三线态之间的混合决定自旋选择性反应产率，也与有机半导体、分子量子比特和鸟类磁感应有关。</li><li>完整量子模拟面对三重困难：室温核自旋是混合态，需对大量初始组态作系综平均；希尔伯特与刘维尔空间随核数指数增长；自旋弛豫发生在 1 纳秒至 1 微秒，需要数值稳定的长时传播。</li><li>经典矢量近似（Schulten–Wolynes 与半经典理论）在高场或大自旋浴可用，但低场下超精细介导的非马尔可夫弛豫与短时量子振荡使其失效；现有全波函数随机方法虽保留量子性，却受指数维数限制。</li><li>张量网络把波函数或密度矩阵写成低秩张量列，配合 TDVP、MPO 和随机采样，为多体开放量子动力学提供多项式存储；但把这类方法用于含 Haberkorn 衰减与电子跳跃的自由基对仍缺少系统基准。</li><li>隐花色素是鸟类磁感应的候选磁传感器：FAD 被光激发后空穴沿 TrpA→TrpB→TrpC→TrpD 传递，可能共存并相互转化的 RPC 与 RPD 成为研究对象；地磁场约 0.05 mT，各向异性产率信号极小，需要精确且可扩展的量子模拟。</li></ul>
+<h4 class="doc-h">方法解读</h4><ul><li>三种表示：随机 MPS 在希尔伯特空间对纯态轨迹采样（键维 \(m\)、轨迹数 \(K\)）；vMPDO 将密度算符矢量化到双空间张量列（键维 \(\chi\)）；LPMPS 将物理位与辅助位交错成纯 MPS，对辅助位取偏迹得到密度算符（键维 \(r\)），从构造上保证正性。</li><li>哈密顿量与动力学：总哈密顿量含塞曼、超精细、交换、偶极与 Haberkorn 项，Haberkorn 衰减写作 \(-\frac{i}{2}(k_{S}\hat{P}_{S}+k_{T}\hat{P}_{T})\)；时间演化采用 TDVP，在低秩流形切空间上投影并用 QR/LQ 扫描；非厄米演化用 Arnoldi；哈密顿量用二分图匹配构造成最大键维 \(M=5\) 的解析 MPO。</li><li>隐花色素双自由基对：保留 FAD 共享核记忆，在单个密度算符中同时描述 RPC 与 RPD；电子跳跃以保自旋 Lindblad 算符给出（\(k_{C\to D}=15\ \mathrm{ns}^{-1}\)、\(k_{D\to C}=13\ \mathrm{ns}^{-1}\)）；投影掉电子扇区非对角块使电子刘维尔维数 \(64\to32\)，等价甲基质子对称性约化使局域维数 \(64\to20\)。</li><li>各向异性产率：对 RPC 单线态初态传播，计算累积单线态产率 \(\Phi^{W}(t,\theta)=\int_{0}^{t}\mathrm{d}\tau\,k_{f}^{W}\operatorname{Tr}[\hat{P}_{S}^{W}\hat{\rho}(\tau,\theta)]\)，并以固定极角下的方位角平均为参考定义相对变化 \(M^{W}(t,\theta_{k})\)；磁场在 \(xz\) 平面按 \(\theta_{k}=\pi k/8\) 取 8 个方向，分别在 \(B_{0}=0.05\) 与 \(5.0\ \mathrm{mT}\) 下比较，并扫描超精细截断阈值。</li><li>参数来源：18 核自旋基准使用各向同性超精细耦合（表 I）与固定 \(J\)、\(D\)；隐花色素模拟的交换耦合来自异相 ESEEM，偶极耦合来自 PDB 6PU0 的点偶极质心距离，超精细张量由 ORCA 在 UKS \(\omega\)B97X-D4 水平优化几何后以 EPR-III 计算。</li></ul>
+<h4 class="doc-h">主要结果与意义</h4><ul><li>低场基准（\(|B_{z}|=0.05\ \mathrm{mT}\)）：随机 MPS 在 \(m=16\) 时已捕捉到短时振荡，偏差小于半经典理论；Schulten–Wolynes 表现明显较差。短时所有方法一致（初始有效秩 1；LPMPS 初始 \(r=\max(2I+1)=3\)），随后纠缠增长使低键维方法出现非物理振荡。</li><li>键维与磁场依赖：在 \(t=200\ \mathrm{ns}\) 达到单线态布居 0.5% 绝对精度，MPS 需 \(m=128\)（\(K=4096\)），vMPDO 需 \(\chi=1024\)；确定性方法比随机 MPS 需要更大键维，vMPDO 尤其明显。增大磁场使塞曼项占优、抑制核—电子纠缠，因此固定键维下高场收敛更快更可靠；完整波函数参考对应极限 \(m=1536\)。</li><li>双自由基对各向异性：地磁场下沿 \(z\) 向磁场使单线态产率比提高约 0.10%；RPD 的各向异性随时间变尖锐而 RPC 不这样，耦合双对模型更像 RPD。\(0.3\ \mathrm{mT}\) 截断（16 个核）可近似收敛，但被排除的核（如 TrpD 芳香氮）实质影响各向异性的时间依赖；\(5.0\ \mathrm{mT}\) 下幅度增约两个数量级，角依赖与时间依赖均与地磁区定性不同。</li><li>可扩展性：附录 F 的玩具模型用 LPMPS \(r=256\) 复现精确解到约 1% 绝对偏差直到 \(N=60\)；\(N=12\) 时精确解朴素需 \(4^{6}=4096\) 键维，而 LPMPS 只需 \(r=256\)。墙钟时间随核数 \(N\) 线性增长、随 \(r\) 三次增长（NVIDIA A100，JAX 实现）。</li><li>实践与限制：随机 MPS 键维最经济且适合随机时变哈密顿量；有 GPU 时确定性 LPMPS/vMPDO 适合场参数扫描；若增加 Bloch–Redfield 或 Lindblad 弛豫，vMPDO 最实用。地磁场拉莫尔周期约 \(700\ \mathrm{ns}\)，超出它仍受键维增长困扰，未来需 Clifford 解纠缠器、更准确的从头算耦合、分子动力学结构与更多弛豫通道。</li></ul>
+<h4 class="doc-h">术语表</h4><div class="table-wrap"><table class="doc-table"><tr><th>术语</th><th>英文</th><th>解释</th></tr><tr><td>自由基对</td><td>Radical pair</td><td>光激发后产生的一对自旋相关未成对电子；单线态与三线态之间的相干混合决定复合或产物通道，是自旋化学和鸟类磁感应的核心对象。</td></tr><tr><td>超精细耦合</td><td>Hyperfine coupling</td><td>电子自旋与附近核自旋的磁相互作用，用张量 \(A_{i,j}\) 表示；它提供单—三线态混合通道，其各向异性是低场磁响应的关键。</td></tr><tr><td>Haberkorn 模型</td><td>Haberkorn model</td><td>用非厄米项 \(-\frac{i}{2}(k_{S}\hat{P}_{S}+k_{T}\hat{P}_{T})\) 唯象描述自旋选择性复合；当 \(k_{S}=k_{T}=k\) 时该项化为标量衰减 \(\frac{k}{2}\hat{\mathbb{1}}\)，总布居按 \(\exp(-kt)\) 衰减。</td></tr><tr><td>矩阵乘积态</td><td>Matrix product state (MPS)</td><td>把多体波函数写成局部张量链的一维张量网络；键维 \(m\) 越大精度越高、代价越大，本文的随机 MPS 用它传播纯态并作蒙特卡罗平均。</td></tr><tr><td>矩阵乘积密度算符</td><td>Matrix product density operator (MPDO); vectorised MPDO (vMPDO)</td><td>把密度矩阵写成类 MPO 的张量列；矢量化后每个物理位维数变为 \(d_{k}^{2}\)，用键维 \(\chi\) 控制精度，有限 \(\chi\) 可能破坏完全正性或保迹。</td></tr><tr><td>局域纯化矩阵乘积态</td><td>Locally purified matrix product state (LPMPS)</td><td>在物理位间插入辅助位，把混合态写成纯 MPS 后对辅助位取偏迹；密度算符由构造保证正性，键维记作 \(r\)，是确定性的 MPDO 方法。</td></tr><tr><td>含时变分原理</td><td>Time-dependent variational principle (TDVP)</td><td>将精确时间演化投影到低秩张量流形的切空间，用局部扫描和 QR/LQ 分解更新核心张量；非厄米演化需 Arnoldi，vMPDO 的迹不自动守恒。</td></tr><tr><td>矩阵乘积算符</td><td>Matrix product operator (MPO)</td><td>用张量链表示的算符，可把哈密顿量以多项式代价作用到 MPS 上；本文用二分图匹配符号构造自由基对哈密顿量，最大键维 \(M=5\)。</td></tr><tr><td>单线态产率</td><td>Singlet yield</td><td>从自旋演化累积得到的单线态反应通道贡献 \(\Phi^{W}(t,\theta)=\int_{0}^{t}\mathrm{d}\tau\,k_{f}^{W}\operatorname{Tr}[\hat{P}_{S}^{W}\hat{\rho}(\tau,\theta)]\)；其相对方位角平均的变化用于衡量磁各向异性。</td></tr><tr><td>隐花色素</td><td>Cryptochrome</td><td>视网膜中候选的鸟类磁传感器，含 FAD 与色氨酸电子转移链；本文模拟其中共享 FAD 核自旋的 RPC 与 RPD 两个自由基对，并研究其各向异性产率。</td></tr></table></div>
+<h4 class="doc-h">思考题</h4><ol><li>文中以 \(0.3\ \mathrm{mT}\) 为超精细截断保留 16 个核即可近似收敛，但被排除的核（如 TrpD 的芳香氮）仍会改变各向异性的时间依赖。应如何定义“收敛”才足以支撑对磁感应信号的判断？请设计同时考察总单线态产率、相对各向异性 \(M^{W}(t,\theta_{k})\) 的时间曲线与积分信号，并改变截断阈值和核集合的对照实验。</li><li>若要在隐花色素模型中额外加入 Bloch–Redfield 弛豫或 Lindblad 跳跃，并系统扫描弱磁场方向，你会选择随机 MPS、vMPDO 还是 LPMPS？请从键维与轨迹数、正性与保迹、非厄米演化、GPU 参数扫描以及超出约 700 ns 拉莫尔周期后的键维增长等方面作比较，并说明如何验证数值收敛。</li><li>本文用晶体结构、DFT 超精细张量、点偶极近似与固定核几何构造双自由基对模型，得到地磁场下约 0.10% 的产率各向异性。若要论证这种各向异性足以作为鸟类磁罗盘信号，还应加入哪些物理效应、做哪些零模型或对照，才能排除模型选择带来的伪信号并评估其生物学可检出性？</li></ol>
+<h4 class="doc-h">English Key Points</h4><p>This tutorial introduces tensor-network methods for open-system radical-pair spin dynamics. It formulates the spin Hamiltonian with Zeeman, hyperfine, exchange, dipolar, and Haberkorn terms, then compares three representations: stochastic matrix product states, vectorised matrix product density operators, and locally purified MPS that enforce positivity through ancillas. The authors describe time-dependent variational propagation, symbolic MPO construction, and Lindblad hopping. An 18-nuclear-spin flavin–tryptophan benchmark quantifies bond-dimension and magnetic-field convergence: at low field, matrix product states capture short-time quantum oscillations missed by semiclassical theory, while higher fields converge faster as the Zeeman term suppresses entanglement. The tutorial then models two coupled cryptochrome radical pairs sharing flavin nuclei and reports anisotropic singlet yields that depend on field orientation and nuclear cutoff, including a 0.10% enhancement for a z-aligned geomagnetic field. A toy model validates scaling to 60 spins. This is an unpublished arXiv preprint without peer review.</p>
+</article>
+</section>
+<section data-tabpanel="reader" id="tab-reader" hidden>
+<div class="card" id="reader" data-file="../data/papers/issue11-p20.json" data-img="../assets/papers/issue11/p20/">
+  <div class="reader-bar">
+    <button class="btn sm ghost" id="reader-prev">← 上一页</button>
+    <select id="reader-select" aria-label="选择页码"></select>
+    <button class="btn sm ghost" id="reader-next">下一页 →</button>
+    <span class="reader-pos" id="reader-pos"></span>
+    <span class="small muted">｜ 支持键盘 ← → 翻页</span>
+    <span class="export-links">
+      <a class="btn sm" href="../downloads/issue11-p20-reading.docx" download>⬇ 导出 Word</a>
+      <a class="btn sm" href="../downloads/issue11-p20-reading.pdf" target="_blank" rel="noopener">⬇ 导出 PDF</a>
+    </span>
+  </div>
+  <div class="reader-grid">
+    <div class="reader-img-box">
+      <img id="reader-img" class="reader-img" src="" alt="">
+      <a class="open" id="reader-open" href="#" target="_blank" rel="noopener">🔍 查看原页大图 ↗</a>
+      <p class="small muted" style="margin-top:8px">左图为论文 PDF 原页（共 20 页（arXiv PDF 原页））。右侧中文翻译为学习用途的辅助译文，遇歧义以英文原文为准。</p>
+    </div>
+    <div class="reader-text">
+      <div class="reader-label-row"><span class="reader-label" id="reader-label"></span><span class="kind-pill" id="reader-kind"></span></div>
+      <h3 id="reader-title"></h3>
+      <div class="reader-trans" id="reader-trans"></div>
+      <div class="reader-analysis" id="reader-analysis"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section data-tabpanel="quiz" id="tab-quiz" hidden>
+<div class="quiz-box" id="quiz" data-file="../data/papers/issue11-p20-quiz.json">
+  <h3 style="margin-top:0">📝 复习习题</h3>
+  <p class="muted small" id="quiz-intro"></p>
+  <div id="quiz-mcq"></div>
+  <div class="quiz-actions">
+    <button class="btn" id="quiz-submit">提交选择题答案</button>
+    <button class="btn ghost" id="quiz-reset" hidden>重做</button>
+    <div class="score" id="quiz-score" hidden></div>
+  </div>
+  <h3 style="margin-top:26px">简答题（先写再看答案）</h3>
+  <div id="quiz-short"></div>
+</div>
+</section>
+<div class="paper-nav"><a class="btn ghost" href="issue11-p19.html">← 上一篇：从腔增强光谱学看分子极化激元</a><a class="btn ghost" href="issue11-p21.html">下一篇：文本辅助的保形因果推断：缺失结局下的个体疗效 →</a></div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <p>每周论文导读 · 每周日 12:00 更新 ｜ 多来源选文：arXiv 各分区 / PubMed · PMC / bioRxiv · medRxiv / ChemRxiv / SSRN / Research Square / OpenAlex 等 ｜ 论文元数据经 PubMed E-utilities、arXiv API/页面等核实 ｜ 中文翻译与解析为学习用途，请以原文为准</p>
+    <p>生成于 2026-12-27 14:33 ｜ <a href="https://github.com/Wq-pW/biomed-weekly">GitHub 源码</a></p>
+  </div>
+</footer>
+<div class="wish-fab" id="wish-fab" role="button" tabindex="0" aria-label="打开许愿箱">🎁 <span>许愿箱</span></div>
+<div class="wish-modal" id="wish-modal" hidden>
+  <div class="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button class="wish-close" id="wish-close" type="button" aria-label="关闭">✕</button>
+    <h3 id="wish-title">🎁 许愿箱</h3>
+    <p class="small muted">想看什么论文/主题？希望网站加什么功能？哪里写错了？都可以在这里告诉我。留言会在<strong>每周日更新时</strong>汇总给站主；请勿填写敏感个人信息。</p>
+    <div class="wish-types" id="wish-types">
+      <button class="chip active" type="button" data-wtype="内容建议">内容建议</button>
+      <button class="chip" type="button" data-wtype="想读的论文">想读的论文</button>
+      <button class="chip" type="button" data-wtype="功能建议">功能建议</button>
+      <button class="chip" type="button" data-wtype="报错">报错</button>
+    </div>
+    <textarea id="wish-text" rows="5" maxlength="1000" placeholder="写下你的想法（最多 1000 字）…"></textarea>
+    <input id="wish-contact" type="text" maxlength="60" placeholder="怎么称呼你 / 联系方式（可选，邮箱或微信）">
+    <div class="wish-actions">
+      <button class="btn" id="wish-send" type="button">发送许愿</button>
+      <button class="btn ghost" id="wish-copy" type="button">复制内容</button>
+      <a class="btn ghost" id="wish-gh" href="#" target="_blank" rel="noopener">用 GitHub Issue 提交 ↗</a>
+      <a class="btn ghost" id="wish-mail" href="#">用邮箱发送 ↗</a>
+    </div>
+    <p class="small muted" id="wish-msg"></p>
+  </div>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="../assets/vendor/mathjax/tex-svg.js" id="MathJax-script" defer></script>
+<script src="../assets/app.js?v=1797681893"></script>
+
+</body>
+</html>
